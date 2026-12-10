@@ -1,0 +1,262 @@
+[
+  {
+    "title": "Project guide",
+    "path": "index.md",
+    "folder": "Project guide"
+  },
+  {
+    "title": "Control and telemetry walkthrough",
+    "path": "overview/runtime-walkthrough.md",
+    "folder": "Architecture"
+  },
+  {
+    "title": "Application architecture",
+    "path": "overview/architecture.md",
+    "folder": "Architecture"
+  },
+  {
+    "title": "Server and deployment",
+    "path": "overview/deployment-diagram.md",
+    "folder": "Architecture"
+  },
+  {
+    "title": "Run and test",
+    "path": "simulator.md",
+    "folder": "Simulator"
+  },
+  {
+    "title": "World view",
+    "path": "simulator-view.md",
+    "folder": "Simulator"
+  },
+  {
+    "title": "Environments",
+    "path": "simulator-environments.md",
+    "folder": "Simulator"
+  },
+  {
+    "title": "Scenario files",
+    "path": "simulator-scenarios.md",
+    "folder": "Simulator"
+  },
+  {
+    "title": "Sensor disturbances",
+    "path": "simulator-disturbances.md",
+    "folder": "Simulator"
+  },
+  {
+    "title": "Sensor validation",
+    "path": "simulator-validation.md",
+    "folder": "Simulator"
+  },
+  {
+    "title": "Dashboard widgets",
+    "path": "application/dashboard-widgets.md",
+    "folder": "Dashboard and API"
+  },
+  {
+    "title": "Manual controls",
+    "path": "application/manual-control.md",
+    "folder": "Dashboard and API"
+  },
+  {
+    "title": "Maps and playback",
+    "path": "application/las-maps.md",
+    "folder": "Dashboard and API"
+  },
+  {
+    "title": "Accessible monitoring",
+    "path": "accessibility.md",
+    "folder": "Dashboard and API"
+  },
+  {
+    "title": "API and WebSocket contract",
+    "path": "application/api.md",
+    "folder": "Dashboard and API"
+  },
+  {
+    "title": "Build and run",
+    "path": "pi/index.md",
+    "folder": "Pi runtime"
+  },
+  {
+    "title": "Drive runtime",
+    "path": "pi/drive-runtime.md",
+    "folder": "Pi runtime"
+  },
+  {
+    "title": "Encoder odometry",
+    "path": "pi/odometry.md",
+    "folder": "Pi runtime"
+  },
+  {
+    "title": "Live 2D SLAM",
+    "path": "pi/slam.md",
+    "folder": "Pi runtime"
+  },
+  {
+    "title": "LiDAR driver",
+    "path": "pi/lidar-driver.md",
+    "folder": "Pi runtime"
+  },
+  {
+    "title": "IMU",
+    "path": "pi/imu.md",
+    "folder": "Pi runtime"
+  },
+  {
+    "title": "Depth camera",
+    "path": "pi/depthcamera.md",
+    "folder": "Pi runtime"
+  },
+  {
+    "title": "Monotonic clock",
+    "path": "pi/clock.md",
+    "folder": "Pi runtime"
+  },
+  {
+    "title": "Sensor collection",
+    "path": "pi/collector.md",
+    "folder": "Pi runtime"
+  },
+  {
+    "title": "Raw recordings",
+    "path": "pi/recordings.md",
+    "folder": "Pi runtime"
+  },
+  {
+    "title": "Adding a sensor",
+    "path": "pi/adding-sensors.md",
+    "folder": "Pi runtime"
+  },
+  {
+    "title": "Installed hardware",
+    "path": "hardware/The_hardware_explained_for_dummies.md",
+    "folder": "Hardware and firmware"
+  },
+  {
+    "title": "CAD geometry",
+    "path": "CAD/README.md",
+    "folder": "Hardware and firmware"
+  },
+  {
+    "title": "Tuning checklist",
+    "path": "hardware/tuning-checklist.md",
+    "folder": "Hardware and firmware"
+  },
+  {
+    "title": "Motor tests",
+    "path": "hardware/motor-testing/README.md",
+    "folder": "Hardware and firmware"
+  },
+  {
+    "title": "Update ESP32 firmware",
+    "path": "firmware/uart-updates.md",
+    "folder": "Hardware and firmware"
+  },
+  {
+    "title": "Pi–ESP32 bridge",
+    "path": "firmware/esp32_bridge.md",
+    "folder": "Hardware and firmware"
+  },
+  {
+    "title": "Laptop installation",
+    "path": "deployment/laptop.md",
+    "folder": "Deployment"
+  },
+  {
+    "title": "RoboForge server",
+    "path": "deployment/raspberry-pi.md",
+    "folder": "Deployment"
+  },
+  {
+    "title": "CI pipeline",
+    "path": "deployment/ci.md",
+    "folder": "Deployment"
+  },
+  {
+    "title": "Branch previews",
+    "path": "deployment/preview.md",
+    "folder": "Deployment"
+  },
+  {
+    "title": "Performance",
+    "path": "deployment/performance.md",
+    "folder": "Deployment"
+  },
+  {
+    "title": "Product vision",
+    "path": "overview/product-vision.md",
+    "folder": "Project record"
+  },
+  {
+    "title": "User stories",
+    "path": "project/user-stories.md",
+    "folder": "Project record"
+  },
+  {
+    "title": "System Architecture Diagrams (SADs)",
+    "path": "overview/system-diagram.md",
+    "folder": "Project record"
+  },
+  {
+    "title": "Hardware analysis",
+    "path": "hardware/preliminary-analysis.md",
+    "folder": "Project record"
+  },
+  {
+    "title": "Gazebo selection",
+    "path": "decisions/gazebo-selection.md",
+    "folder": "Project record"
+  },
+  {
+    "title": "SLAM selection",
+    "path": "decisions/slam-selection.md",
+    "folder": "Project record"
+  },
+  {
+    "title": "SLAM research",
+    "path": "research/slam-selection.md",
+    "folder": "Project record"
+  },
+  {
+    "title": "Geometry & model notes",
+    "path": "model-notes.md",
+    "folder": "Hardware and firmware"
+  },
+  {
+    "title": "Three-wheel kinematics",
+    "path": "hardware/Mecanum wheel kinematics.md",
+    "folder": "Hardware and firmware"
+  },
+  {
+    "title": "Motor measurement record",
+    "path": "hardware/motor-testing/2026-11-09/README.md",
+    "folder": "Hardware and firmware"
+  },
+  {
+    "title": "Acceleration measurements",
+    "path": "hardware/motor-testing/2026-11-09/acceleration/README.md",
+    "folder": "Hardware and firmware"
+  },
+  {
+    "title": "Loaded drive measurements",
+    "path": "hardware/motor-testing/2026-11-09/loaded-drive/README.md",
+    "folder": "Hardware and firmware"
+  },
+  {
+    "title": "SLAM floor benchmark",
+    "path": "deployment/benchmarks/2026-11-23-slam-floor/README.md",
+    "folder": "Deployment"
+  },
+  {
+    "title": "Performance benchmark record",
+    "path": "deployment/benchmarks/2026-11-09/README.md",
+    "folder": "Deployment"
+  },
+  {
+    "title": "TCP server protocol",
+    "path": "tcp-server-design.md",
+    "folder": "Architecture"
+  }
+]

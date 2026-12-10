@@ -1,0 +1,1 @@
+{"root":["./src/files.tsx","./src/scene.tsx","./src/wiring.tsx","./src/main.tsx","./src/parts.ts","./vite.config.ts","./playwright.config.ts","./tests/workbench.spec.ts"],"version":"5.9.3"}

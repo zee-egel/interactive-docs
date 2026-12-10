@@ -1,0 +1,154 @@
+{
+  "assets": [
+    "overview/assets/server-deployment-sprint-3.drawio",
+    "overview/assets/server-deployment-sprint-3.png",
+    "overview/assets/server-deployment-sprint-3.pdf",
+    "overview/assets/system-diagram.svg",
+    "assets/wbh-floor-plan.png",
+    "assets/wbh-wall-reference.png",
+    "assets/wbh-simulation.png",
+    "assets/sensor-validation/minute-mode-comparison-close.png",
+    "assets/sensor-validation/minute-far-returns.png",
+    "assets/sensor-validation/minute-mode-comparison.png",
+    "assets/sensor-validation/minute-wall-detail.png",
+    "assets/Schematic_Columbot_2026-11-16.png",
+    "assets/kobuki_top_view1.png",
+    "assets/kobuki_side_view1.png",
+    "assets/mecanum_wheel1.jpg",
+    "assets/omni_wheel1.jpg",
+    "assets/Ackermann_steering_design.png",
+    "assets/Mecanum_drive_design.png",
+    "assets/rpi_diagram.jpg",
+    "assets/ESP32-C3-SuperMini-Size.webp",
+    "assets/RPLIDAR_A2_diagram.jpg",
+    "assets/Orbbec_Astra_3D_Camera_diagram.jpg",
+    "hardware/motor-testing/2026-11-09/figures/gear-reduction.svg",
+    "project/user-stories-2026-10-01.csv",
+    "overview/assets/sprint-3-sad.drawio",
+    "overview/assets/sprint-2-sad.drawio",
+    "overview/assets/sprint-2-sad.svg",
+    "overview/assets/sprint-3-sad.png",
+    "overview/assets/sprint-3-sad.svg",
+    "overview/assets/sprint-3-sad.pdf",
+    "overview/assets/system-diagram-current.svg",
+    "overview/assets/system-diagram-target.svg",
+    "overview/assets/system-diagram.jpg",
+    "overview/assets/system-diagram.drawio",
+    "overview/assets/sprint-2-sad.png",
+    "overview/assets/robo-twin-system-architecture-sprint-2.pdf",
+    "CAD/ColumBotv2/LazerCut_all.FCStd",
+    "CAD/ColumBotv2/SideFrontv1.FCStd",
+    "CAD/ColumBotv2/MotorHolderBottomv1.FCStd",
+    "CAD/ColumBotv2/BoardHolderv2.FCStd",
+    "CAD/ColumBotv2/battery_dummy.FCStd",
+    "CAD/ColumBotv2/BatteryHolderv1.FCStd",
+    "CAD/ColumBotv2/BatteryCoverv1.FCStd",
+    "assets/Schematic_Columbot_2026-11-09.png",
+    "hardware/motor-testing/2026-11-09/figures/unloaded-speed.svg",
+    "hardware/motor-testing/2026-11-09/results/stages.csv",
+    "hardware/motor-testing/2026-11-09/figures/acceleration.svg",
+    "hardware/motor-testing/2026-11-09/figures/loaded-tracking.svg",
+    "hardware/motor-testing/2026-11-09/loaded-drive/wheel-speeds.csv",
+    "deployment/benchmarks/2026-11-09/comparison.png",
+    "deployment/benchmarks/2026-11-09/summary.csv",
+    "deployment/benchmarks/2026-11-09/control.png",
+    "deployment/benchmarks/2026-11-09/ablation-summary.csv"
+  ],
+  "broken": [
+    {
+      "from": "overview/deployment-diagram.md",
+      "target": "../pi/investigations/2026-11-09-uplink-outage.md",
+      "reason": "Not in curated public index or missing source"
+    },
+    {
+      "from": "simulator-validation.md",
+      "target": "assets/sensor-validation/measurement-summary.json",
+      "reason": "Missing or unapproved reference"
+    },
+    {
+      "from": "pi/index.md",
+      "target": "investigations/2026-11-09-uplink-outage.md",
+      "reason": "Not in curated public index or missing source"
+    },
+    {
+      "from": "pi/imu.md",
+      "target": "../assets/sensor-validation/imu-summary.json",
+      "reason": "Missing or unapproved reference"
+    },
+    {
+      "from": "hardware/The_hardware_explained_for_dummies.md",
+      "target": "platforn/research.md",
+      "reason": "Not in curated public index or missing source"
+    },
+    {
+      "from": "hardware/motor-testing/README.md",
+      "target": "2026-11-09/plot-results.py",
+      "reason": "Missing or unapproved reference"
+    },
+    {
+      "from": "hardware/motor-testing/README.md",
+      "target": "2026-11-09/physical-profile.json",
+      "reason": "Missing or unapproved reference"
+    },
+    {
+      "from": "overview/system-diagram.md",
+      "target": "../hardware/motor-testing/2026-11-09/results/manifest.json",
+      "reason": "Missing or unapproved reference"
+    },
+    {
+      "from": "overview/system-diagram.md",
+      "target": "../pi/investigations/2026-11-09-uplink-outage.md",
+      "reason": "Not in curated public index or missing source"
+    },
+    {
+      "from": "overview/system-diagram.md",
+      "target": "../hardware/Purchase%20list/Purchase%20list%20v2.md",
+      "reason": "Not in curated public index or missing source"
+    },
+    {
+      "from": "overview/system-diagram.md",
+      "target": "../hardware/Purchase%20list/Purchase%20list%20v3.md",
+      "reason": "Not in curated public index or missing source"
+    },
+    {
+      "from": "overview/system-diagram.md",
+      "target": "../pi/investigations/2026-11-09-uplink-outage.md",
+      "reason": "Not in curated public index or missing source"
+    },
+    {
+      "from": "hardware/motor-testing/2026-11-09/README.md",
+      "target": "physical-profile.json",
+      "reason": "Missing or unapproved reference"
+    },
+    {
+      "from": "hardware/motor-testing/2026-11-09/README.md",
+      "target": "scripts/README.md",
+      "reason": "Not in curated public index or missing source"
+    },
+    {
+      "from": "hardware/motor-testing/2026-11-09/README.md",
+      "target": "results/sweep.json",
+      "reason": "Missing or unapproved reference"
+    },
+    {
+      "from": "hardware/motor-testing/2026-11-09/README.md",
+      "target": "results/refine.json",
+      "reason": "Missing or unapproved reference"
+    },
+    {
+      "from": "hardware/motor-testing/2026-11-09/README.md",
+      "target": "results/ceiling.json",
+      "reason": "Missing or unapproved reference"
+    },
+    {
+      "from": "hardware/motor-testing/2026-11-09/README.md",
+      "target": "results/manifest.json",
+      "reason": "Missing or unapproved reference"
+    },
+    {
+      "from": "hardware/motor-testing/2026-11-09/loaded-drive/README.md",
+      "target": "provenance.json",
+      "reason": "Missing or unapproved reference"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.venv-cad/
+test-results/
+playwright-report/

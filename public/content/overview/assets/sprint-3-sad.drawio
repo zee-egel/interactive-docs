@@ -1,0 +1,1030 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Robo-Twin Sprint 3 architecture documentation" version="24.7.17" type="device">
+  <diagram id="system-diagram-current" name="Current robot · Sprint 3">
+    <mxGraphModel dx="1800" dy="1980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1980" math="0" shadow="0" background="#080c18">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Robo-Twin · current robot architecture · Sprint 3" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=30;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="22" width="1728" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Sprint 3 · 16 November 2026 · tested robot paths + server deployment · evidence in SAD" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="79" width="1728" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="contract" value="SW  Browser / backend interface · existing application" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="145" width="700" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="target-browser" value="SW  React SPA / browser&#10;Control + sensor views" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="contract">
+          <mxGeometry x="20" y="48" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="target-api" value="SW  FastAPI gateway&#10;Source selection + archives" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="contract">
+          <mxGeometry x="390" y="48" width="290" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="simulation-option" value="VIRTUAL  Simulation alternative · simulator container" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#b7a0ff;fillColor=#201a3b;strokeColor=#b7a0ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="135" width="690" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="simulation-runtime" value="SW  robot_runtime --hardware gazebo · same C++ application" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="simulation-option">
+          <mxGeometry x="20" y="48" width="650" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="simulation-shared" value="SW  Shared drive / collector / SLAM&#10;Raw recording + telemetry" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="simulation-runtime">
+          <mxGeometry x="20" y="52" width="290" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="simulation-gazebo" value="SW  Gazebo physics / sensor adapter&#10;CPU LiDAR / encoders / IMU" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="simulation-runtime">
+          <mxGeometry x="340" y="52" width="290" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="robot" value="HW  Physical robot · compute, sensing, actuation, and power" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="350" width="1690" height="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="target-pi" value="HW  Raspberry Pi 5" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="robot">
+          <mxGeometry x="20" y="50" width="910" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="target-linux" value="SW  Raspberry Pi OS Lite (64-bit)" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="target-pi">
+          <mxGeometry x="20" y="48" width="870" height="830" as="geometry" />
+        </mxCell>
+        <mxCell id="target-runtime" value="SW  C++ robot_runtime · ARM64 Pi / AMD64 simulator" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="target-linux">
+          <mxGeometry x="20" y="48" width="830" height="630" as="geometry" />
+        </mxCell>
+        <mxCell id="drive" value="SW  Drive service&#10;Leases / limits / watchdogs" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-runtime">
+          <mxGeometry x="20" y="154" width="350" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor-pipeline" value="SW  Sensor manager / collector" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="target-runtime">
+          <mxGeometry x="440" y="54" width="370" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="lidar-sdk" value="SW  LiDAR acquisition&#10;RPLIDAR SDK / registered sensor" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="sensor-pipeline">
+          <mxGeometry x="20" y="50" width="330" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="frames" value="DATA  Typed LiDAR / IMU / encoders&#10;Capture clock / bounded queues" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#2c183d;strokeColor=#d79aff;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=12;" vertex="1" parent="sensor-pipeline">
+          <mxGeometry x="20" y="215" width="330" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="esp-adapter" value="SW  ESP32 UART adapter / odometry&#10;Wheel setpoints / measured feedback&#10;Session / CRC / acknowledgements" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-runtime">
+          <mxGeometry x="20" y="254" width="350" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="slam" value="SW  RTAB-Map 2D SLAM&#10;LiDAR / measured odometry / gyro" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-runtime">
+          <mxGeometry x="20" y="424" width="350" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="camera-driver" value="SW  Astra preview service&#10;Python / OpenNI2 / systemd&#10;JPEG preview / independent WSS" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-linux">
+          <mxGeometry x="20" y="690" width="390" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="esp32" value="HW  ESP32-C3 SuperMini" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="robot">
+          <mxGeometry x="1014" y="50" width="650" height="530" as="geometry" />
+        </mxCell>
+        <mxCell id="bootloader" value="SW  ESP-IDF bootloader" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="esp32">
+          <mxGeometry x="20" y="50" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="firmware-image" value="FILE  ESP32 firmware image&#10;Built / flashed with ESP-IDF" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#302810;strokeColor=#f7d653;strokeWidth=2;dashed=0;dashPattern=7 4;shape=note;size=16;" vertex="1" parent="esp32">
+          <mxGeometry x="320" y="50" width="310" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="firmware" value="SW  ESP-IDF drivetrain firmware · UART / motor output / measured encoders" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="esp32">
+          <mxGeometry x="20" y="180" width="610" height="325" as="geometry" />
+        </mxCell>
+        <mxCell id="motor-control" value="SW  STEP / DIR motor control&#10;Local command / encoder watchdogs" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="firmware">
+          <mxGeometry x="20" y="50" width="270" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="encoders" value="SW  AS5600 encoder acquisition&#10;Timed raw angles / UART feedback" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="firmware">
+          <mxGeometry x="320" y="50" width="270" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="portable-core" value="SW  Shared UART contracts&#10;CRC / session / sequence IDs" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="firmware">
+          <mxGeometry x="20" y="195" width="270" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lidar" value="SENSOR  RPLIDAR A2&#10;2D LiDAR" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=#1e2d14;strokeColor=#b7f451;strokeWidth=2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;" vertex="1" parent="robot">
+          <mxGeometry x="40" y="1070" width="250" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="camera" value="SENSOR  Orbbec Astra&#10;Depth camera" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#1e2d14;strokeColor=#b7f451;strokeWidth=2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;" vertex="1" parent="robot">
+          <mxGeometry x="354" y="1070" width="250" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="as5600" value="SENSOR  3 × AS5600&#10;Wheel-angle sensors" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#1e2d14;strokeColor=#b7f451;strokeWidth=2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;" vertex="1" parent="robot">
+          <mxGeometry x="1014" y="680" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cliff" value="SENSOR  Cliff detection&#10;Not operational" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#1e2d14;strokeColor=#ffb454;strokeWidth=2;dashed=1;dashPattern=7 4;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;" vertex="1" parent="robot">
+          <mxGeometry x="1014" y="880" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="drivers" value="HW  3 × TMC2209&#10;STEP / DIR motor drivers" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;shape=rectangle;" vertex="1" parent="robot">
+          <mxGeometry x="1404" y="680" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="motors" value="HW  3 × NEMA17-01&#10;Installed stepper motors / low torque" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;shape=rectangle;" vertex="1" parent="robot">
+          <mxGeometry x="1404" y="880" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="power" value="HW  Current power · bench supply / 5 V electronics rail" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="robot">
+          <mxGeometry x="40" y="1210" width="870" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="lab-supply" value="HW  Bench power supply" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=12;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;shape=rectangle;" vertex="1" parent="power">
+          <mxGeometry x="20" y="48" width="390" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="buck-converter" value="HW  5 V buck converter&#10;Source selection / Pi electronics rail" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=12;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;shape=rectangle;" vertex="1" parent="power">
+          <mxGeometry x="440" y="48" width="410" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="target-note" value="UART driving, measured AS5600 feedback and Pi-to-ESP32 firmware updates are implemented and tested.&#10;The robot can drive; movement performance and the selected mechanical upgrades remain separate work." style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="1720" width="1728" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="LEGEND · shapes identify type; nesting means contains" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="1800.0" width="1728" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-hw" value="HW  Hardware" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;shape=rectangle;" vertex="1" parent="1">
+          <mxGeometry x="36.0" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-virtual" value="VIRTUAL  Container / network" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#201a3b;strokeColor=#b7a0ff;strokeWidth=2;shape=rectangle;" vertex="1" parent="1">
+          <mxGeometry x="282.8571428571429" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-sw" value="SW  Software" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="1">
+          <mxGeometry x="529.7142857142858" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-file" value="FILE  Files" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#302810;strokeColor=#ffe26a;strokeWidth=2;shape=note;size=16;" vertex="1" parent="1">
+          <mxGeometry x="776.5714285714286" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-data" value="DATA  Data object" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#2c183d;strokeColor=#d79aff;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=12;" vertex="1" parent="1">
+          <mxGeometry x="1023.4285714285714" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-sensor" value="SENSOR  Sensor" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#1e2d14;strokeColor=#b7f451;strokeWidth=2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;" vertex="1" parent="1">
+          <mxGeometry x="1270.2857142857142" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-cloud" value="Internet" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#332015;strokeColor=#ffb071;strokeWidth=2;shape=cloud;" vertex="1" parent="1">
+          <mxGeometry x="1517.142857142857" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-status" value="Solid: implemented software / selected hardware     Dashed: planned work     → data     ↔ bidirectional" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="1911.0" width="1728" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-electrical" value="Pink dotted line without arrowheads: electrical actuation" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="1947.0" width="1728" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="HTTPS/WSS&#10;443 via proxy" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="target-browser" target="target-api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="10.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="Runtime JSON / TCP 8766&#10;Simulation source" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="target-api" target="simulation-runtime">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="218" />
+            </Array>
+            <mxPoint x="0.8950495035273889" y="-37.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="Physical runtime uplink&#10;WSS 443 / Ed25519" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="backend-link" target="target-api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="26" y="585" />
+              <mxPoint x="26" y="305" />
+              <mxPoint x="571" y="305" />
+            </Array>
+            <mxPoint x="140.5" y="2.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="C++" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="simulation-shared" target="simulation-gazebo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="0.0" y="-0.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="UART control / encoder feedback" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.4;entryPerimeter=0;" edge="1" parent="1" source="esp-adapter" target="firmware">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="486" y="792.5" />
+              <mxPoint x="486" y="880" />
+              <mxPoint x="1010" y="880" />
+              <mxPoint x="1010" y="710" />
+            </Array>
+            <mxPoint x="10.75" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="RPLIDAR serial / UART2" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="lidar" target="lidar-sdk">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="201" y="1330" />
+              <mxPoint x="46" y="1330" />
+              <mxPoint x="46" y="650" />
+              <mxPoint x="526" y="650" />
+              <mxPoint x="526" y="630" />
+            </Array>
+            <mxPoint x="224.0" y="472.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" value="USB / OpenNI2&#10;Colour + depth" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="camera" target="camera-driver">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="515" y="1355" />
+              <mxPoint x="291" y="1355" />
+            </Array>
+            <mxPoint x="218.0" y="-5.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" value="Measured frames · C++ API" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="frames" target="slam">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="721" y="895" />
+              <mxPoint x="291" y="895" />
+            </Array>
+            <mxPoint x="-23.5" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" value="I2C / PCA9548A&#10;Measured wheel angles" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="as5600" target="encoders">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1375" y="1090" />
+              <mxPoint x="1375" y="970" />
+              <mxPoint x="1720" y="970" />
+              <mxPoint x="1720" y="680" />
+            </Array>
+            <mxPoint x="-75.0" y="-10.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10" value="Local safety inputs [planned]" style="edgeStyle=none;rounded=0;html=0;strokeColor=#ffb454;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#ffb454;labelBackgroundColor=#080c18;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;dashed=1;dashPattern=7 4;" edge="1" parent="1" source="cliff" target="motor-control">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="1190" />
+              <mxPoint x="1025" y="1190" />
+              <mxPoint x="1025" y="680" />
+            </Array>
+            <mxPoint x="113.0" y="180.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-11" value="GPIO STEP / DIR" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="motor-control" target="drivers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1225" y="555" />
+              <mxPoint x="1750" y="555" />
+              <mxPoint x="1750" y="1005" />
+              <mxPoint x="1570" y="1005" />
+            </Array>
+            <mxPoint x="-270.0" y="-27.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-12" value="Motor drive wiring" style="edgeStyle=none;rounded=0;html=0;strokeColor=#ff85c5;strokeWidth=2.2;endArrow=none;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#ff85c5;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;dashed=1;dashPattern=2 4;" edge="1" parent="1" source="drivers" target="motors">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="0.0" y="10.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imu-driver" value="SW  MPU-9255 acquisition&#10;Linux I2C / timed gyro samples" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="sensor-pipeline">
+          <mxGeometry x="20" y="130" width="330" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="backend-link" value="SW  Authenticated backend link&#10;Outbound WSS / device identity" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-runtime">
+          <mxGeometry x="20" y="54" width="350" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pi-updater" value="SW  Pi UART firmware updater&#10;ESP32 application image upload&#10;Hash / boot verification / rollback" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-linux">
+          <mxGeometry x="440" y="690" width="410" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="recording" value="SW  Raw recording worker&#10;MCAP / CBOR / Zstd" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-runtime">
+          <mxGeometry x="440" y="424" width="370" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="spool" value="DATA  Local MCAP spool&#10;Delete only after durable ACK" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#2c183d;strokeColor=#d79aff;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=12;" vertex="1" parent="target-runtime">
+          <mxGeometry x="440" y="534" width="370" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="autonomy" value="SW  Autonomous navigation / exploration&#10;[planned]" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#ffb454;strokeWidth=2;dashed=1;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-runtime">
+          <mxGeometry x="20" y="534" width="350" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="imu" value="SENSOR  MPU-9255&#10;Gyro / accelerometer / magnetometer" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=#1e2d14;strokeColor=#b7f451;strokeWidth=2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;" vertex="1" parent="robot">
+          <mxGeometry x="670" y="1070" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="emergency-stop" value="HW  Emergency-stop button&#10;Fitted; not functional" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;shape=rectangle;" vertex="1" parent="robot">
+          <mxGeometry x="1014" y="1070" width="650" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="upgrades" value="HW  Planned upgrades · selected, not installed" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#ffb454;fillColor=#291329;strokeColor=#ffb454;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;dashed=1;dashPattern=7 4;" vertex="1" parent="robot">
+          <mxGeometry x="1014" y="1210" width="650" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="geared-upgrade" value="HW  NEMA17-05GM geared motors" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=12;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ffb454;strokeWidth=3;shape=rectangle;dashed=1;dashPattern=7 4;" vertex="1" parent="upgrades">
+          <mxGeometry x="20" y="48" width="290" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="battery-upgrade" value="HW  3S LiPo + DALY BMS" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=12;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ffb454;strokeWidth=3;shape=rectangle;dashed=1;dashPattern=7 4;" vertex="1" parent="upgrades">
+          <mxGeometry x="330" y="48" width="300" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="esp-updater" value="SW  UART application updater&#10;Inactive slot / SHA-256&#10;Boot confirmation / rollback" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="firmware">
+          <mxGeometry x="320" y="195" width="270" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-imu" value="I2C /dev/i2c-1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=0;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="imu" target="imu-driver">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="826" y="1310" />
+              <mxPoint x="926" y="1310" />
+              <mxPoint x="926" y="710" />
+            </Array>
+            <mxPoint x="-119.0" y="210.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-record" value="Raw frames" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="frames" target="recording">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="0.0" y="27.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-spool" value="Sealed MCAP" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="recording" target="spool">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="0.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-local" value="Local TCP 8766" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="backend-link" target="drive">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="0.0" y="2.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-update" value="UART application update" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="pi-updater" target="esp-updater">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="996" y="1193" />
+              <mxPoint x="996" y="940" />
+              <mxPoint x="1375" y="940" />
+              <mxPoint x="1375" y="825" />
+            </Array>
+            <mxPoint x="111.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-emergency" value="Emergency-stop integration [planned]" style="edgeStyle=none;rounded=0;html=0;strokeColor=#ffb454;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#ffb454;labelBackgroundColor=#080c18;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.68;entryPerimeter=0;dashed=1;dashPattern=7 4;" edge="1" parent="1" source="emergency-stop" target="motor-control">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1035" y="1475" />
+              <mxPoint x="1035" y="698" />
+            </Array>
+            <mxPoint x="145.0" y="323.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="system-diagram-target" name="Target robot · Sprint 4">
+    <mxGraphModel dx="1800" dy="1980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1980" math="0" shadow="0" background="#080c18">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Robo-Twin · target robot architecture · end of Sprint 4" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=30;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="22" width="1728" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Sprint 4 target · retained current components + explicitly planned extensions" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="79" width="1728" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="contract" value="SW  Browser / backend interface · existing application" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="145" width="700" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="target-browser" value="SW  React SPA / browser&#10;Control + sensor views" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="contract">
+          <mxGeometry x="20" y="48" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="target-api" value="SW  FastAPI gateway&#10;Source selection + archives" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="contract">
+          <mxGeometry x="390" y="48" width="290" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="simulation-option" value="VIRTUAL  Simulation alternative · simulator container" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#b7a0ff;fillColor=#201a3b;strokeColor=#b7a0ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="135" width="690" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="simulation-runtime" value="SW  robot_runtime --hardware gazebo · same C++ application" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="simulation-option">
+          <mxGeometry x="20" y="48" width="650" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="simulation-shared" value="SW  Shared drive / collector / SLAM&#10;Raw recording + telemetry" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="simulation-runtime">
+          <mxGeometry x="20" y="52" width="290" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="simulation-gazebo" value="SW  Gazebo physics / sensor adapter&#10;CPU LiDAR / encoders / IMU" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="simulation-runtime">
+          <mxGeometry x="340" y="52" width="290" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="robot" value="HW  Physical robot · compute, sensing, actuation, and power" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="350" width="1690" height="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="target-pi" value="HW  Raspberry Pi 5" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="robot">
+          <mxGeometry x="20" y="50" width="910" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="target-linux" value="SW  Raspberry Pi OS Lite (64-bit)" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="target-pi">
+          <mxGeometry x="20" y="48" width="870" height="830" as="geometry" />
+        </mxCell>
+        <mxCell id="target-runtime" value="SW  C++ robot_runtime · ARM64 Pi / AMD64 simulator" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="target-linux">
+          <mxGeometry x="20" y="48" width="830" height="630" as="geometry" />
+        </mxCell>
+        <mxCell id="drive" value="SW  Drive service&#10;Leases / limits / watchdogs" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-runtime">
+          <mxGeometry x="20" y="154" width="350" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor-pipeline" value="SW  Sensor manager / collector" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="target-runtime">
+          <mxGeometry x="440" y="54" width="370" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="lidar-sdk" value="SW  LiDAR acquisition&#10;RPLIDAR SDK / registered sensor" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="sensor-pipeline">
+          <mxGeometry x="20" y="50" width="330" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="frames" value="DATA  Typed LiDAR / IMU / encoders&#10;Capture clock / bounded queues" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#2c183d;strokeColor=#d79aff;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=12;" vertex="1" parent="sensor-pipeline">
+          <mxGeometry x="20" y="215" width="330" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="esp-adapter" value="SW  ESP32 UART adapter / odometry&#10;Wheel setpoints / measured feedback&#10;Session / CRC / acknowledgements" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-runtime">
+          <mxGeometry x="20" y="254" width="350" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="slam" value="SW  RTAB-Map mapping&#10;2D SLAM + calibrated RGB-D extension [target]" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#ffb454;strokeWidth=2;dashed=1;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-runtime">
+          <mxGeometry x="20" y="424" width="350" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="camera-driver" value="SW  Astra acquisition / preview&#10;One USB owner / timed RGB-D&#10;Calibrated stream [target]" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#ffb454;strokeWidth=2;dashed=1;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-linux">
+          <mxGeometry x="20" y="690" width="390" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="esp32" value="HW  ESP32-C3 SuperMini" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="robot">
+          <mxGeometry x="1014" y="50" width="650" height="530" as="geometry" />
+        </mxCell>
+        <mxCell id="bootloader" value="SW  ESP-IDF bootloader" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="esp32">
+          <mxGeometry x="20" y="50" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="firmware-image" value="FILE  ESP32 firmware image&#10;Built / flashed with ESP-IDF" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#302810;strokeColor=#f7d653;strokeWidth=2;dashed=0;dashPattern=7 4;shape=note;size=16;" vertex="1" parent="esp32">
+          <mxGeometry x="320" y="50" width="310" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="firmware" value="SW  ESP-IDF drivetrain firmware · UART / motor output / measured encoders" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="esp32">
+          <mxGeometry x="20" y="180" width="610" height="325" as="geometry" />
+        </mxCell>
+        <mxCell id="motor-control" value="SW  STEP / DIR motor control&#10;Local command / encoder watchdogs" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="firmware">
+          <mxGeometry x="20" y="50" width="270" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="encoders" value="SW  AS5600 encoder acquisition&#10;Timed raw angles / UART feedback" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="firmware">
+          <mxGeometry x="320" y="50" width="270" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="portable-core" value="SW  Shared UART contracts&#10;CRC / session / sequence IDs" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="firmware">
+          <mxGeometry x="20" y="195" width="270" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lidar" value="SENSOR  RPLIDAR A2&#10;2D LiDAR" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=#1e2d14;strokeColor=#b7f451;strokeWidth=2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;" vertex="1" parent="robot">
+          <mxGeometry x="40" y="1070" width="250" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="camera" value="SENSOR  Orbbec Astra&#10;Depth camera" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#1e2d14;strokeColor=#b7f451;strokeWidth=2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;" vertex="1" parent="robot">
+          <mxGeometry x="354" y="1070" width="250" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="as5600" value="SENSOR  3 × AS5600&#10;Wheel-angle sensors" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#1e2d14;strokeColor=#b7f451;strokeWidth=2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;" vertex="1" parent="robot">
+          <mxGeometry x="1014" y="680" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cliff" value="SENSOR  Cliff detection&#10;Operational safety input [target]" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#1e2d14;strokeColor=#ffb454;strokeWidth=2;dashed=1;dashPattern=7 4;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;" vertex="1" parent="robot">
+          <mxGeometry x="1014" y="880" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="drivers" value="HW  3 × TMC2209&#10;STEP / DIR motor drivers" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;shape=rectangle;" vertex="1" parent="robot">
+          <mxGeometry x="1404" y="680" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="motors" value="HW  3 × NEMA17-05GM&#10;Geared stepper motors [target]" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ffb454;strokeWidth=3;shape=rectangle;dashed=1;dashPattern=7 4;" vertex="1" parent="robot">
+          <mxGeometry x="1404" y="880" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="power" value="HW  Battery power subsystem [target]" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#ffb454;fillColor=#291329;strokeColor=#ffb454;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;dashed=1;dashPattern=7 4;" vertex="1" parent="robot">
+          <mxGeometry x="40" y="1210" width="870" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="lab-supply" value="HW  3S LiPo + DALY BMS [target]" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=12;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ffb454;strokeWidth=3;shape=rectangle;dashed=1;dashPattern=7 4;" vertex="1" parent="power">
+          <mxGeometry x="20" y="48" width="390" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="buck-converter" value="HW  5 V buck converter&#10;Source selection / Pi electronics rail" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=12;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;shape=rectangle;" vertex="1" parent="power">
+          <mxGeometry x="440" y="48" width="410" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="target-note" value="Target: autonomous exploration, calibrated RGB-D / 3D mapping, geared drive and battery operation.&#10;Emergency-stop and cliff detection become functional; current capabilities remain documented in the Sprint 3 view." style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="1720" width="1728" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="LEGEND · shapes identify type; nesting means contains" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="1800.0" width="1728" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-hw" value="HW  Hardware" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;shape=rectangle;" vertex="1" parent="1">
+          <mxGeometry x="36.0" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-virtual" value="VIRTUAL  Container / network" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#201a3b;strokeColor=#b7a0ff;strokeWidth=2;shape=rectangle;" vertex="1" parent="1">
+          <mxGeometry x="282.8571428571429" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-sw" value="SW  Software" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="1">
+          <mxGeometry x="529.7142857142858" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-file" value="FILE  Files" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#302810;strokeColor=#ffe26a;strokeWidth=2;shape=note;size=16;" vertex="1" parent="1">
+          <mxGeometry x="776.5714285714286" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-data" value="DATA  Data object" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#2c183d;strokeColor=#d79aff;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=12;" vertex="1" parent="1">
+          <mxGeometry x="1023.4285714285714" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-sensor" value="SENSOR  Sensor" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#1e2d14;strokeColor=#b7f451;strokeWidth=2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;" vertex="1" parent="1">
+          <mxGeometry x="1270.2857142857142" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-cloud" value="Internet" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#332015;strokeColor=#ffb071;strokeWidth=2;shape=cloud;" vertex="1" parent="1">
+          <mxGeometry x="1517.142857142857" y="1842.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-status" value="Solid: implemented software / selected hardware     Dashed: planned work     → data     ↔ bidirectional" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="1911.0" width="1728" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-electrical" value="Pink dotted line without arrowheads: electrical actuation" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="1947.0" width="1728" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="HTTPS/WSS&#10;443 via proxy" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="target-browser" target="target-api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="10.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="Runtime JSON / TCP 8766&#10;Simulation source" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="target-api" target="simulation-runtime">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="218" />
+            </Array>
+            <mxPoint x="0.8950495035273889" y="-37.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="Physical runtime uplink&#10;WSS 443 / Ed25519" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="backend-link" target="target-api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="26" y="585" />
+              <mxPoint x="26" y="305" />
+              <mxPoint x="571" y="305" />
+            </Array>
+            <mxPoint x="140.5" y="2.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="C++" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="simulation-shared" target="simulation-gazebo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="0.0" y="-0.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="UART control / encoder feedback" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.4;entryPerimeter=0;" edge="1" parent="1" source="esp-adapter" target="firmware">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="486" y="792.5" />
+              <mxPoint x="486" y="880" />
+              <mxPoint x="1010" y="880" />
+              <mxPoint x="1010" y="710" />
+            </Array>
+            <mxPoint x="10.75" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="RPLIDAR serial / UART2" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="lidar" target="lidar-sdk">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="201" y="1330" />
+              <mxPoint x="46" y="1330" />
+              <mxPoint x="46" y="650" />
+              <mxPoint x="526" y="650" />
+              <mxPoint x="526" y="630" />
+            </Array>
+            <mxPoint x="224.0" y="472.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" value="USB / OpenNI2&#10;Colour + depth" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="camera" target="camera-driver">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="515" y="1355" />
+              <mxPoint x="291" y="1355" />
+            </Array>
+            <mxPoint x="218.0" y="-5.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" value="Measured frames" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="frames" target="slam">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="721" y="895" />
+              <mxPoint x="291" y="895" />
+            </Array>
+            <mxPoint x="101.5" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" value="I2C / PCA9548A&#10;Measured wheel angles" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="as5600" target="encoders">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1375" y="1090" />
+              <mxPoint x="1375" y="970" />
+              <mxPoint x="1720" y="970" />
+              <mxPoint x="1720" y="680" />
+            </Array>
+            <mxPoint x="-75.0" y="-10.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10" value="Local safety inputs [planned]" style="edgeStyle=none;rounded=0;html=0;strokeColor=#ffb454;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#ffb454;labelBackgroundColor=#080c18;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;dashed=1;dashPattern=7 4;" edge="1" parent="1" source="cliff" target="motor-control">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="1190" />
+              <mxPoint x="1025" y="1190" />
+              <mxPoint x="1025" y="680" />
+            </Array>
+            <mxPoint x="113.0" y="180.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-11" value="GPIO STEP / DIR" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="motor-control" target="drivers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1225" y="555" />
+              <mxPoint x="1750" y="555" />
+              <mxPoint x="1750" y="1005" />
+              <mxPoint x="1570" y="1005" />
+            </Array>
+            <mxPoint x="-270.0" y="-27.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-12" value="Motor drive wiring" style="edgeStyle=none;rounded=0;html=0;strokeColor=#ff85c5;strokeWidth=2.2;endArrow=none;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#ff85c5;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;dashed=1;dashPattern=2 4;" edge="1" parent="1" source="drivers" target="motors">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="0.0" y="10.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imu-driver" value="SW  MPU-9255 acquisition&#10;Linux I2C / timed gyro samples" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="sensor-pipeline">
+          <mxGeometry x="20" y="130" width="330" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="backend-link" value="SW  Authenticated backend link&#10;Outbound WSS / device identity" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-runtime">
+          <mxGeometry x="20" y="54" width="350" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pi-updater" value="SW  Pi UART firmware updater&#10;ESP32 application image upload&#10;Hash / boot verification / rollback" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-linux">
+          <mxGeometry x="440" y="690" width="410" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="recording" value="SW  Raw recording worker&#10;MCAP / CBOR / Zstd" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;dashed=0;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-runtime">
+          <mxGeometry x="440" y="424" width="370" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="spool" value="DATA  Local MCAP spool&#10;Delete only after durable ACK" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#2c183d;strokeColor=#d79aff;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=12;" vertex="1" parent="target-runtime">
+          <mxGeometry x="440" y="534" width="370" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="autonomy" value="SW  Exploration / navigation planner&#10;Autonomous velocity targets [target]" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#ffb454;strokeWidth=2;dashed=1;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-runtime">
+          <mxGeometry x="20" y="534" width="350" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="imu" value="SENSOR  MPU-9255&#10;Gyro / accelerometer / magnetometer" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=#1e2d14;strokeColor=#b7f451;strokeWidth=2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;" vertex="1" parent="robot">
+          <mxGeometry x="670" y="1070" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="emergency-stop" value="HW  Emergency-stop button&#10;Functional drive inhibit [target]" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ffb454;strokeWidth=3;shape=rectangle;dashed=1;dashPattern=7 4;" vertex="1" parent="robot">
+          <mxGeometry x="1014" y="1070" width="650" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="esp-updater" value="SW  UART application updater&#10;Inactive slot / SHA-256&#10;Boot confirmation / rollback" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="firmware">
+          <mxGeometry x="320" y="195" width="270" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-imu" value="I2C /dev/i2c-1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=0;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="imu" target="imu-driver">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="826" y="1310" />
+              <mxPoint x="926" y="1310" />
+              <mxPoint x="926" y="710" />
+            </Array>
+            <mxPoint x="-119.0" y="210.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-record" value="Raw frames" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="frames" target="recording">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="0.0" y="27.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-spool" value="Sealed MCAP" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="recording" target="spool">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="0.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-local" value="Local TCP 8766" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="backend-link" target="drive">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="0.0" y="2.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-update" value="UART application update" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="pi-updater" target="esp-updater">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="996" y="1193" />
+              <mxPoint x="996" y="940" />
+              <mxPoint x="1375" y="940" />
+              <mxPoint x="1375" y="825" />
+            </Array>
+            <mxPoint x="111.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-emergency" value="Emergency-stop integration [planned]" style="edgeStyle=none;rounded=0;html=0;strokeColor=#ffb454;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#ffb454;labelBackgroundColor=#080c18;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.68;entryPerimeter=0;dashed=1;dashPattern=7 4;" edge="1" parent="1" source="emergency-stop" target="motor-control">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1035" y="1475" />
+              <mxPoint x="1035" y="698" />
+            </Array>
+            <mxPoint x="145.0" y="323.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rgbd" value="SW  Calibrated RGB-D / 3D processing [target]" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#ffb454;strokeWidth=2;dashed=1;dashPattern=7 4;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="target-runtime">
+          <mxGeometry x="20" y="354" width="350" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-rgbd-input" value="Local IPC [target]" style="edgeStyle=none;rounded=0;html=0;strokeColor=#ffb454;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#ffb454;labelBackgroundColor=#080c18;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;dashed=1;dashPattern=7 4;" edge="1" parent="1" source="camera-driver" target="rgbd">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="66" y="1193" />
+              <mxPoint x="66" y="870" />
+            </Array>
+            <mxPoint x="144.0" y="88.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-rgbd-map" value="RGB-D" style="edgeStyle=none;rounded=0;html=0;strokeColor=#ffb454;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#ffb454;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;dashed=1;dashPattern=7 4;" edge="1" parent="1" source="rgbd" target="slam">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="-81.0" y="5.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-map-plan" value="Map / pose" style="edgeStyle=none;rounded=0;html=0;strokeColor=#ffb454;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#ffb454;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;dashed=1;dashPattern=7 4;" edge="1" parent="1" source="slam" target="autonomy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="-81.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-plan-drive" value="Velocity targets" style="edgeStyle=none;rounded=0;html=0;strokeColor=#ffb454;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#ffb454;labelBackgroundColor=#080c18;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;dashed=1;dashPattern=7 4;" edge="1" parent="1" source="autonomy" target="drive">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="106" y="1062.5" />
+              <mxPoint x="106" y="685" />
+            </Array>
+            <mxPoint x="299.0" y="236.25" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Start architecture · Sprint 1" id="system-diagram-start">
+    <mxGraphModel dx="7032" dy="3726" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-198" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6E6E6;" value="" vertex="1">
+          <mxGeometry height="2220" width="3200" x="-4430" y="-1120" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;&lt;font style=&quot;font-size: 35px;&quot;&gt;Robot Platform&lt;/font&gt;&lt;/b&gt;" mermaidId="n:Pi5" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=light-dark(#ffffde,#1f2020);strokeColor=light-dark(#aaaa33,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Onboard Compute - Raspberry Pi 5 / Bare-Metal Linux OS" id="Ea10MyZXjRwL8px2Zq6f-81">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="2000" width="1240" x="-4250" y="-980" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-98" connectable="0" parent="1" style="group;fillColor=#fff2cc;strokeColor=#d6b656;" value="" vertex="1">
+          <mxGeometry height="810" width="910" x="-4080" y="-800" as="geometry" />
+        </mxCell>
+        <UserObject label="Robot Application Layer" mermaidId="n:Pi5" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=light-dark(#ffffde,#1f2020);strokeColor=light-dark(#aaaa33,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Onboard Compute - Raspberry Pi 5 / Bare-Metal Linux OS" id="Ea10MyZXjRwL8px2Zq6f-79">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-98" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=light-dark(#ffffde,#1f2020);strokeColor=light-dark(#aaaa33,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="810" width="910" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-83" connectable="0" parent="Ea10MyZXjRwL8px2Zq6f-98" style="group" value="" vertex="1">
+          <mxGeometry height="296.62" width="495.04" x="207.48" y="473.38" as="geometry" />
+        </mxCell>
+        <UserObject label="Onboard Compute - Raspberry Pi 5 / Bare-Metal Linux/Raspberry Pi OS Lite" mermaidId="n:Pi5" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=light-dark(#ffffde,#1f2020);strokeColor=light-dark(#aaaa33,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Onboard Compute - Raspberry Pi 5 / Bare-Metal Linux OS" id="Ea10MyZXjRwL8px2Zq6f-68">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-83" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="261.62" width="495.04" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-144" parent="Ea10MyZXjRwL8px2Zq6f-83" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#FFF4C3;" value="Robot Runtime" vertex="1">
+          <mxGeometry height="120" width="140" x="177.51999999999998" y="70.81" as="geometry" />
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-145" parent="Ea10MyZXjRwL8px2Zq6f-144" style="text;strokeColor=#FFF4C3;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color: rgb(255, 244, 195);&quot;&gt;Telemetry &amp;amp; Control&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="140" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-146" parent="Ea10MyZXjRwL8px2Zq6f-144" style="text;strokeColor=#FFF4C3;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color: rgb(255, 244, 195);&quot;&gt;Sensor Data&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="140" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-147" parent="Ea10MyZXjRwL8px2Zq6f-144" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color: rgb(255, 244, 195);&quot;&gt;2D SLAM&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="140" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-84" connectable="0" parent="Ea10MyZXjRwL8px2Zq6f-98" style="group;fillColor=none;fontColor=#ffffff;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="319.7922077922078" width="495.04" x="207.48" y="84.15584415584416" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Sensor components&lt;/span&gt;" mermaidId="n:Pi5" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=light-dark(#ffffde,#1f2020);strokeColor=light-dark(#aaaa33,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Onboard Compute - Raspberry Pi 5 / Bare-Metal Linux OS" id="Ea10MyZXjRwL8px2Zq6f-77">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-84" style="html=1;whiteSpace=wrap;strokeWidth=3;verticalAlign=top;fillColor=none;strokeColor=default;fontColor=#ffffff;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;dashed=1;dashPattern=12 12;" vertex="1">
+            <mxGeometry height="319.7922077922078" width="495.04" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="LiDAR Sensor" mermaidId="n:LiDAR" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="LiDAR Sensor" id="Ea10MyZXjRwL8px2Zq6f-64">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-84" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="94.67532467532467" width="84.99506773333334" x="353.08242666666666" y="147.27272727272728" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="3D Camera" mermaidId="n:Camera" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="3D Camera" id="Ea10MyZXjRwL8px2Zq6f-65">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-84" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="94.67532467532467" width="80.51990613333332" x="80.0826208" y="147.27272727272728" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-148" edge="1" parent="Ea10MyZXjRwL8px2Zq6f-98" source="Ea10MyZXjRwL8px2Zq6f-64" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Ea10MyZXjRwL8px2Zq6f-146">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="603.12" y="440.06" />
+              <mxPoint x="190.06" y="440.06" />
+              <mxPoint x="190.06" y="619.24" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-157" connectable="0" parent="Ea10MyZXjRwL8px2Zq6f-148" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=15;" value="USB" vertex="1">
+          <mxGeometry relative="1" x="-0.2983" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-150" edge="1" parent="Ea10MyZXjRwL8px2Zq6f-98" source="Ea10MyZXjRwL8px2Zq6f-65" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Ea10MyZXjRwL8px2Zq6f-146">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="327.82" y="370.06" />
+              <mxPoint x="140.06" y="370.06" />
+              <mxPoint x="140.06" y="660.06" />
+              <mxPoint x="320.06" y="660.06" />
+              <mxPoint x="320.06" y="619.24" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-156" connectable="0" parent="Ea10MyZXjRwL8px2Zq6f-150" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=15;" value="USB" vertex="1">
+          <mxGeometry relative="1" x="-0.0932" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-99" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="710" width="910" x="-4080" y="150" as="geometry" />
+        </mxCell>
+        <UserObject label="Robot Mobility Layer (Base)" mermaidId="n:Hardware" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=light-dark(#ffffde,#1f2020);strokeColor=light-dark(#aaaa33,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Hardware &amp; Motor Layer" id="Ea10MyZXjRwL8px2Zq6f-61">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-99" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=light-dark(#ffffde,#1f2020);strokeColor=light-dark(#aaaa33,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;container=0;" vertex="1">
+            <mxGeometry height="710" width="910" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="BMS" mermaidId="n:MCU" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Microcontroller / BMS" id="Ea10MyZXjRwL8px2Zq6f-71">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-99" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="71.38370828653639" width="100.30522196559954" x="689.9974980344003" y="211.752038961089" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="LiFePO4 Battery" mermaidId="n:MCU" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Microcontroller / BMS" id="Ea10MyZXjRwL8px2Zq6f-73">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-99" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="71.38370828653639" width="100.30522196559954" x="529.9974980344003" y="423.34629171346353" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-75" edge="1" parent="Ea10MyZXjRwL8px2Zq6f-99" source="Ea10MyZXjRwL8px2Zq6f-71" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Ea10MyZXjRwL8px2Zq6f-73">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-176" connectable="0" parent="Ea10MyZXjRwL8px2Zq6f-99" style="group" value="" vertex="1">
+          <mxGeometry height="215" width="270" x="310" y="80" as="geometry" />
+        </mxCell>
+        <UserObject label="Microcontroller / ESP32 Module" mermaidId="n:Pi5" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=light-dark(#ffffde,#1f2020);strokeColor=light-dark(#aaaa33,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Onboard Compute - Raspberry Pi 5 / Bare-Metal Linux OS" id="Ea10MyZXjRwL8px2Zq6f-167">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-176" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="215" width="270" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-172" parent="Ea10MyZXjRwL8px2Zq6f-176" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#FFF4C3;" value="Control Loop" vertex="1">
+          <mxGeometry height="97.89473684210526" width="140" x="65" y="50.00473684210526" as="geometry" />
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-173" parent="Ea10MyZXjRwL8px2Zq6f-172" style="text;strokeColor=#FFF4C3;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color: rgb(255, 244, 195);&quot;&gt;Motor Controls&lt;/span&gt;" vertex="1">
+          <mxGeometry height="33.94736842105263" width="140" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-174" parent="Ea10MyZXjRwL8px2Zq6f-172" style="text;strokeColor=#FFF4C3;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color: rgb(255, 244, 195);&quot;&gt;Odometry&lt;/span&gt;" vertex="1">
+          <mxGeometry height="33.94736842105263" width="140" y="63.94736842105263" as="geometry" />
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-180" parent="Ea10MyZXjRwL8px2Zq6f-176" style="text;strokeColor=#FFF4C3;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color: rgb(255, 244, 195);&quot;&gt;Battery Management&lt;/span&gt;" vertex="1">
+          <mxGeometry height="33.94736842105263" width="140" x="65" y="147.90000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-188" edge="1" parent="Ea10MyZXjRwL8px2Zq6f-176" source="Ea10MyZXjRwL8px2Zq6f-167" style="endArrow=classic;html=1;rounded=0;exitX=0.003;exitY=0.304;exitDx=0;exitDy=0;exitPerimeter=0;entryX=-0.001;entryY=0.159;entryDx=0;entryDy=0;entryPerimeter=0;" target="Ea10MyZXjRwL8px2Zq6f-172" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="40" y="90" as="sourcePoint" />
+            <mxPoint x="90" y="40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-185" edge="1" parent="Ea10MyZXjRwL8px2Zq6f-99" source="Ea10MyZXjRwL8px2Zq6f-63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Ea10MyZXjRwL8px2Zq6f-184">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Motor Drivers" mermaidId="n:Motors" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Motor Drivers &amp; Wheels" id="Ea10MyZXjRwL8px2Zq6f-63">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-99" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="71.38370828653639" width="105.87773429702176" x="210" y="422.995126630968" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-177" edge="1" parent="Ea10MyZXjRwL8px2Zq6f-99" source="Ea10MyZXjRwL8px2Zq6f-173" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Ea10MyZXjRwL8px2Zq6f-63">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-179" connectable="0" parent="Ea10MyZXjRwL8px2Zq6f-177" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="GPIO PWM" vertex="1">
+          <mxGeometry relative="1" x="0.5888" y="-3" as="geometry">
+            <mxPoint x="3" y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-183" edge="1" parent="Ea10MyZXjRwL8px2Zq6f-99" source="Ea10MyZXjRwL8px2Zq6f-182" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Ea10MyZXjRwL8px2Zq6f-174">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Wheel sensors/encoders" mermaidId="n:Motors" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Motor Drivers &amp; Wheels" id="Ea10MyZXjRwL8px2Zq6f-182">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-99" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="86.65" width="140" x="350" y="423.35" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-186" edge="1" parent="Ea10MyZXjRwL8px2Zq6f-99" source="Ea10MyZXjRwL8px2Zq6f-184" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="Ea10MyZXjRwL8px2Zq6f-182">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Wheels" mermaidId="n:Motors" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Motor Drivers &amp; Wheels" id="Ea10MyZXjRwL8px2Zq6f-184">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-99" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="71.38370828653639" width="105.87773429702176" x="290" y="560" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-187" connectable="0" parent="Ea10MyZXjRwL8px2Zq6f-99" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=15;" value="GPIO SPI" vertex="1">
+          <mxGeometry x="420" y="370" as="geometry">
+            <mxPoint x="1" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-189" edge="1" parent="Ea10MyZXjRwL8px2Zq6f-99" source="Ea10MyZXjRwL8px2Zq6f-180" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Ea10MyZXjRwL8px2Zq6f-71">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-190" connectable="0" parent="Ea10MyZXjRwL8px2Zq6f-189" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="GPIO UART / I2C" vertex="1">
+          <mxGeometry relative="1" x="0.3808" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-120" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="1170" width="1174.5" x="-2635.5" y="-440" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;&lt;font style=&quot;font-size: 35px;&quot;&gt;Server/VM&lt;/font&gt;&lt;/b&gt;" mermaidId="n:Pi5" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=light-dark(#ffffde,#1f2020);strokeColor=light-dark(#aaaa33,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Onboard Compute - Raspberry Pi 5 / Bare-Metal Linux OS" id="Ea10MyZXjRwL8px2Zq6f-97">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-120" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="1310" width="1129" x="-34.5" y="-290" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Web Dashboard" mermaidId="n:Hardware" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=light-dark(#ffffde,#1f2020);strokeColor=light-dark(#aaaa33,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Hardware &amp; Motor Layer" id="Ea10MyZXjRwL8px2Zq6f-88">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-120" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=light-dark(#ffffde,#1f2020);strokeColor=light-dark(#aaaa33,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;container=0;" vertex="1">
+            <mxGeometry height="240" width="720" x="170" y="-60" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Virtual Drive Control" mermaidId="n:Joystick" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Virtual Drive Control" id="Ea10MyZXjRwL8px2Zq6f-89">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-120" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="60" width="208" x="210" y="33" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="React Dashboard - Config &amp; Monitoring" mermaidId="n:UI" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="React Dashboard - Config &amp; Monitoring" id="Ea10MyZXjRwL8px2Zq6f-90">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-120" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="337" x="520" y="33" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Backend" mermaidId="n:BackendServer" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=light-dark(#ffffde,#1f2020);strokeColor=light-dark(#aaaa33,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="External Backend Server" id="Ea10MyZXjRwL8px2Zq6f-91">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-120" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=light-dark(#ffffde,#1f2020);strokeColor=light-dark(#aaaa33,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="405" width="820" x="120" y="390" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="API / WebSockets Gateway" mermaidId="n:API" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="API / WebSockets Gateway" id="Ea10MyZXjRwL8px2Zq6f-92">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-91" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="76.73684210526315" width="362.0593368237348" x="57.24258289703316" y="63.94736842105263" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Database / Data Storage" mermaidId="n:DB" mermaidBaseStyle="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1;whiteSpace=wrap;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Database / Data Storage" id="Ea10MyZXjRwL8px2Zq6f-93">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-91" style="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1;whiteSpace=wrap;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="95.21052631578947" width="271.90226876090753" x="498.0104712041885" y="240.00315789473683" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Data &amp; 3D Processing Engine" mermaidId="n:Processing" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Data &amp; 3D Processing Engine" id="Ea10MyZXjRwL8px2Zq6f-94">
+          <mxCell parent="Ea10MyZXjRwL8px2Zq6f-91" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="76.73684210526315" width="376.36998254799306" x="50.08726003490402" y="284.2105263157895" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:API-&gt;DB#0" mermaidBaseStyle="curved=1;startArrow=block;startSize=7;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.98;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="Ea10MyZXjRwL8px2Zq6f-95">
+          <mxCell edge="1" parent="Ea10MyZXjRwL8px2Zq6f-91" source="Ea10MyZXjRwL8px2Zq6f-92" style="curved=1;startArrow=block;startSize=7;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0.5;entryY=0;rounded=0;exitDx=0;exitDy=0;" target="Ea10MyZXjRwL8px2Zq6f-93">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="633.9616055846423" y="190.42105263157893" />
+                <mxPoint x="633.9616055846423" y="238.73684210526315" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:API-&gt;Processing#0" mermaidBaseStyle="curved=1;startArrow=block;startSize=7;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="Ea10MyZXjRwL8px2Zq6f-96">
+          <mxCell edge="1" parent="Ea10MyZXjRwL8px2Zq6f-91" source="Ea10MyZXjRwL8px2Zq6f-92" style="curved=1;startArrow=block;startSize=7;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="Ea10MyZXjRwL8px2Zq6f-94">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-112" edge="1" parent="Ea10MyZXjRwL8px2Zq6f-120" source="Ea10MyZXjRwL8px2Zq6f-92" style="endArrow=classic;startArrow=classic;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="Ea10MyZXjRwL8px2Zq6f-88" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="358.27" y="290" />
+              <mxPoint x="530" y="290" />
+            </Array>
+            <mxPoint x="410" y="480" as="sourcePoint" />
+            <mxPoint x="460" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-113" parent="Ea10MyZXjRwL8px2Zq6f-120" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;" value="WebSockets" vertex="1">
+          <mxGeometry height="40" width="120" x="390" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-191" edge="1" parent="Ea10MyZXjRwL8px2Zq6f-120" source="Ea10MyZXjRwL8px2Zq6f-89" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="Ea10MyZXjRwL8px2Zq6f-88" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="314" y="130" />
+              <mxPoint x="530" y="130" />
+            </Array>
+            <mxPoint x="455.5" y="-40" as="sourcePoint" />
+            <mxPoint x="505.5" y="-90" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-194" connectable="0" parent="Ea10MyZXjRwL8px2Zq6f-191" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="WebSockets" vertex="1">
+          <mxGeometry relative="1" x="-0.2288" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-196" edge="1" parent="Ea10MyZXjRwL8px2Zq6f-120" source="Ea10MyZXjRwL8px2Zq6f-88" style="endArrow=classic;startArrow=classic;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="Ea10MyZXjRwL8px2Zq6f-90" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="530" y="130" />
+              <mxPoint x="688.5" y="130" />
+            </Array>
+            <mxPoint x="535.5" y="200" as="sourcePoint" />
+            <mxPoint x="585.5" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-197" connectable="0" parent="Ea10MyZXjRwL8px2Zq6f-196" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="WebSockets" vertex="1">
+          <mxGeometry relative="1" x="0.0002" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-160" edge="1" parent="1" source="Ea10MyZXjRwL8px2Zq6f-167" style="endArrow=classic;startArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.308;exitDx=0;exitDy=0;exitPerimeter=0;" target="Ea10MyZXjRwL8px2Zq6f-145" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="-3820" y="296.22" />
+              <mxPoint x="-3820" y="60" />
+              <mxPoint x="-3820" y="-210.81" />
+            </Array>
+            <mxPoint x="-3810" as="sourcePoint" />
+            <mxPoint x="-3760" y="-50" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-161" connectable="0" parent="Ea10MyZXjRwL8px2Zq6f-160" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;UART / Serial&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1965" as="geometry">
+            <mxPoint x="3" y="18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-204" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 35px;&quot;&gt;Robo-twin | System Architecture Diagram&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="780" x="-2020" y="-1080" as="geometry" />
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-205" edge="1" parent="1" source="Ea10MyZXjRwL8px2Zq6f-146" style="endArrow=classic;startArrow=classic;html=1;rounded=0;exitX=1.002;exitY=0.027;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Ea10MyZXjRwL8px2Zq6f-92" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="-2860" y="-195" />
+              <mxPoint x="-2860" y="52.32" />
+            </Array>
+            <mxPoint x="-3070" y="-160" as="sourcePoint" />
+            <mxPoint x="-3020" y="-210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ea10MyZXjRwL8px2Zq6f-154" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;" value="&lt;font style=&quot;font-size: 25px;&quot;&gt;TCP / WebSockets&lt;/font&gt;" vertex="1">
+          <mxGeometry height="86.65" width="240" x="-2970" y="-120" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

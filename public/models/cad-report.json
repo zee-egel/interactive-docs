@@ -1,0 +1,730 @@
+{
+  "units": "metres",
+  "axis": "CAD (x,y,z) \u2192 browser (x,z,-y)",
+  "files": [
+    {
+      "file": "docs/CAD/ColumBotv2/LazerCut_all.FCStd",
+      "node": "v2-lower-deck",
+      "partId": "chassis",
+      "fit": "Saved sketch XY and Z; 3 mm study thickness below the sketch plane",
+      "renderBoundsM": [
+        [
+          -0.13656653743395275,
+          0.017,
+          -0.1365035868134329
+        ],
+        [
+          0.13656653743395283,
+          0.02,
+          0.1278810594962263
+        ]
+      ],
+      "triangles": 8124
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/LazerCut_all.FCStd",
+      "node": "v2-mid-deck",
+      "partId": "mid-deck",
+      "fit": "Saved sketch XY and Z; 3 mm study thickness below the sketch plane",
+      "renderBoundsM": [
+        [
+          -0.13656653743395283,
+          0.077,
+          -0.13650358681343283
+        ],
+        [
+          0.13656436372919156,
+          0.08,
+          0.1278810594962263
+        ]
+      ],
+      "triangles": 5372
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/LazerCut_all.FCStd",
+      "node": "v2-top-deck",
+      "partId": "platform",
+      "fit": "Saved sketch XY and Z; 3 mm study thickness below the sketch plane",
+      "renderBoundsM": [
+        [
+          -0.13955139998751376,
+          0.097,
+          -0.13955772152471604
+        ],
+        [
+          0.1395630859215633,
+          0.1,
+          0.13954459683742618
+        ]
+      ],
+      "triangles": 74864
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/SideFrontv1.FCStd",
+      "node": "SideFrontv1",
+      "partId": "shell",
+      "fit": "Saved XY, registered to the lower deck screw pattern",
+      "renderBoundsM": [
+        [
+          -0.09193726572280822,
+          0.017,
+          -0.13951135535363687
+        ],
+        [
+          0.09193726572280829,
+          0.08760000000000005,
+          -0.08464099980015508
+        ]
+      ],
+      "triangles": 4492
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/SideLeftv1.FCStd",
+      "node": "SideLeftv1",
+      "partId": "shell",
+      "fit": "Saved XY, registered to the lower deck screw pattern",
+      "renderBoundsM": [
+        [
+          -0.139585873375534,
+          0.017000000000000057,
+          -0.02709948075332525
+        ],
+        [
+          -0.04250181864521407,
+          0.0876000000000001,
+          0.13214053458753927
+        ]
+      ],
+      "triangles": 4298
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/SideRightv1.FCStd",
+      "node": "SideRightv1",
+      "partId": "shell",
+      "fit": "Saved XY, registered to the lower deck screw pattern",
+      "renderBoundsM": [
+        [
+          0.04250181864521408,
+          0.017000000000000046,
+          -0.02709948075332538
+        ],
+        [
+          0.13958587337553396,
+          0.08760000000000011,
+          0.13214053458753927
+        ]
+      ],
+      "triangles": 4890
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/CameraHolderv1.FCStd",
+      "node": "CameraHolderv1",
+      "partId": "chassis",
+      "fit": "Saved XY, registered to the lower deck screw pattern",
+      "renderBoundsM": [
+        [
+          -0.05399597226616527,
+          0.02,
+          -0.13241985791825808
+        ],
+        [
+          0.053995972266165246,
+          0.0369,
+          -0.09880448366812329
+        ]
+      ],
+      "triangles": 3594
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/BatteryHolderv1.FCStd",
+      "node": "BatteryHolderv1",
+      "partId": "battery",
+      "fit": "Saved XY, registered to the lower deck screw pattern",
+      "renderBoundsM": [
+        [
+          -0.1345772684776474,
+          0.02410000000000001,
+          0.01902505714312471
+        ],
+        [
+          -0.05899831183028855,
+          0.043000000000000003,
+          0.10557162379003217
+        ]
+      ],
+      "triangles": 3234
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/FanHolderv1.FCStd",
+      "node": "FanHolderv1",
+      "partId": "fan",
+      "fit": "Saved XY, registered to the lower deck screw pattern",
+      "renderBoundsM": [
+        [
+          0.11319893741075769,
+          0.01999999999998368,
+          -0.001843643315008535
+        ],
+        [
+          0.1395836168195602,
+          0.08760000000000073,
+          0.04112999548380385
+        ]
+      ],
+      "triangles": 2168
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/MidToTopSupportv2.FCStd",
+      "node": "deck-support-0",
+      "partId": "mid-deck",
+      "fit": "Top screw pair located from TOP1; upper/lower hand and height inferred",
+      "renderBoundsM": [
+        [
+          -0.12325626998804556,
+          0.064,
+          -0.07397743009431312
+        ],
+        [
+          -0.04410080925084888,
+          0.1,
+          -0.024682231369293876
+        ]
+      ],
+      "triangles": 1948
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/MidToTopSupportv2.FCStd",
+      "node": "deck-support-1",
+      "partId": "mid-deck",
+      "fit": "Top screw pair located from TOP1; upper/lower hand and height inferred",
+      "renderBoundsM": [
+        [
+          0.04410080925084887,
+          0.064,
+          -0.07397743009431304
+        ],
+        [
+          0.1232562699880456,
+          0.1,
+          -0.024682231369293876
+        ]
+      ],
+      "triangles": 1948
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/MidToTopSupportv2.FCStd",
+      "node": "deck-support-2",
+      "partId": "mid-deck",
+      "fit": "Top screw pair located from TOP1; upper/lower hand and height inferred",
+      "renderBoundsM": [
+        [
+          -0.004871620744702163,
+          0.064,
+          0.05120203958278457
+        ],
+        [
+          0.0048716207447020736,
+          0.1,
+          0.13950396554359557
+        ]
+      ],
+      "triangles": 1948
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/SideFrontv1.FCStd",
+      "node": "astra-housing",
+      "partId": "camera",
+      "fit": "Camera reference solid in the matching front panel file",
+      "renderBoundsM": [
+        [
+          -0.08348388906466105,
+          0.0363,
+          -0.14766100000000007
+        ],
+        [
+          0.08348388906466105,
+          0.06830000000000001,
+          -0.09766099999999997
+        ]
+      ],
+      "triangles": 284
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/battery_dummy.FCStd",
+      "node": "red-power-pack",
+      "partId": "battery",
+      "fit": "135 mm pack stands on its 23 mm side in Sketch001",
+      "renderBoundsM": [
+        [
+          -0.13705849999999997,
+          0.025,
+          -0.009039999999999992
+        ],
+        [
+          -0.047999700000000006,
+          0.068,
+          0.11861400000000001
+        ]
+      ],
+      "triangles": 32
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/BatteryCoverv1.FCStd",
+      "node": "battery-cover",
+      "partId": "shell",
+      "fit": "Shell-radius registration to the battery side; installed angle estimated",
+      "renderBoundsM": [
+        [
+          -0.1395875769749495,
+          0.03,
+          -0.01219346744417453
+        ],
+        [
+          -0.05275812849179953,
+          0.07870000000000002,
+          0.12760408181466937
+        ]
+      ],
+      "triangles": 700
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/MotorHolderBottomv1.FCStd",
+      "node": "motor-lower-0",
+      "partId": "drivetrain",
+      "fit": "Registered from lower-deck M3 pattern",
+      "renderBoundsM": [
+        [
+          0.005740052581894957,
+          0.017849999999999953,
+          -0.06944824862937148
+        ],
+        [
+          0.09221234548593259,
+          0.050150000000000146,
+          0.008896937290040938
+        ]
+      ],
+      "triangles": 5312
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/MotorHolderTopv1.FCStd",
+      "node": "motor-upper-0",
+      "partId": "drivetrain",
+      "fit": "Mirrored about the motor axis and registered to the matching MID pattern",
+      "renderBoundsM": [
+        [
+          0.005740052581894964,
+          0.05014999999999985,
+          -0.06944824916975745
+        ],
+        [
+          0.0922123451456566,
+          0.08245000000000002,
+          0.008896937290040938
+        ]
+      ],
+      "triangles": 5224
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/EncoderHolderv2.FCStd",
+      "node": "encoder-holder-0",
+      "partId": "encoders",
+      "fit": "Concentric with the V2 motor and wheel; axial spacing is estimated",
+      "renderBoundsM": [
+        [
+          0.07249132319003337,
+          0.03000065443725755,
+          -0.06661934512696618
+        ],
+        [
+          0.09523874496412912,
+          0.07029934556274245,
+          -0.030219654873033748
+        ]
+      ],
+      "triangles": 4048
+    },
+    {
+      "file": "JOY-IT_NEMA17-05GM.step",
+      "node": "joy-it-motor-0",
+      "partId": "drivetrain",
+      "fit": "Gear face seated against the holder pilot shoulder",
+      "renderBoundsM": [
+        [
+          0.005818513550977698,
+          0.029,
+          -0.059443745495292404
+        ],
+        [
+          0.0953243262206023,
+          0.0713,
+          0.007723732209283995
+        ]
+      ],
+      "triangles": 20586
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/MotorHolderBottomv1.FCStd",
+      "node": "motor-lower-1",
+      "partId": "drivetrain",
+      "fit": "Registered from lower-deck M3 pattern",
+      "renderBoundsM": [
+        [
+          -0.09221234514565657,
+          0.017849999999999953,
+          -0.0694482491697575
+        ],
+        [
+          -0.0057400525818949435,
+          0.050150000000000146,
+          0.008896937290040924
+        ]
+      ],
+      "triangles": 5312
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/MotorHolderTopv1.FCStd",
+      "node": "motor-upper-1",
+      "partId": "drivetrain",
+      "fit": "Mirrored about the motor axis and registered to the matching MID pattern",
+      "renderBoundsM": [
+        [
+          -0.09221234548593259,
+          0.05014999999999985,
+          -0.06944824862937153
+        ],
+        [
+          -0.0057400525818949435,
+          0.08245000000000002,
+          0.008896937290040924
+        ]
+      ],
+      "triangles": 5224
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/EncoderHolderv2.FCStd",
+      "node": "encoder-holder-1",
+      "partId": "encoders",
+      "fit": "Concentric with the V2 motor and wheel; axial spacing is estimated",
+      "renderBoundsM": [
+        [
+          -0.09523874496412911,
+          0.03000065443725755,
+          -0.06661934512696624
+        ],
+        [
+          -0.07249132319003333,
+          0.07029934556274245,
+          -0.030219654873033817
+        ]
+      ],
+      "triangles": 4048
+    },
+    {
+      "file": "JOY-IT_NEMA17-05GM.step",
+      "node": "joy-it-motor-1",
+      "partId": "drivetrain",
+      "fit": "Gear face seated against the holder pilot shoulder",
+      "renderBoundsM": [
+        [
+          -0.09571737873212363,
+          0.029,
+          -0.05944374549529246
+        ],
+        [
+          -0.007718513550977676,
+          0.0713,
+          0.012089499874261278
+        ]
+      ],
+      "triangles": 20586
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/MotorHolderBottomv1.FCStd",
+      "node": "motor-lower-2",
+      "partId": "drivetrain",
+      "fit": "Registered from lower-deck M3 pattern",
+      "renderBoundsM": [
+        [
+          -0.029145972859722386,
+          0.017849999999999953,
+          0.0188389999999999
+        ],
+        [
+          0.02914597227463472,
+          0.050150000000000146,
+          0.09133900000000006
+        ]
+      ],
+      "triangles": 5312
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/MotorHolderTopv1.FCStd",
+      "node": "motor-upper-2",
+      "partId": "drivetrain",
+      "fit": "Mirrored about the motor axis and registered to the matching MID pattern",
+      "renderBoundsM": [
+        [
+          -0.02914597227463472,
+          0.05014999999999985,
+          0.018838999999999915
+        ],
+        [
+          0.029145972859722386,
+          0.08245000000000002,
+          0.09133900000000006
+        ]
+      ],
+      "triangles": 5224
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/EncoderHolderv2.FCStd",
+      "node": "encoder-holder-2",
+      "partId": "encoders",
+      "fit": "Concentric with the V2 motor and wheel; axial spacing is estimated",
+      "renderBoundsM": [
+        [
+          -0.020149345562742445,
+          0.03000065443725755,
+          0.095339
+        ],
+        [
+          0.020149345562742445,
+          0.07029934556274245,
+          0.098339
+        ]
+      ],
+      "triangles": 4048
+    },
+    {
+      "file": "JOY-IT_NEMA17-05GM.step",
+      "node": "joy-it-motor-2",
+      "partId": "drivetrain",
+      "fit": "Gear face seated against the holder pilot shoulder",
+      "renderBoundsM": [
+        [
+          -0.02115,
+          0.029,
+          0.02103899999999999
+        ],
+        [
+          0.027649999999999997,
+          0.0713,
+          0.108339
+        ]
+      ],
+      "triangles": 20586
+    },
+    {
+      "file": "rpi-5b_no_graphics.step",
+      "node": "raspberry-pi-5",
+      "partId": "pi",
+      "fit": "The 58 \u00d7 49 mm BOTTOM mounting pattern and Sketch001 envelope place the PCB; USB clocking inferred from the access opening",
+      "renderBoundsM": [
+        [
+          -0.12426192378864669,
+          0.021000000034332,
+          -0.012947346400575257
+        ],
+        [
+          -0.022215450501237497,
+          0.03997599999203401,
+          0.07643224737967134
+        ]
+      ],
+      "triangles": 216894
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/BoardHolderv2.FCStd",
+      "node": "electronics-carrier",
+      "partId": "drivers",
+      "fit": "Three matching BOTTOM screw centres locate the carrier",
+      "renderBoundsM": [
+        [
+          0.02375961244437491,
+          0.02,
+          -0.02734889443242206
+        ],
+        [
+          0.12998280831706166,
+          0.0265,
+          0.07044852700345666
+        ]
+      ],
+      "triangles": 2336
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/BoardHolderv2.FCStd",
+      "node": "carrier-board",
+      "partId": "drivers",
+      "fit": "Board volume estimated from the carrier",
+      "renderBoundsM": [
+        [
+          0.029705898384862237,
+          0.027,
+          -0.027110625842204087
+        ],
+        [
+          0.12765780366869514,
+          0.0286,
+          0.06754705080756888
+        ]
+      ],
+      "triangles": 12
+    },
+    {
+      "file": "TMC2209-v1.3.step",
+      "node": "tmc2209-0",
+      "partId": "drivers",
+      "fit": "Module grouping estimated on the located V2 carrier",
+      "renderBoundsM": [
+        [
+          0.044464228634059945,
+          0.028698559218087755,
+          -0.0002084478631250022
+        ],
+        [
+          0.06968186446022857,
+          0.04045000000000001,
+          0.02314977893974421
+        ]
+      ],
+      "triangles": 46714
+    },
+    {
+      "file": "TMC2209-v1.3.step",
+      "node": "tmc2209-1",
+      "partId": "drivers",
+      "fit": "Module grouping estimated on the located V2 carrier",
+      "renderBoundsM": [
+        [
+          0.054964228634059954,
+          0.028698559218087755,
+          0.01797808561634821
+        ],
+        [
+          0.08018186446022858,
+          0.04045000000000001,
+          0.041336312419217425
+        ]
+      ],
+      "triangles": 46714
+    },
+    {
+      "file": "TMC2209-v1.3.step",
+      "node": "tmc2209-2",
+      "partId": "drivers",
+      "fit": "Module grouping estimated on the located V2 carrier",
+      "renderBoundsM": [
+        [
+          0.06546422863405996,
+          0.028698559218087755,
+          0.036164619095821415
+        ],
+        [
+          0.09068186446022858,
+          0.04045000000000001,
+          0.059522845898690634
+        ]
+      ],
+      "triangles": 46714
+    },
+    {
+      "file": "docs/CAD/Lidar_sensor_(simplified).FCStd",
+      "node": "lidar",
+      "partId": "lidar",
+      "fit": "Centred in the V2 middle-deck opening below the top deck; seating height and connector clocking are estimated",
+      "renderBoundsM": [
+        [
+          -0.03785,
+          0.055700000000000006,
+          -0.03781188756858876
+        ],
+        [
+          0.03785,
+          0.0965,
+          0.03781188756858877
+        ]
+      ],
+      "triangles": 5026
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/IMUSupportv2.FCStd",
+      "node": "IMUSupportv2",
+      "partId": "imu",
+      "fit": "Candidate position from BOTTOM hole pair",
+      "renderBoundsM": [
+        [
+          0.0465,
+          0.02,
+          0.087339
+        ],
+        [
+          0.0585,
+          0.031,
+          0.113339
+        ]
+      ],
+      "triangles": 588
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/PowerSwitchHolderv2.FCStd",
+      "node": "PowerSwitchHolderv2",
+      "partId": "power",
+      "fit": "Register to the switch footprint in Sketch001",
+      "renderBoundsM": [
+        [
+          0.048,
+          0.019999999999999997,
+          0.102339
+        ],
+        [
+          0.0697,
+          0.0846,
+          0.11333899999999998
+        ]
+      ],
+      "triangles": 2136
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/usbcHolder.FCStd",
+      "node": "usbcHolder",
+      "partId": "power",
+      "fit": "Register to the USB-C footprint in Sketch001",
+      "renderBoundsM": [
+        [
+          0.07055,
+          0.02,
+          0.08843899999999999
+        ],
+        [
+          0.08225,
+          0.0303,
+          0.09533900000000001
+        ]
+      ],
+      "triangles": 324
+    },
+    {
+      "file": "docs/CAD/ColumBotv2/Voltmeter support.FCStd",
+      "node": "Voltmeter support",
+      "partId": "power",
+      "fit": "Register to the 25 \u00d7 20 mm footprint in Sketch001",
+      "renderBoundsM": [
+        [
+          0.021150000000000002,
+          0.02,
+          0.03501989188600374
+        ],
+        [
+          0.039113654022378846,
+          0.047450000000000006,
+          0.05920463509461102
+        ]
+      ],
+      "triangles": 1500
+    }
+  ],
+  "sourceSha256": "465856f21a803f03b6ec23aa43ea0d9e81409711c876041b5ab8bae2a86d62ed",
+  "assemblyBytes": 21710288
+}

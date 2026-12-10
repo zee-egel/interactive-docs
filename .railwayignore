@@ -1,0 +1,4 @@
+/cad-sources/
+/.ruff_cache/
+/reference-jesse*.png
+/*.tsbuildinfo

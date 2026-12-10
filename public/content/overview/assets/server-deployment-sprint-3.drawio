@@ -1,0 +1,417 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Robo-Twin architecture documentation" version="24.7.17" type="device">
+  <diagram id="system-diagram" name="Current deployment">
+    <mxGraphModel dx="1800" dy="3130" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="3130" math="0" shadow="0" background="#080c18">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Robo-Twin · RoboForge server and robot deployment" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=30;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="22" width="1728" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Sprint 3 · 16 November 2026 · AMD64 server hosting / CI complete; ARM64 onboard runtime" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="79" width="1728" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="operator" value="HW  Operator device · desktop / mobile" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="140" width="430" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="client-os" value="SW  Device operating system" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="operator">
+          <mxGeometry x="20" y="48" width="390" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" value="SW  Browser / React application" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="client-os">
+          <mxGeometry x="20" y="48" width="350" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="spa-client" value="FILE  HTML / CSS / JavaScript bundle" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#302810;strokeColor=#ffe26a;strokeWidth=2;shape=note;size=16;" vertex="1" parent="browser">
+          <mxGeometry x="20" y="48" width="310" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="internet" value="Internet" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=20;fontColor=#f7f9ff;fillColor=#332015;strokeColor=#ffb071;strokeWidth=2;shape=cloud;" vertex="1" parent="1">
+          <mxGeometry x="600" y="180" width="270" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudflare" value="SW  Configured Cloudflare ingress · production Compose option" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="140" width="670" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="dns" value="SW  DNS service&#10;Public hostname" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="cloudflare">
+          <mxGeometry x="20" y="60" width="270" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="edge" value="SW  HTTPS + Tunnel edge&#10;Public application entry" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="cloudflare">
+          <mxGeometry x="340" y="60" width="310" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="pi" value="HW  RoboForge · AMD64 web / backend / simulator host" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="530" width="1694" height="1210" as="geometry" />
+        </mxCell>
+        <mxCell id="linux" value="SW  Ubuntu 24.04 + Docker Engine" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="pi">
+          <mxGeometry x="20" y="48" width="1654" height="1134" as="geometry" />
+        </mxCell>
+        <mxCell id="network" value="VIRTUAL  Compose network · private service-name addressing" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#b7a0ff;fillColor=#201a3b;strokeColor=#b7a0ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="linux">
+          <mxGeometry x="20" y="48" width="1614" height="974" as="geometry" />
+        </mxCell>
+        <mxCell id="tunnel-container" value="VIRTUAL  cloudflared" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#b7a0ff;fillColor=#201a3b;strokeColor=#b7a0ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="network">
+          <mxGeometry x="40" y="64" width="250" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudflared" value="SW  cloudflared&#10;Outbound tunnel connector" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="tunnel-container">
+          <mxGeometry x="20" y="60" width="210" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="web-container" value="VIRTUAL  web container" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#b7a0ff;fillColor=#201a3b;strokeColor=#b7a0ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="network">
+          <mxGeometry x="394" y="64" width="350" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="caddy" value="SW  Caddy · HTTP server / reverse proxy" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="web-container">
+          <mxGeometry x="20" y="48" width="310" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="spa-server" value="FILE  Built SPA files · HTML / CSS / JS&#10;Drive / SLAM / camera / Maps" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#302810;strokeColor=#ffe26a;strokeWidth=2;shape=note;size=16;" vertex="1" parent="caddy">
+          <mxGeometry x="20" y="54" width="270" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="backend-container" value="VIRTUAL  backend container" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#b7a0ff;fillColor=#201a3b;strokeColor=#b7a0ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="network">
+          <mxGeometry x="894" y="64" width="650" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="SW  FastAPI / Uvicorn&#10;API / WebSockets / validated relay" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="backend-container">
+          <mxGeometry x="20" y="48" width="330" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="state" value="DATA  Live state / LiDAR history&#10;Latest camera JPEG (memory only)" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#2c183d;strokeColor=#d79aff;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=12;" vertex="1" parent="backend-container">
+          <mxGeometry x="40" y="130" width="250" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="schemas" value="FILE  app/protocol.py&#10;Validated event schemas" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#302810;strokeColor=#ffe26a;strokeWidth=2;shape=note;size=16;" vertex="1" parent="backend-container">
+          <mxGeometry x="340" y="130" width="270" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="wud-container" value="VIRTUAL  wud container" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#b7a0ff;fillColor=#201a3b;strokeColor=#b7a0ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="network">
+          <mxGeometry x="40" y="554" width="250" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="wud" value="SW  WUD · image watcher" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="wud-container">
+          <mxGeometry x="20" y="50" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="wud-data" value="DATA  wud_data volume" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#2c183d;strokeColor=#d79aff;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=12;" vertex="1" parent="wud-container">
+          <mxGeometry x="20" y="120" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="docker-api" value="SW  Docker Engine HTTP API&#10;Unix socket: /var/run/docker.sock&#10;Container builds / lifecycle" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="linux">
+          <mxGeometry x="414" y="1042" width="350" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pi-runner" value="SW  GitLab Runner&#10;AMD64 server images / preview jobs" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;dashed=0;" vertex="1" parent="linux">
+          <mxGeometry x="934" y="1042" width="610" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="simulator-container" value="VIRTUAL  simulator container · AMD64 runtime / Gazebo adapter" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#b7a0ff;fillColor=#201a3b;strokeColor=#b7a0ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="network">
+          <mxGeometry x="894" y="554" width="650" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="runtime" value="SW  robot_runtime · drive / collector / SLAM / recording" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="simulator-container">
+          <mxGeometry x="20" y="48" width="610" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="core" value="SW  robot_chassis library&#10;Kinematics + encoder odometry" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=12;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="runtime">
+          <mxGeometry x="20" y="50" width="270" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="gazebo" value="SW  Gazebo hardware adapter&#10;CPU LiDAR / encoders / IMU" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="runtime">
+          <mxGeometry x="320" y="50" width="270" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="developer" value="HW  Developer laptop" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="2320" width="560" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="dev-os" value="SW  Developer OS / toolchain" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="developer">
+          <mxGeometry x="20" y="48" width="520" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="tools" value="SW  Git + editor (e.g. VS Code)&#10;Node / Python / CMake / ESP-IDF" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="dev-os">
+          <mxGeometry x="20" y="52" width="480" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="gitlab-host" value="HW  GitLab hosting · managed by HvA" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="1900.0" width="1080" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="gitlab" value="SW  GitLab services" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="gitlab-host">
+          <mxGeometry x="20" y="48" width="1040" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" value="DATA  Git repository&#10;Sources + .gitlab-ci.yml" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#2c183d;strokeColor=#d79aff;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=12;" vertex="1" parent="gitlab">
+          <mxGeometry x="20" y="47" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ci-service" value="SW  GitLab CI/CD service" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="gitlab">
+          <mxGeometry x="330" y="47" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="pipeline" value="SW  CI/CD pipeline orchestration" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=12;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="ci-service">
+          <mxGeometry x="20" y="45" width="260" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="registry" value="SW  Container Registry :5050" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="gitlab">
+          <mxGeometry x="710" y="47" width="310" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="images" value="DATA  web / backend / simulator&#10;Docker image data" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#2c183d;strokeColor=#d79aff;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=12;" vertex="1" parent="registry">
+          <mxGeometry x="20" y="45" width="270" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="pages" value="SW  GitLab Pages · documentation hosting" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="gitlab">
+          <mxGeometry x="320" y="192" width="700" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="docs-files" value="FILE  Built MkDocs HTML / CSS / JS + diagram source and exports" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#302810;strokeColor=#ffe26a;strokeWidth=2;shape=note;size=16;" vertex="1" parent="pages">
+          <mxGeometry x="20" y="45" width="660" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="hva-runner-host" value="HW  HvA shared runner infrastructure" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="2620" width="690" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="hva-runner" value="SW  GitLab Runner · hva&#10;Regression jobs / MkDocs Pages" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="hva-runner-host">
+          <mxGeometry x="20" y="58" width="650" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="talos" value="HW  Talos · AMD64 build host" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="870" y="2320" width="860" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="talos-runner" value="SW  GitLab Runner · amd64-docker&#10;Docker executor · dependency-image builds" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="talos">
+          <mxGeometry x="20" y="58" width="820" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="current-note" value="Server images: web / backend / simulator → AMD64 RoboForge. Pi: ARM C++ runtime and separate Astra preview.&#10;CI migration complete: server images build for AMD64; Pi onboard code retains its ARM64 build." style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="2840" width="1728" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="LEGEND · shapes identify type; nesting means contains" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=17;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="2910.0" width="1728" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-hw" value="HW  Hardware" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;shape=rectangle;" vertex="1" parent="1">
+          <mxGeometry x="36.0" y="2952.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-virtual" value="VIRTUAL  Container / network" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#201a3b;strokeColor=#b7a0ff;strokeWidth=2;shape=rectangle;" vertex="1" parent="1">
+          <mxGeometry x="282.8571428571429" y="2952.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-sw" value="SW  Software" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="1">
+          <mxGeometry x="529.7142857142858" y="2952.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-file" value="FILE  Files" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#302810;strokeColor=#ffe26a;strokeWidth=2;shape=note;size=16;" vertex="1" parent="1">
+          <mxGeometry x="776.5714285714286" y="2952.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-data" value="DATA  Data object" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#2c183d;strokeColor=#d79aff;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=12;" vertex="1" parent="1">
+          <mxGeometry x="1023.4285714285714" y="2952.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-sensor" value="SENSOR  Sensor" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#1e2d14;strokeColor=#b7f451;strokeWidth=2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;" vertex="1" parent="1">
+          <mxGeometry x="1270.2857142857142" y="2952.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-cloud" value="Internet" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#f7f9ff;fillColor=#332015;strokeColor=#ffb071;strokeWidth=2;shape=cloud;" vertex="1" parent="1">
+          <mxGeometry x="1517.142857142857" y="2952.0" width="228.85714285714286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-status" value="Solid: implemented software / selected hosting     Dashed: planned work     → data     ↔ bidirectional" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#f7f9ff;fillColor=none;strokeColor=none;strokeWidth=2;text;align=left;verticalAlign=middle;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="3021.0" width="1728" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="HTTPS / WSS&#10;TCP 443" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1.0;exitY=0.2982456140350877;exitPerimeter=0;entryX=0.0;entryY=0.5294117647058824;entryPerimeter=0;" edge="1" parent="1" source="browser" target="internet">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="2.0" y="-25.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="DNS&#10;UDP / TCP 53" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1.0;exitY=0.35294117647058826;exitPerimeter=0;entryX=0.0;entryY=0.3076923076923077;entryPerimeter=0;" edge="1" parent="1" source="internet" target="dns">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="-5.0" y="-30.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="HTTPS / WSS · TCP 443" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;" edge="1" parent="1" source="internet" target="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="735" y="420" />
+              <mxPoint x="1555" y="420" />
+            </Array>
+            <mxPoint x="-15.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="Tunnel QUIC · UDP 7844&#10;HTTP/2 fallback · TCP 7844" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.0;exitY=0.3157894736842105;exitPerimeter=0;entryX=1.0;entryY=0.5384615384615384;entryPerimeter=0;" edge="1" parent="1" source="cloudflared" target="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="16" y="780" />
+              <mxPoint x="16" y="470" />
+              <mxPoint x="1760" y="470" />
+              <mxPoint x="1760" y="270" />
+            </Array>
+            <mxPoint x="312.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="HTTP / WS&#10;TCP 80" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1.0;exitY=0.42105263157894735;exitPerimeter=0;entryX=0.0;entryY=0.36619718309859156;entryPerimeter=0;" edge="1" parent="1" source="cloudflared" target="caddy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="1.0" y="-30.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="HTTP / WS&#10;TCP 8000" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1.0;exitY=0.22535211267605634;exitPerimeter=0;entryX=0.0;entryY=0.47761194029850745;entryPerimeter=0;" edge="1" parent="1" source="caddy" target="api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="0.0" y="-25.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" value="Runtime JSON / TCP 8766&#10;Simulation source" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.21621621621621623;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="backend-container" target="runtime">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1650" y="770" />
+              <mxPoint x="1650" y="1330.5" />
+            </Array>
+            <mxPoint x="-8.0" y="64.75" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" value="HTTP 3000 /deployment/" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=1;entryY=0.4;entryPerimeter=0;" edge="1" parent="1" source="caddy" target="wud">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="645" y="945" />
+              <mxPoint x="400" y="945" />
+              <mxPoint x="400" y="1250" />
+            </Array>
+            <mxPoint x="165.0" y="-24.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" value="Docker API / Unix socket" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.8;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="wud" target="docker-api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="1270" />
+              <mxPoint x="400" y="1580" />
+              <mxPoint x="645" y="1580" />
+            </Array>
+            <mxPoint x="135.0" y="39.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10" value="Git / HTTPS 443" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="tools" target="repo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="2465" />
+              <mxPoint x="640" y="2040" />
+            </Array>
+            <mxPoint x="90.0" y="80.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-11" value="Docker HTTP API&#10;Unix socket" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="pi-runner" target="docker-api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="0.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-12" value="Jobs / status · HTTPS 443" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="pi-runner" target="ci-service">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1728" y="1655" />
+              <mxPoint x="1728" y="1855" />
+              <mxPoint x="1150" y="1855" />
+            </Array>
+            <mxPoint x="-233.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-13" value="Registry HTTPS 5050 / publish" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.80645;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="pi-runner" target="registry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1295" y="1790" />
+              <mxPoint x="1630" y="1790" />
+            </Array>
+            <mxPoint x="-45.00000000030491" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-14" value="Jobs / status · HTTPS 443" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0;entryY=0.65;entryPerimeter=0;" edge="1" parent="1" source="hva-runner" target="ci-service">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="381" y="2575" />
+              <mxPoint x="620" y="2575" />
+              <mxPoint x="620" y="2160" />
+              <mxPoint x="960" y="2160" />
+              <mxPoint x="960" y="2053.5" />
+            </Array>
+            <mxPoint x="180.0" y="-135.25" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-15" value="Artifacts / HTTPS 443" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.6;exitY=0;exitPerimeter=0;entryX=0.485714;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="hva-runner" target="pages">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="2590" />
+              <mxPoint x="820" y="2590" />
+              <mxPoint x="820" y="2290" />
+              <mxPoint x="1330" y="2290" />
+            </Array>
+            <mxPoint x="280.0" y="-94.04543109092356" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-16" value="Jobs / status · HTTPS 443" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0.5;exitY=0;exitPerimeter=0;entryX=1;entryY=0.2;entryPerimeter=0;" edge="1" parent="1" source="talos-runner" target="ci-service">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1300" y="2260" />
+              <mxPoint x="1748" y="2260" />
+              <mxPoint x="1748" y="2115" />
+              <mxPoint x="1340" y="2115" />
+              <mxPoint x="1340" y="2013" />
+            </Array>
+            <mxPoint x="-198.0" y="64.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-17" value="AMD64 dependency images&#10;Registry HTTPS 5050" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.4;entryPerimeter=0;" edge="1" parent="1" source="talos-runner" target="registry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1778" y="2430.5" />
+              <mxPoint x="1778" y="2039" />
+            </Array>
+            <mxPoint x="-118.0" y="75.25" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-18" value="Image pulls · Registry HTTPS 5050" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=none;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.657142;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="images" target="docker-api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1760" y="2065" />
+              <mxPoint x="1760" y="1755" />
+              <mxPoint x="700" y="1755" />
+            </Array>
+            <mxPoint x="-217.49999999965394" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-19" value="Manifest checks · Registry HTTPS 5050" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="wud" target="registry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="90" y="1255" />
+              <mxPoint x="90" y="1780" />
+              <mxPoint x="1535" y="1780" />
+            </Array>
+            <mxPoint x="425.5" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sqlite-library" value="SW  SQLite library&#10;File-backed archive indexes" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="backend-container">
+          <mxGeometry x="390" y="48" width="240" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="archives" value="DATA  Persistent archives&#10;recording_archive: MCAP + SQLite index&#10;map_archive: completed maps / LAS + SQLite" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#2c183d;strokeColor=#d79aff;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=12;" vertex="1" parent="backend-container">
+          <mxGeometry x="40" y="220" width="550" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper" value="SW  RTAB-Map 2D SLAM" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=12;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="runtime">
+          <mxGeometry x="20" y="112" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="recorder" value="SW  MCAP recording worker" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=12;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="runtime">
+          <mxGeometry x="320" y="112" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sim-spool" value="DATA  recording_spool volume&#10;Persistent pending MCAP segments" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#2c183d;strokeColor=#d79aff;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=12;" vertex="1" parent="simulator-container">
+          <mxGeometry x="20" y="275" width="610" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-pi" value="HW  Robot Raspberry Pi 5 · ARM64" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#ff85c5;fillColor=#291329;strokeColor=#ff85c5;strokeWidth=3;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="36" y="1900" width="560" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-linux" value="SW  Raspberry Pi OS Lite (64-bit)" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#42e4ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;swimlane;startSize=42;horizontal=1;collapsible=0;align=left;spacingLeft=14;fontStyle=1;container=1;" vertex="1" parent="physical-pi">
+          <mxGeometry x="20" y="48" width="520" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-runtime" value="SW  C++ robot_runtime / LiDAR / IMU&#10;Outbound backend link + local MCAP spool" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=12;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="physical-linux">
+          <mxGeometry x="20" y="50" width="480" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-camera" value="SW  Astra preview service · Python / OpenNI2&#10;Independent outbound JPEG / status stream" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=12;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="physical-linux">
+          <mxGeometry x="20" y="135" width="480" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-updater" value="SW  Pi UART firmware updater&#10;Application upload / boot confirmation" style="rounded=0;whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=13;fontColor=#f7f9ff;fillColor=#102b38;strokeColor=#42e4ff;strokeWidth=2;shape=component;jettyWidth=10;jettyHeight=6;align=center;" vertex="1" parent="physical-linux">
+          <mxGeometry x="20" y="210" width="480" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-physical" value="Runtime WSS + MCAP HTTPS · 443" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="physical-runtime" target="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610" y="2035.5" />
+              <mxPoint x="610" y="1830" />
+              <mxPoint x="1790" y="1830" />
+              <mxPoint x="1790" y="470" />
+              <mxPoint x="1555" y="470" />
+            </Array>
+            <mxPoint x="-280.0" y="-1192.25" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-camera" value="Astra preview WSS · 443" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.8;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="physical-camera" target="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="2113" />
+              <mxPoint x="600" y="1810" />
+              <mxPoint x="1780" y="1810" />
+              <mxPoint x="1780" y="420" />
+              <mxPoint x="1648" y="420" />
+            </Array>
+            <mxPoint x="-335.0" y="-1357.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-upload" value="Segment upload / durable ACK&#10;HTTP 8000 (private bridge)" style="edgeStyle=none;rounded=0;html=0;strokeColor=#67e8f9;strokeWidth=2.2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Arial;fontSize=14;fontColor=#67e8f9;labelBackgroundColor=#080c18;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="recorder" target="archives">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1630" y="1370" />
+              <mxPoint x="1630" y="1100" />
+              <mxPoint x="1285" y="1100" />
+            </Array>
+            <mxPoint x="-180.0" y="0.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

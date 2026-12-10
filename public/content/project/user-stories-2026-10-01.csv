@@ -1,0 +1,1535 @@
+ID,IID,Title,Description,Type,URL,State,Confidential,Locked,Milestone,Labels,Author,Author Username,Assignee,Assignee Username,Created At (UTC),Updated At (UTC),Closed At (UTC),Due Date,Start Date,Parent ID,Parent IID,Parent Title,Time Estimate,Time Spent,Weight
+406490,8,As a user I want a user-friendly webapplication to monitor the robot's behaviour,"",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/8,Open,No,No,Sprint 1,"Epic, Website",Reinout Meijer,meijerr38,"","",2026-09-14 09:43:42,2026-09-21 11:06:13,,,,,,,,,
+406574,9,As a user I want a single simulation application to test our logic without requiring hardware,"",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/9,Open,No,No,Sprint 1,"Epic, Simulator",Reinout Meijer,meijerr38,"","",2026-09-14 11:01:20,2026-09-21 11:06:41,,,,,,,,,
+406589,10,As a user I want a realtime 2D map interface of the robot's surroundings shown on the webapplication to monitor the robot's location,"",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/10,Open,No,No,Sprint 1,"Epic, Onboard processing & Navigation, Sensors, Website",Reinout Meijer,meijerr38,Floris Boers,boersfm,2026-09-14 11:15:01,2026-09-21 11:05:09,,,,,,,,,
+406597,11,As a user I want the robot to autonomously map its surroundings to so it can gather data for a digital twin,"",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/11,Open,No,No,,"Backend, Epic, Onboard processing & Navigation, Website",Reinout Meijer,meijerr38,Floris Boers,boersfm,2026-09-14 11:26:40,2026-09-16 12:15:08,,,,,,,,,
+406604,12,As an end-user I want the battery charge to last long enough that it can map one story of the AUAS on a single charge,"",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/12,Open,No,No,,"Epic, Onboard processing & Navigation, Robotplatform, Sensors",Caspar Niekus,niekusc,Brian Kirchoff,kirchob,2026-09-14 11:30:42,2026-09-21 11:05:17,,,,,,,,,
+406607,13,As a user I want a robot that smoothly drives around and delivers accurate odometry to have a good input for mapping algorithms.,"",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/13,Open,No,No,Sprint 1,"Epic, Onboard processing & Navigation, Robotplatform, Sensors",Caspar Niekus,niekusc,"","",2026-09-14 11:31:52,2026-10-01 12:12:38,,,,,,,,,
+406623,14,As a user I want to drive the robot around manually via the webapplication to test mapping before continuing development on autonomous movement.,"",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/14,Open,No,No,Sprint 1,"Epic, Onboard processing & Navigation, Robotplatform, Website",Reinout Meijer,meijerr38,Brian Kirchoff,kirchob,2026-09-14 11:36:44,2026-09-21 11:03:57,,,,,,,,,
+406650,15,As an end-user I want to have a 3D overview of the mapped space on the website to understand its layout.,should have export functionality,Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/15,Open,No,No,,"Backend, Epic, Website",Reinout Meijer,meijerr38,"","",2026-09-14 11:43:59,2026-09-14 11:46:53,,,,,,,,,
+406664,16,"As a user, I want captured 3D data processed into a useful digital twin and served to the website, so I can inspect and understand the mapped space.","",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/16,Open,No,No,,"Backend, Epic",Caspar Niekus,niekusc,"","",2026-09-14 11:52:19,2026-09-16 12:17:01,,,,,,,,,
+406667,17,"As a user, I want simulated and recorded robot runs to behave the same as a real robot run, so that robot behaviour can be tested and reproduced reliably.","",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/17,Open,No,No,,"Backlog:: Ready For Sprint, Onboard processing & Navigation, Sensors, Simulator, priority::high",Caspar Niekus,niekusc,"","",2026-09-14 12:02:19,2026-09-21 10:59:09,,,,,,,,,7
+406978,18,As a user I want a dashboard with the robot's current connection status to understand what the robot is doing,"Related epic: #8
+
+## Description
+
+Provide a landing page showing the connection, activity, and key robot readings.
+
+## Tasks
+
+- [ ] Agree on the minimum dashboard content: connection, source, operating mode, last update, key sensors, and active alerts.
+- [ ] Define loading, connected, disconnected, missing-data, stale-data, and error states for every dashboard section.
+- [ ] Build a responsive semantic layout that prioritizes connection, source, mode, and urgent alerts.
+- [ ] Create reusable display components for labeled values, status indicators, and alert summaries.
+- [ ] Connect each component to the shared normalized robot-data state rather than creating separate data connections.
+- [ ] Add component and integration checks using representative normal, missing, stale, warning, and disconnected data.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] Opening the dashboard shows connection state, active source, operating mode, last-update status, and the agreed key readings.
+- [ ] Dashboard components update from the shared data state without requiring a page refresh.
+- [ ] Missing, stale, invalid, and disconnected data are clearly distinguished from valid values.
+- [ ] Active warnings or errors are visible without obscuring the connection and source context.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/18,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Website, priority::medium",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:05,2026-09-21 12:02:07,,,,,,,,,4
+406982,22,As a user I want to see the robot's current operating mode to understand how it is being controlled,"Related epic: #8
+
+## Description
+
+Display the reported operating mode, such as idle, manual, autonomous, or error.
+
+## Tasks
+
+- [ ] Agree with connected teams on canonical operating-mode identifiers and their user-facing labels.
+- [ ] Map incoming mode values to idle, manual, autonomous, error, and any other agreed modes.
+- [ ] Display the current mode prominently with text and an accessible status description.
+- [ ] Provide explicit unknown, missing, and stale states without defaulting to a valid mode.
+- [ ] Record mode transitions in the event overview with their source timestamp.
+- [ ] Add tests for all supported modes, unknown values, missing data, and repeated unchanged updates.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] Every agreed mode value is displayed using its correct readable label.
+- [ ] An unsupported mode is shown as Unknown together with the received value where safe.
+- [ ] Missing or stale mode data is distinguishable from Idle.
+- [ ] A genuine mode transition creates one chronological event and updates the dashboard.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/22,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Website, priority::low",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:07,2026-09-21 11:55:59,,,,,,,,,4
+406983,23,As a user I want to see the robot's battery level to estimate whether it can continue operating,"Related epic: #8
+
+## Description
+
+Display the reported battery level and warn when it is low.
+
+## Tasks
+
+- [ ] Agree with the platform team on battery field, unit, valid range, update rate, low threshold, and critical threshold if available.
+- [ ] Normalize valid battery readings to the agreed display representation without inventing unavailable precision.
+- [ ] Display charge as a numeric value and an accessible visual indicator.
+- [ ] Show low and critical warnings at the agreed thresholds without relying solely on color.
+- [ ] Handle missing, invalid, and stale battery readings separately from an empty battery.
+- [ ] Add tests for full, normal, threshold boundary, low, critical, missing, and invalid values.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] A valid battery reading is displayed with its numeric value and unit or percentage.
+- [ ] The low-battery warning activates at the agreed boundary and clears when a subsequent valid value rises above the defined recovery behavior.
+- [ ] Missing or stale battery data is never presented as 0%.
+- [ ] Out-of-range or malformed values are marked invalid rather than rendered as a plausible charge.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/23,Open,No,No,,"Backlog:: Ready For Sprint, Website, priority::low",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:07,2026-09-21 10:55:20,,,,,,,,,3
+406984,24,As a user I want to inspect the robot's sensor readings to understand what the robot is detecting,"Related epic: #8
+
+## Description
+
+Show the available sensor readings with clear names and units.
+
+## Tasks
+
+- [ ] Agree on the sensor identifiers, display names, value types, units, valid ranges, and update rates available through the shared interface.
+- [ ] Create a reusable sensor-reading view that displays the sensor name, formatted value, unit, and freshness state.
+- [ ] Use appropriate formatting precision without hiding meaningful changes or implying unsupported accuracy.
+- [ ] Distinguish unavailable, invalid, out-of-range, and stale measurements from valid zero values.
+- [ ] Handle sensors being added to or removed from the incoming data set without breaking the layout.
+- [ ] Add tests covering every supported value state and at least two simultaneous sensors.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] Every available supported sensor appears with its agreed name, value, and unit.
+- [ ] Valid zero values are displayed as zero and are not mistaken for missing data.
+- [ ] Missing, invalid, out-of-range, and stale readings have distinct and understandable states.
+- [ ] An unsupported sensor does not crash or corrupt the other displayed readings.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/24,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Website, priority::low",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:08,2026-09-21 11:51:17,,,,,,,,,5
+406986,26,As a user I want to see robot warnings and errors to understand when attention is needed,"Related epic: #8
+
+## Description
+
+Present robot problems with a short, understandable explanation.
+
+## Tasks
+
+- [ ] Inventory the warning and error codes supplied by the robot and simulator interfaces with the responsible teams.
+- [ ] Map known codes to concise user-facing titles, explanations, severity, and suggested action where available.
+- [ ] Provide a safe fallback containing the original code for unknown alerts.
+- [ ] Track alert identity and lifecycle so active, acknowledged if supported, and resolved states are distinguishable.
+- [ ] Order active alerts by severity and time without repeatedly announcing unchanged alerts.
+- [ ] Add tests for known, unknown, repeated, updated, and resolved alerts.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] A known warning or error is displayed with its severity and an understandable explanation.
+- [ ] An unknown code remains visible with its original identifier and is not silently discarded.
+- [ ] Active and resolved alerts are clearly distinguishable without relying solely on color.
+- [ ] Receiving the same unchanged alert repeatedly does not create duplicate active alerts.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/26,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Website, priority::high",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:09,2026-09-21 11:49:21,,,,,,,,,3
+406987,27,As a user I want a chronological overview of robot events to understand what happened during a run,"Related epic: #8
+
+## Description
+
+Show events from the current session, such as mode changes and connection problems.
+
+## Tasks
+
+- [ ] Agree on event types and severity levels for connection changes, mode changes, warnings, errors, source changes, and simulator lifecycle events.
+- [ ] Normalize each event to an identifier, source timestamp, received timestamp, type, severity, and readable message.
+- [ ] Display events in chronological order with an unambiguous date and time format.
+- [ ] Define and implement a maximum retained event count that removes the oldest entries first.
+- [ ] Prevent duplicate delivery of the same event from creating duplicate list entries.
+- [ ] Add tests for ordering, equal timestamps, maximum size, duplicates, and clearing on source change.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] Every displayed event includes a readable message, event type or severity, and timestamp.
+- [ ] Events are ordered consistently from newest to oldest or oldest to newest as indicated by the interface.
+- [ ] The list never exceeds the configured maximum and remains responsive during a long session.
+- [ ] Events from a previous data source are removed when the source changes.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/27,Open,No,No,,"Backlog:: Ready For Sprint, Website, priority::medium",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:09,2026-09-21 11:10:25,,,,,,,,,5
+406988,28,As a user I want the website to reconnect after a connection loss to continue monitoring without restarting the application,"Related epic: #8
+
+## Description
+
+Restore the connection and retrieve current information after a temporary interruption.
+
+## Tasks
+
+- [ ] Detect transport closure, timeout, and connection errors and transition the UI to reconnecting state.
+- [ ] Implement bounded exponential backoff with a maximum delay and only one active reconnect attempt.
+- [ ] Cancel scheduled reconnect attempts after manual disconnect, source change, or component shutdown.
+- [ ] After reconnecting, request or receive a complete current-state snapshot before applying incremental updates.
+- [ ] Identify or sequence messages so duplicated or out-of-order updates are ignored.
+- [ ] Add tests for short interruption, repeated failure, recovery, manual disconnect, and source switching during backoff.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] A temporary connection loss is shown within the agreed timeout and triggers automatic reconnection attempts.
+- [ ] At most one connection and one reconnect timer are active at any time.
+- [ ] After recovery, the dashboard reflects a fresh complete state before processing subsequent updates.
+- [ ] Manual disconnect or source switching stops reconnection to the previous source.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/28,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Website, priority::high",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:09,2026-09-21 11:36:22,,,,,,,,,2
+406989,29,As a user I want clear navigation between monitoring views to find the information I need,"Related epic: #8
+
+## Description
+
+Provide consistent navigation between the dashboard and components delivered by other teams. Their map, viewer, and robot control implementations remain in their own scope.
+
+## Tasks
+
+- [ ] Agree with map, viewer, and robot-control owners on route names, navigation labels, component entry points, and ownership boundaries.
+- [ ] Define the website's primary navigation structure for dashboard, map, viewer, and control views.
+- [ ] Implement navigation links with an active-page indicator and meaningful page titles.
+- [ ] Integrate supplied components without duplicating their internal map, viewer, or control functionality.
+- [ ] Preserve the monitoring connection and relevant session state while navigating where technically supported.
+- [ ] Add route tests for direct links, refreshes, unknown routes, and keyboard navigation.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] Users can reach every agreed monitoring view through consistent navigation.
+- [ ] The current view is identified visually and programmatically.
+- [ ] Directly opening or refreshing a valid route loads the intended view instead of returning a blank page.
+- [ ] Integrated components remain owned by their supplying teams and are not reimplemented in this story.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/29,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Website, priority::low",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:10,2026-09-21 11:36:09,,,,,,,,,4
+406990,30,As a user I want to distinguish simulated data from real robot data to avoid confusing a test with a live run,"Related epic: #8
+
+## Description
+
+Always make it clear whether the website is monitoring a simulator or a physical robot.
+
+## Tasks
+
+- [ ] Define the allowed data-source values and include the selected source in connection configuration and connection state.
+- [ ] Display a persistent, text-based Real robot or Simulation label in the main dashboard and relevant monitoring views.
+- [ ] Require disconnection from the current source before establishing a connection to a different source.
+- [ ] Clear cached readings, alerts, event history, timestamps, and source-specific state during a source switch.
+- [ ] Prevent delayed messages from the previous connection from being rendered after the switch.
+- [ ] Add integration tests for real-to-simulation and simulation-to-real transitions.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] The active source is visible without relying only on color whenever monitoring data is displayed.
+- [ ] Switching sources clears all readings and events associated with the previous source before new data appears.
+- [ ] Messages from an inactive or previous connection are ignored.
+- [ ] If connecting to the new source fails, the interface shows the requested source as disconnected and does not show old data as current.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/30,Open,No,No,,"Backlog:: Ready For Sprint, Simulator, priority::low",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:10,2026-09-21 11:35:01,,,,,,,,,4
+406991,31,As a user I want the dashboard to work on different screen sizes to monitor the robot from my laptop or tablet,"Related epic: #8
+
+## Description
+
+Keep the main monitoring information usable on different screen sizes.
+
+## Tasks
+
+- [ ] Define supported viewport widths for tablet and laptop layouts and identify the priority information for each.
+- [ ] Implement a responsive layout that reflows cards, navigation, alerts, and controls without horizontal page scrolling.
+- [ ] Set minimum readable text sizes and touch-target sizes for interactive controls.
+- [ ] Handle long labels, missing values, warning messages, and event entries without overlap or clipping.
+- [ ] Test portrait tablet, landscape tablet, and common laptop widths using representative live data.
+- [ ] Verify keyboard navigation and visible focus in each supported layout.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] At the agreed tablet and laptop widths, all primary status information remains readable and operable without horizontal page scrolling.
+- [ ] No text, value, alert, or control overlaps another component or is clipped at supported widths.
+- [ ] Navigation remains available and the active view remains identifiable in each layout.
+- [ ] Live updates do not cause disruptive layout shifts that prevent users from reading or operating controls.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/31,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Website, priority::medium",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:11,2026-09-21 11:32:28,,,,,,,,,3
+406993,33,As a user I want to start the simulator with a default scenario to test robot logic without physical hardware,"Related epic: #9
+
+## Description
+
+Start a working simulation session containing a robot and a simple environment.
+
+## Tasks
+
+- [ ] Define a default scenario with a named environment, valid robot dimensions and limits, a collision-free starting pose, and default sensors.
+- [ ] Create one documented command or application action that initializes all required simulator components.
+- [ ] Validate the default scenario during startup and stop with an actionable error if it cannot be loaded.
+- [ ] Expose initializing, ready, running, paused, stopped, and failed simulator states.
+- [ ] Prevent commands and runs until initialization has reached the ready state.
+- [ ] Add a smoke test that starts the default scenario and advances at least one simulation step.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] Following the documented startup procedure produces a ready simulator containing the default robot and environment.
+- [ ] The ready state is clearly visible and is emitted only after all required components are initialized.
+- [ ] The default scenario can accept a valid movement command and produce updated simulated state.
+- [ ] A startup failure reports the failing component or configuration instead of appearing ready.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/33,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Simulator, priority::medium",Reinout Meijer,meijerr38,Caspar Niekus,niekusc,2026-09-14 16:44:12,2026-09-21 12:34:07,,,,,,,,,2
+406994,34,As a user I want to select a simulation environment to test robot behaviour in different spaces,"Related epic: #9
+
+## Description
+
+Switch between predefined environments, such as an open room and a corridor.
+
+## Tasks
+
+- [ ] Define a reusable environment format containing dimensions, boundaries, obstacles, identifiers, and display names.
+- [ ] Create at least an open-room environment and a corridor environment with documented dimensions.
+- [ ] Add a selector that lists available environments and indicates the active selection.
+- [ ] Validate the robot's configured starting pose against a newly selected environment before allowing a run.
+- [ ] Load the selected environment into physics, sensors, collision detection, and visualization before the simulation becomes ready.
+- [ ] Add tests for successful switching, unknown environments, and a starting pose invalidated by a switch.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] Users can select each predefined environment before starting a run.
+- [ ] The selected environment is used consistently for rendering, distance measurements, and collision detection.
+- [ ] The simulator cannot start when the selected environment fails to load or makes the starting pose invalid.
+- [ ] Reset retains the selected environment and restores its initial state.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/34,Open,No,No,,"Backlog:: Ready For Sprint, Simulator, priority::low",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:12,2026-09-21 11:23:57,,,,,,,,,2
+406995,35,As a user I want to configure the robot's starting position to test behaviour from different locations,"Related epic: #9
+
+## Description
+
+Configure the simulated robot's initial position and orientation.
+
+## Tasks
+
+- [ ] Provide starting x-position, y-position, and orientation inputs using the simulator's documented coordinate system and units.
+- [ ] Validate numeric values, environment boundaries, robot footprint clearance, and overlap with solid obstacles.
+- [ ] Show a preview or clear indication of the configured pose before starting the run.
+- [ ] Apply the validated pose when starting and restore it on every reset.
+- [ ] Include the starting pose in scenario save and load behavior.
+- [ ] Add tests for valid poses, boundary overlap, obstacle overlap, and invalid orientation or numeric input.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] A valid starting pose places the complete robot footprint at the configured position and orientation.
+- [ ] A pose outside the environment or overlapping a solid obstacle is rejected before the simulation starts.
+- [ ] The validation message identifies why the pose is invalid and leaves the previous valid pose unchanged.
+- [ ] Reset returns the robot to the same configured starting pose.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/35,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Simulator, priority::medium",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:13,2026-09-21 11:38:24,,,,,,,,,2
+406996,36,As a user I want to configure the simulated robot's dimensions and movement limits to approximate our physical robot,"Related epic: #9
+
+## Description
+
+Match the simulation to the dimensions and movement capabilities of the physical platform.
+
+## Tasks
+
+- [ ] Agree with the platform team on robot width, length, collision footprint, maximum linear speed, maximum angular speed, and acceleration limits.
+- [ ] Define units, defaults, and allowed ranges for every robot parameter.
+- [ ] Add configuration inputs and validation that reject non-finite, zero, negative, or unsupported values.
+- [ ] Apply dimensions to rendering and collision geometry and apply movement limits to command processing.
+- [ ] Include the parameters in scenario save and load behavior.
+- [ ] Add tests proving that changed dimensions affect collisions and changed limits constrain movement.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] A valid configuration is reflected consistently in the simulator's movement, collisions, and visual representation.
+- [ ] Commands cannot make the robot exceed its configured speed or acceleration limits.
+- [ ] Invalid parameter values are rejected before a run starts with a field-specific message.
+- [ ] Reset and scenario reload preserve and reapply the selected robot parameters.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/36,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Simulator, priority::medium",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:13,2026-09-21 11:46:35,,,,,,,,,3
+406998,38,As a user I want simulated obstacles to block the robot to test behaviour in a constrained environment,"Related epic: #9
+
+## Description
+
+Make walls and obstacles constrain the robot's movement.
+
+## Tasks
+
+- [ ] Define collision geometry for the robot body, environment boundaries, walls, and configured obstacles.
+- [ ] Detect attempted movement that intersects solid geometry during both translation and rotation.
+- [ ] Resolve a collision by preventing penetration while preserving the last valid robot pose.
+- [ ] Publish or display collision state with the impacted obstacle and simulation timestamp.
+- [ ] Clear collision state when the robot is no longer attempting blocked movement or after reset.
+- [ ] Add tests for wall contact, obstacle contact, corners, high-speed steps, and movement away from a collision.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] The robot cannot cross environment boundaries or overlap a solid obstacle at the end of a simulation step.
+- [ ] A blocked command leaves the robot at a valid non-overlapping pose.
+- [ ] A collision is visibly identifiable during the run and contains enough information to diagnose what was hit.
+- [ ] The robot can move away from an obstacle after contact without remaining permanently blocked.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/38,Open,No,No,,"Backlog:: Ready For Sprint, Simulator, priority::medium",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:14,2026-09-21 11:24:02,,,,,,,,,3
+406999,39,As a user I want simulated distance measurements to test perception logic without physical sensors,"Related epic: #9
+
+## Description
+
+Generate distances to objects using the selected sensor arrangement. Use the shared interface supplied under #17.
+
+## Tasks
+
+- [ ] Document each supported distance sensor's pose relative to the robot, direction, field of view, minimum range, maximum range, unit, and update rate.
+- [ ] Calculate the nearest valid intersection between each sensor ray or field and solid environment geometry.
+- [ ] Define and implement the agreed output for no object in range and for invalid measurements.
+- [ ] Transform sensor origins and directions correctly as the robot moves and rotates.
+- [ ] Publish timestamped readings through the #17 sensor interface.
+- [ ] Add geometry tests for frontal, angled, minimum-range, maximum-range, and no-hit cases.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] A sensor reports the distance to the nearest obstacle intersecting its configured measurement direction or field.
+- [ ] Readings use the unit, range limits, timestamps, and missing-value representation agreed under #17.
+- [ ] Moving or rotating the robot changes readings consistently with the sensor's configured robot-relative pose.
+- [ ] Objects outside the configured field or range do not affect the measurement.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/39,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Simulator, priority::high",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:14,2026-09-21 11:45:53,,,,,,,,,6
+407000,40,As a user I want simulated odometry to test movement processing without a physical robot,"Related epic: #9
+
+## Description
+
+Generate movement measurements that other software components can consume.
+
+## Tasks
+
+- [ ] Agree with the #17 owners on odometry fields, coordinate frame, origin, units, timestamp, update rate, and missing-data behavior.
+- [ ] Calculate simulated position, orientation, linear velocity, and angular velocity from the authoritative movement state.
+- [ ] Publish odometry using the agreed interface and a monotonic simulation timestamp.
+- [ ] Handle reset, pause, and teleport or initial-pose changes without reporting impossible velocity spikes.
+- [ ] Add checks for straight movement, rotation, combined motion, stationary state, and reset.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] Published odometry follows the format, units, axes, and coordinate conventions agreed under #17.
+- [ ] Straight movement and rotation produce the expected position, orientation, and velocity values within an agreed tolerance.
+- [ ] Stationary simulation steps report zero velocity rather than missing data.
+- [ ] Reset publishes the configured starting pose and does not retain displacement from the previous run.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/40,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Simulator, priority::medium",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:15,2026-09-21 11:46:03,,,,,,,,,5
+407001,41,As a user I want to run our robot logic against the simulator to check its behaviour before hardware testing,"Related epic: #9
+
+## Description
+
+Connect the existing robot logic to the simulation without reimplementing that logic.
+
+## Tasks
+
+- [ ] Document the robot-logic inputs and outputs, message formats, units, rates, and lifecycle using the interfaces agreed under #17.
+- [ ] Create adapters that feed simulated sensor and odometry data into the existing robot logic without copying its decision logic.
+- [ ] Route movement commands produced by the robot logic back to the simulator command input.
+- [ ] Provide startup and shutdown sequencing that reports missing dependencies and prevents duplicate connections.
+- [ ] Create a deterministic scenario containing an obstacle that causes an observable decision and movement response.
+- [ ] Record the input, resulting command, and simulated movement in an integration test.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] The unchanged robot logic can consume simulated inputs through the agreed #17 interfaces.
+- [ ] Commands produced by the robot logic alter the simulated robot's movement.
+- [ ] The integration scenario demonstrates a traceable chain from simulated measurement to logic decision to movement.
+- [ ] Stopping or restarting either component does not leave duplicate subscriptions or command publishers.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/41,Open,No,No,,"Backlog:: Ready For Sprint, Simulator, priority::medium",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:15,2026-09-21 11:24:09,,,,,,,,,4
+407002,42,As a user I want to pause and resume a simulation to inspect robot behaviour during a test,"Related epic: #9
+
+## Description
+
+Temporarily stop a run and resume it from the same state.
+
+## Tasks
+
+- [ ] Add pause and resume actions with visible running, paused, and stopped states.
+- [ ] Stop advancement of simulation time, movement, physics, sensors, and scenario events while paused.
+- [ ] Preserve robot, environment, queued-command, sensor, and random generator state during the pause.
+- [ ] Define whether commands received while paused are rejected, retained, or replaced, and expose that behavior through the interface.
+- [ ] Continue publishing a paused status without presenting changing simulated readings as new measurements.
+- [ ] Add tests for repeated pause or resume requests and for resuming after a measurable real-time delay.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] Pausing freezes simulation time and all simulated state at the current step.
+- [ ] Resuming continues from the preserved state without a time jump or position jump.
+- [ ] Connected software can distinguish a paused simulation from a lost connection.
+- [ ] Repeated pause or resume actions are safe and do not create duplicate loops or updates.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/42,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Simulator, priority::low",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:15,2026-09-21 11:45:18,,,,,,,,,2
+407003,43,As a user I want to reset a simulation to repeat a test from its initial state,"Related epic: #9
+
+## Description
+
+Restore the robot and environment to their configured starting state.
+
+## Tasks
+
+- [ ] Capture an immutable initial-state snapshot after the selected scenario has been validated and before the run starts.
+- [ ] Implement reset for robot pose, velocity, simulation clock, environment state, sensor state, and random generator state.
+- [ ] Discard queued movement commands, pending readings, collision indicators, and other data from the previous run.
+- [ ] Publish the restored state to connected consumers immediately after reset.
+- [ ] Define reset behavior while running and paused and prevent state updates from racing with the reset operation.
+- [ ] Add a repeatability test comparing two runs started from the same snapshot and command sequence.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] Reset restores the exact configured initial pose, environment, simulation time, and sensor configuration.
+- [ ] No command, measurement, warning, or collision event from before the reset is processed in the new run.
+- [ ] Connected views receive the reset state before receiving new run updates.
+- [ ] Repeating the same deterministic scenario after reset produces the same results.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/43,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Simulator, priority::medium",Reinout Meijer,meijerr38,Reinout Meijer,meijerr38,2026-09-14 16:44:16,2026-09-29 12:06:11,,,,,,,,,3
+407004,44,As a user I want to see the simulated robot and its surroundings to understand what happens during a test,"Related epic: #9
+
+## Description
+
+Provide a simple simulator view showing the robot, obstacles, and relevant sensor information.
+
+## Tasks
+
+- [ ] Render the active environment, solid obstacles, and robot using a consistent world-to-screen scale and coordinate system.
+- [ ] Update the robot position and orientation from the simulation state on every rendered frame without advancing simulation state in the view.
+- [ ] Add controls to show or hide sensor origins, directions, ranges, and current measurement points.
+- [ ] Visually distinguish the robot, obstacles, sensor overlays, collisions, and invalid or missing measurements.
+- [ ] Keep the view usable when the environment dimensions or window size change.
+- [ ] Add a visual or automated check for synchronization after movement, pause, reset, and environment switching.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] The robot and every configured solid obstacle appear at positions matching the simulation state.
+- [ ] Robot movement and rotation are reflected in the view without requiring a page refresh.
+- [ ] Users can independently enable or disable sensor overlays without changing the simulation.
+- [ ] After reset, the view immediately returns to the configured initial environment and robot pose.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/44,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Simulator, priority::medium",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:16,2026-09-21 11:45:05,,,,,,,,,5
+407005,45,As a user I want to monitor a simulated run through the website to test the dashboard without a physical robot,"Related epic: #9
+
+## Description
+
+Use the simulator as a data source for the web application.
+
+## Tasks
+
+- [ ] Document the monitoring interface fields, update frequency, connection lifecycle, and simulated source identifier expected by the website.
+- [ ] Create a simulator adapter that publishes connection state, operating mode, movement, sensor, battery, warning, and timestamp data when available.
+- [ ] Start and stop publication together with the simulation session and prevent duplicate publishers after restarting or reconnecting.
+- [ ] Mark every simulator connection or message with the agreed simulated source value.
+- [ ] Run an end-to-end test in which the website connects, displays changing simulator data, and handles the simulator stopping and restarting.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] The website can connect to the simulator through the same agreed monitoring boundary used for robot data.
+- [ ] Displayed readings update during a run and correspond to the current simulated state.
+- [ ] The website clearly identifies the active source as simulated for the entire connection.
+- [ ] Stopping the simulator changes the website connection state without leaving live-looking stale data.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/45,Open,No,No,,"Backlog:: Ready For Sprint, Simulator, priority::high",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:17,2026-09-21 11:24:21,,,,,,,,,5
+407006,46,As a user I want to introduce sensor noise and missing measurements to test how robot logic handles imperfect data,"Related epic: #9
+
+## Description
+
+Use configurable measurement errors and dropouts to test less ideal conditions.
+
+## Tasks
+
+- [ ] Define configurable noise parameters and dropout parameters per supported sensor, including valid ranges and defaults.
+- [ ] Apply noise only to generated sensor output while retaining the undisturbed simulated value internally for verification.
+- [ ] Implement temporary missing measurements according to the configured dropout behavior and agreed interface representation.
+- [ ] Expose the disturbance settings in the simulator configuration and include them in saved scenarios.
+- [ ] Support a deterministic random seed so disturbed runs can be reproduced during testing.
+- [ ] Add tests covering zero disturbance, configured noise bounds, dropouts, and repeatability with the same seed.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] With noise and dropouts disabled, sensor output equals the simulator's undisturbed measurement.
+- [ ] With noise enabled, published measurements vary according to the configured parameters and remain in the sensor's valid output range.
+- [ ] With dropouts enabled, missing readings use the representation agreed for the shared sensor interface.
+- [ ] Saving and reloading a scenario preserves all disturbance settings and the random seed.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/46,Open,No,No,,"Backlog:: Ready For Sprint, Simulator, priority::medium",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:17,2026-09-21 11:24:23,,,,,,,,,3
+407007,47,As a user I want to save and reload simulation configurations to reuse test scenarios,"Related epic: #9
+
+## Description
+
+Reuse combinations of environment, robot settings, and sensor settings.
+
+## Tasks
+
+- [ ] Define a versioned scenario file format containing the environment identifier, robot dimensions, movement limits, starting pose, sensor configuration, noise settings, and dropout settings.
+- [ ] Add a save action that serializes the active configuration and downloads it with a recognizable file name.
+- [ ] Add a load action that parses a selected scenario file and validates its schema, value types, ranges, and referenced environment.
+- [ ] Apply a valid loaded configuration to the simulator before a run starts and show which scenario is active.
+- [ ] Show actionable error messages for unreadable, unsupported, incomplete, or invalid scenario files without changing the active configuration.
+- [ ] Add tests for a valid round trip, an older or unsupported version, missing fields, and invalid values.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+
+- [ ] A saved scenario contains all settings required to reproduce the configured initial simulation state.
+- [ ] Loading a file created by the same application restores the environment, robot, pose, sensors, noise, and dropout settings to their saved values.
+- [ ] An invalid or unsupported file is rejected with a clear reason and leaves the current configuration unchanged.
+- [ ] The scenario format includes a version so future incompatible changes can be detected.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/47,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Simulator, priority::medium",Reinout Meijer,meijerr38,"","",2026-09-14 16:44:18,2026-09-21 11:43:51,,,,,,,,,3
+407392,48,"As an operator, I want to view real-time battery voltage and percentage on the web interface, so that I know when the robot needs to be recharged.","## Description
+Voltage readings should be converted to an estimated battery percentage based on the discharge curve of the chosen battery chemistry.
+
+Should update regularly on the main UI without requiring a manual page refresh.
+
+## Acceptance Criteria
+- [ ] The web dashboard displays live battery voltage and percentage, updating automatically without requiring a manual page refresh.
+
+- [ ] Voltage readings are accurately converted to remaining battery percentage based on the battery chemistry's discharge curve.
+
+- [ ] If battery telemetry is lost or disconnected, the UI displays a clear indicator (e.g., ""Offline"" or ""Unknown"") instead of showing frozen or misleading values.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/48,Open,No,No,,"Backlog:: Ready For Sprint, Robotplatform, Sensors, Website, priority::low",Brian Kirchoff,kirchob,"","",2026-09-15 17:13:51,2026-09-21 11:22:54,,,,,,,,,1
+407420,50,"As an operator, I want non-essential components to enter a low-power sleep state when the robot is stationary, so that battery charge is preserved during standby.","## Description
+Implement energy saving functions for components to decrease battery discharge during idle times.
+
+""Stationary/Idle"" can be determined by a configurable inactivity timer (e.g., no motion commands or movement for >2 minutes).
+
+Essential telemetry (connection heartbeat, basic health metrics) must remain active so the robot can wake up immediately on demand.
+
+## Acceptance Criteria
+- [ ] Non-essential components automatically enter a low-power state when no movement or activity occurs for a defined idle period (e.g., 2 minutes).
+
+- [ ] Essential telemetry, health checks, and connection heartbeats remain fully active during low-power state.
+
+- [ ] The system automatically exits low-power state and wakes up components immediately when a new command or input is received.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/50,Open,No,No,,"Backlog:: Ready For Sprint, Robotplatform, Sensors, priority::low",Brian Kirchoff,kirchob,"","",2026-09-15 19:17:25,2026-09-21 11:22:58,,,,,,,,,2
+407423,53,"As an operator, I want the web interface to display an estimated remaining operation time based on current power draw, so that I can plan whether I have enough time to complete a full floor map before starting.","## Description
+Calculate and display a dynamic Estimated Time Remaining (ETR) on the web dashboard based on live power consumption, helping operators judge if battery charge is sufficient for use.
+
+## Acceptance Criteria
+- [ ] The web dashboard displays an estimated remaining runtime counter (in hours/minutes) alongside battery voltage and percentage.
+
+- [ ] Runtime calculations use a rolling average of current draw to prevent the estimate from jumping wildly during short motor spikes.
+
+- [ ] The estimate updates automatically in real time without requiring a manual page refresh.
+
+- [ ] If current draw or battery capacity data is unavailable, the ETR display shows a clear indicator (e.g., ""-- mins"" or n/a) instead of an inaccurate number.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/53,Open,No,No,,"Backlog:: Ready For Sprint, Robotplatform, Sensors, Website, priority::low",Brian Kirchoff,kirchob,"","",2026-09-15 19:24:05,2026-09-21 11:23:03,,,,,,,,,2
+407424,54,Implement analog voltage reading IC driver on the microcontroller.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/54,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 19:34:25,2026-09-15 19:34:34,,,,,,,,,
+407425,55,Implement analog voltage reading IC driver on the microcontroller.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/55,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 19:35:22,2026-09-15 19:35:22,,,,407392,48,"As an operator, I want to view real-time battery voltage and percentage on the web interface, so that I know when the robot needs to be recharged.",,,
+407426,56,Publish battery telemetry to the Raspberry Pi 5.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/56,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 19:35:36,2026-09-15 19:35:36,,,,407392,48,"As an operator, I want to view real-time battery voltage and percentage on the web interface, so that I know when the robot needs to be recharged.",,,
+407427,57,Stream battery status over [determined protocol] to the web dashboard UI.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/57,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 19:36:18,2026-09-15 19:36:18,,,,407392,48,"As an operator, I want to view real-time battery voltage and percentage on the web interface, so that I know when the robot needs to be recharged.",,,
+407428,58,Implement idle-detection logic.,"",Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/58,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 19:38:58,2026-09-15 19:39:09,,,,407420,50,"As an operator, I want non-essential components to enter a low-power sleep state when the robot is stationary, so that battery charge is preserved during standby.",,,
+407429,59,Create microcontroller power-gate control for motor drivers.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/59,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 19:39:23,2026-09-15 19:39:23,,,,407420,50,"As an operator, I want non-essential components to enter a low-power sleep state when the robot is stationary, so that battery charge is preserved during standby.",,,
+407430,60,Add software command toggles to disable high-draw sensors when not actively mapping.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/60,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 19:39:29,2026-09-15 19:39:29,,,,407420,50,"As an operator, I want non-essential components to enter a low-power sleep state when the robot is stationary, so that battery charge is preserved during standby.",,,
+407431,61,Implement rolling average current consumption calculation on the backend/microcontroller.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/61,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 19:42:27,2026-09-15 19:42:27,,,,407423,53,"As an operator, I want the web interface to display an estimated remaining operation time based on current power draw, so that I can plan whether I have enough time to complete a full floor map before starting.",,,
+407432,62,Create algorithm converting current capacity (Ah) and active load (A) to time remaining (t=C/I).,"",Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/62,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 19:42:32,2026-09-15 19:43:12,,,,407423,53,"As an operator, I want the web interface to display an estimated remaining operation time based on current power draw, so that I can plan whether I have enough time to complete a full floor map before starting.",,,
+407433,63,Render dynamic ETR counter on the telemetry dashboard.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/63,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 19:43:36,2026-09-15 19:43:36,,,,407423,53,"As an operator, I want the web interface to display an estimated remaining operation time based on current power draw, so that I can plan whether I have enough time to complete a full floor map before starting.",,,
+407434,64,"As an operator, I want the robot to automatically save the current 2D SLAM map draft to disk when the battery hits a critical threshold, so that I don't lose all mapping progress if power cuts out completely.","## Description
+Automatically save the active 2D SLAM navigation map to local storage when the battery drops below a critical threshold to prevent data loss before power cuts out.
+
+## Acceptance Criteria
+- [ ] The system automatically triggers a 2D SLAM map save command when battery power hits the critical low threshold.
+
+- [ ] The active 2D navigation map draft is successfully saved to local Pi 5 storage before system shutdown.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/64,Open,No,No,,"Backlog:: Ready For Sprint, Onboard processing & Navigation, Robotplatform, Sensors, priority::high",Brian Kirchoff,kirchob,"","",2026-09-15 19:46:21,2026-09-21 11:22:52,,,,,,,,,2
+407436,66,Build frontend drive interface with touch joystick and WASD/arrow key event listeners.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/66,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 19:51:03,2026-09-15 19:51:03,,,,407435,65,"As an operator, I want to send movement commands to the robot using a virtual joystick or keyboard controls on the web app, so that I can intuitively steer the robot in any direction.",,,
+407437,67,Set up a low-latency data channel to stream movement input from the frontend to the backend.,"",Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/67,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 19:58:31,2026-09-15 20:01:35,,,,407435,65,"As an operator, I want to send movement commands to the robot using a virtual joystick or keyboard controls on the web app, so that I can intuitively steer the robot in any direction.",,,
+407438,68,Translate incoming control packets into speed target signals suitable for the robot backend.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/68,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:01:49,2026-09-15 20:01:49,,,,407435,65,"As an operator, I want to send movement commands to the robot using a virtual joystick or keyboard controls on the web app, so that I can intuitively steer the robot in any direction.",,,
+407439,69,"As an operator, I want to view a live video feed from the camera on the web dashboard, so that I can navigate the robot safely without needing direct line-of-sight.","## Description
+Add a low-latency live camera view within the web interface for manual control.
+
+## Acceptance Criteria
+- [ ] The web dashboard displays a live video feed streamed from the onboard camera.
+
+- [ ] Video stream delay is low enough to allow safe manual steering.
+
+- [ ] The video stream starts automatically when the camera feed view is active.
+
+- [ ] If camera stream or network connection drops, the web interface displays a clear camera offline/error indicator.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/69,Open,No,No,,"Backlog:: Ready For Sprint, Robotplatform, Sensors, Website, priority::low",Brian Kirchoff,kirchob,"","",2026-09-15 20:02:28,2026-09-21 11:23:51,,,,,,,,,4
+407440,70,Configure camera video frame capture on the primary onboard computer.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/70,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:02:38,2026-09-15 20:02:38,,,,407439,69,"As an operator, I want to view a live video feed from the camera on the web dashboard, so that I can navigate the robot safely without needing direct line-of-sight.",,,
+407441,71,Set up real-time media streaming from the onboard computer to the web application.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/71,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:02:40,2026-09-15 20:02:40,,,,407439,69,"As an operator, I want to view a live video feed from the camera on the web dashboard, so that I can navigate the robot safely without needing direct line-of-sight.",,,
+407442,72,Integrate live video rendering into the dashboard view.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/72,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:02:45,2026-09-15 20:02:45,,,,407439,69,"As an operator, I want to view a live video feed from the camera on the web dashboard, so that I can navigate the robot safely without needing direct line-of-sight.",,,
+407443,73,"As an operator, I want to see the 2D SLAM map update in real time on the web app while driving, so that I can verify that spatial scanning is working accurately.","## Description
+Stream live 2D SLAM grid map updates and real-time robot pose coordinates to the web interface dashboard while driving manually.
+
+## Acceptance Criteria
+- [ ] The web dashboard displays the active 2D SLAM map and updates spatial boundaries in real time while driving.
+
+- [ ] The robot's current position (pose) and orientation are clearly visible and updated accurately on the map overlay.
+
+- [ ] If spatial data streaming is interrupted, the UI displays a clear map stream warning indicator.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/73,Open,No,No,,"Backlog:: Ready For Sprint, Robotplatform, Sensors, Website, priority::medium",Brian Kirchoff,kirchob,"","",2026-09-15 20:03:21,2026-09-21 11:23:53,,,,,,,,,6
+407444,74,Set up spatial data output processing on the onboard computer.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/74,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:03:30,2026-09-15 20:03:30,,,,407443,73,"As an operator, I want to see the 2D SLAM map update in real time on the web app while driving, so that I can verify that spatial scanning is working accurately.",,,
+407445,75,Stream map matrix data and robot position coordinates to the backend interface.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/75,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:03:33,2026-09-15 20:03:33,,,,407443,73,"As an operator, I want to see the 2D SLAM map update in real time on the web app while driving, so that I can verify that spatial scanning is working accurately.",,,
+407446,76,Render a dynamic map visualization showing spatial boundaries and current robot pose in the web UI.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/76,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:03:35,2026-09-15 20:03:35,,,,407443,73,"As an operator, I want to see the 2D SLAM map update in real time on the web app while driving, so that I can verify that spatial scanning is working accurately.",,,
+407448,78,Add speed preset selector controls to the web UI.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/78,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:04:18,2026-09-15 20:04:18,,,,,,,,,
+407449,79,Implement logic to scale speed limits before transmitting velocity targets to the robot hardware.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/79,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:04:21,2026-09-15 20:04:21,,,,,,,,,
+407450,80,"As an operator, I want the robot to automatically stop moving if the web connection drops, so that the robot doesn't run away uncontrollably if network connectivity is lost.","## Description
+Need to implement fail-safe mechanisms to avoid situations where the robot becomes uncontrollable due to a weak connection, only for manual driving.
+
+## Acceptance Criteria
+- [ ] The system continuously monitors network connectivity between the web client and the robot via a heartbeat/ping mechanism.
+
+- [ ] Motors immediately bring the robot to a complete stop if connectivity is interrupted beyond a defined time threshold (e.g., 500ms).
+
+- [ ] Motion commands sent immediately before connection loss are cleared and not executed upon reconnection.
+
+- [ ] The web interface displays a clear connection status warning when heartbeat signals are missed or lost.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/80,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Robotplatform, Sensors, Website, priority::medium",Brian Kirchoff,kirchob,"","",2026-09-15 20:04:49,2026-09-21 11:37:38,,,,,,,,,3
+407451,81,Implement continuous connection monitoring (heartbeat/ping) between the web client and the robot system.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/81,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:04:57,2026-09-15 20:04:57,,,,407450,80,"As an operator, I want the robot to automatically stop moving if the web connection drops, so that the robot doesn't run away uncontrollably if network connectivity is lost.",,,
+407452,82,Create safety watchdog logic on the hardware controller to bring motors to a safe stop if connectivity is lost beyond a defined threshold.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/82,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:05:00,2026-09-15 20:05:00,,,,407450,80,"As an operator, I want the robot to automatically stop moving if the web connection drops, so that the robot doesn't run away uncontrollably if network connectivity is lost.",,,
+407453,83,"As an operator, I want a prominently accessible 'Emergeny-Stop' button on the web interface, so that I can instantly bring the robot to a complete halt if it approaches an obstacle or hazard.","## Description
+Provide a dedicated, persistent E-Stop button on the web interface that immediately overrides all motion commands and cuts motor power to prevent collisions or damage.
+
+## Acceptance Criteria
+- [ ] A prominent 'Emergency-Stop' button is visible and accessible from all pages/views of the web application.
+
+- [ ] Clicking or tapping the E-Stop button instantly sends a high-priority command that overrides and clears all active movement queues.
+
+- [ ] The motor controllers immediately cut power to the motors upon receiving the E-Stop signal.
+
+- [ ] The robot remains completely stopped until the operator explicitly acknowledges and resets the emergency state from the web interface.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/83,Open,No,No,,"Backlog:: Ready For Sprint, Robotplatform, Sensors, Website, priority::medium",Brian Kirchoff,kirchob,"","",2026-09-15 20:05:52,2026-09-21 10:59:29,,,,,,,,,2
+407454,84,Add a high-priority halt control visible across the web application interface.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/84,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:05:57,2026-09-15 20:05:57,,,,407453,83,"As an operator, I want a prominently accessible 'Emergeny-Stop' button on the web interface, so that I can instantly bring the robot to a complete halt if it approaches an obstacle or hazard.",,,
+407455,85,Implement high-priority command processing on the backend to immediately bypass active motion commands.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/85,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:06:00,2026-09-15 20:06:00,,,,407453,83,"As an operator, I want a prominently accessible 'Emergeny-Stop' button on the web interface, so that I can instantly bring the robot to a complete halt if it approaches an obstacle or hazard.",,,
+407456,86,Configure motor safety routines to cut motor power upon receiving an emergency stop signal.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/86,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-15 20:06:02,2026-09-15 20:06:02,,,,407453,83,"As an operator, I want a prominently accessible 'Emergeny-Stop' button on the web interface, so that I can instantly bring the robot to a complete halt if it approaches an obstacle or hazard.",,,
+407511,87,"As a user, I want the robot to drive with minimal vibrations, so that sensor measurements remain stable during movement.","Related epic: #13
+
+Do calculations on vibration amounts during design phase, but definitely check if final assembly still follows your design. As no vibration/movement is impossible, minimise where possible.
+
+## Tasks
+- [ ] Calculate your maximum tolerated vibration amount in all dimensions.
+- [ ] Research and implement anti-vibration measures.
+- [ ] Test if resulting chassis is within defined tolerances.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] research is documented.
+- [ ] research conclusion is implemented.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/87,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Robotplatform, priority::medium",Tyler Slikker,slikket2,"","",2026-09-16 00:04:57,2026-09-21 12:02:17,,,,,,,,,4
+407512,88,"As a user, I want the robot to accelerate and decelerate smoothly, so that sudden movements do not disturb sensor measurements or the robot's odometry.","Related epic: #13
+
+This is a software implementation that can greatly improve the robot's odometry reliability. Implement in the embedded layer so that **all** movement commands go through a smoothing algorithm.
+
+## Tasks
+- [ ] Calculate your maximum tolerated acceleration and deceleration amounts.
+- [ ] Implement the smoothing algorithm with minimal latency.
+- [ ] document the movement command changes clearly.
+- [ ] Test if resulting movement is within defined tolerances.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] smoothing algorithm implemented
+- [ ] smoothing algorithm tested",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/88,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Onboard processing & Navigation, Robotplatform, priority::high",Tyler Slikker,slikket2,"","",2026-09-16 00:17:13,2026-09-21 12:05:42,,,,,,,,,6
+407513,89,"As a user, I want the robot to turn smoothly, so that its movement remains stable and predictable during mapping.","Related epic: #13
+
+This is a software implementation that can greatly improve the robot's odometry reliability. Implement in the embedded layer so that **all** turning commands go through a smoothing algorithm.
+
+## Tasks
+- [ ] Calculate your maximum tolerated acceleration and deceleration amounts. (this is a copy from #88)
+- [ ] Implement the smoothing algorithm with minimal latency.
+- [ ] document the turning command changes clearly.
+- [ ] Test if resulting turning is within defined tolerances.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] implemented smoothing algorithm.
+- [ ] tested and working on hardware.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/89,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Onboard processing & Navigation, Robotplatform, priority::medium",Tyler Slikker,slikket2,"","",2026-09-16 00:27:24,2026-09-21 12:02:26,,,,,,,,,3
+407514,90,"As a user, I want the drivetrain to reliably move the robot across the mapping environment, so that the robot can complete mapping without mechanical interruptions.","Related epic: #13
+
+Just make sure that your motor drivetrain is concise and of good quality. Premade solutions are preferred for reliability, but cost more. try to strike a balance of required motor speeds & torque with complexity with expenditure with complexity with slack minimalisation. If no acceptable minimal slack option can be found discuss possible software solutions.
+
+## Tasks
+- [ ] Calculate your motor speed and torque requirements.
+- [ ] Weigh all the found options.
+- [ ] implement your design.
+- [ ] document your findings (don't forget this guys).
+- [ ] Test if resulting slack is within defined tolerances.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] motor drivetrain is functional.
+- [ ] motor dirvetrain meets requirements.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/90,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Robotplatform, priority::high",Tyler Slikker,slikket2,"","",2026-09-16 00:30:46,2026-09-21 12:04:11,,,,,,,,,8
+407515,91,"As a user, I want reliable wheel movement measurements from the robot, so that the robot's odometry can be calculated.","Related epic: #13
+
+As a key input for SLAM, the wheel position and rotation speed is extremely important for localisation. We need a robust sensor setup for this. We need to make sure that the sensor (and supporting software) is fast enough to detect sudden movements. Also we need to test this against real world readings to check offset and error factor.
+
+## Tasks
+- [ ] Calculate maximum tolerated error factor for odometry.
+- [ ] Select appropriate sensor type.
+- [ ] Pipe sensor data to SLAM.
+- [ ] Check if program is fast enough for sensor speed.
+- [ ] Test if resulting data is within defined tolerances.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] Wheel sensors are operational.
+- [ ] data pipeline is tested and working.
+- [ ] sensors meet structural standards.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/91,Open,No,No,,"Backlog:: Ready For Sprint, Onboard processing & Navigation, Robotplatform, priority::high",Tyler Slikker,slikket2,"","",2026-09-16 00:43:26,2026-09-21 09:59:35,,,,,,,,,7
+407528,92,"As a user, I want a robot platform to support the Raspberry Pi, LiDAR, 3D camera, battery and other required components, so that all hardware can be mounted securely.","Related epic: #13
+
+This user story basically creates the robot platform's form factor. It may be a bit blocking for other work, so make sure to begin early on this one. We are going for a design that can represent the HvA, so colour & stylistic choices are important. Easy expandability for later users. Approachable fabrication methods are preferred so others can make copies later.
+
+## Tasks
+- [ ] List all needed components.(Components can be part of other user stories so check carefully.)
+- [ ] Design platform.
+- [ ] Fabricate platform.
+- [ ] that's it good job you did it.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] All components are securely and deliberately placed on a base.
+- [ ] Base meets structural standards.
+- [ ] layout is agreed upon.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/92,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Robotplatform, Sensors, priority::high",Tyler Slikker,slikket2,Tyler Slikker,slikket2,2026-09-16 01:00:59,2026-09-21 12:27:51,,,,,,,,,8
+407537,93,"As an end-user I want to view the generated 3D map on the website, so that I can understand the layout of the mapped space.","Related epic: #15
+
+Proper 3d renderer on the website that can smoothly handle the 3d data its given.
+
+## Tasks
+- [ ] Renderer works with provided data type.
+- [ ] Can keep up a reasonable fps amount.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] renderer works on website.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/93,Open,No,No,,"Backlog:: Ready For Sprint, Website, priority::medium",Tyler Slikker,slikket2,"","",2026-09-16 01:31:56,2026-09-21 10:45:24,,,,,,,,,4
+407538,94,"As an end-user, I want to rotate, pan and zoom the 3D map, so that I can inspect different parts of the mapped space.","Related epic: #15
+
+Renderer has intuitive controls. Please calibrate so that controls are not to fast or slow to move around.
+
+## Tasks
+- [ ] Renderer can rotate, pan and zoom.
+- [ ] Controls are explained on website.
+- [ ] Controls are easy to intuit. 
+- [ ] Can keep up a reasonable fps amount.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] Renderer can rotate, pan and zoom.
+- [ ] Controls are explained on website.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/94,Open,No,No,,"Backlog:: Ready For Sprint, Website, priority::low",Tyler Slikker,slikket2,"","",2026-09-16 01:35:53,2026-09-21 10:42:31,,,,,,,,,5
+407539,95,"As an end-user, I want to export the generated 3D map, so that I can use the mapped space outside of the webapplication.","Related epic: #15
+
+Data export button functions properly. Support standard data types.
+
+## Tasks
+- [ ] Website has export option. (It also works, that's kind of important)
+- [ ] Export in standard data types.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/95,Open,No,No,,"Backlog:: Ready For Sprint, Website, priority::medium",Tyler Slikker,slikket2,"","",2026-09-16 01:38:52,2026-09-21 10:41:04,,,,,,,,,3
+407540,96,"As an end-user, I want newly processed 3D mapping data to appear on the website, so that I can monitor the progess of the map in real time.","Related epic: #15
+
+Renderer fetches new 3d data on a reasonable interval. It than shows this updated data. Also probably include a timestamp from when it last fetched new data so its clear that data is still up to date.
+
+## Tasks
+- [ ] Website fetches new data on interval.
+- [ ] Show newly acquired data on website.
+- [ ] Show timestamp of last data fetch.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/96,Open,No,No,,"Backlog:: Ready For Sprint, Website, priority::medium",Tyler Slikker,slikket2,"","",2026-09-16 01:42:20,2026-09-21 10:38:56,,,,,,,,,8
+407628,97,"As a user, I want captured mapping data stored as one session, so I can retrieve and process it later.","",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/97,Open,No,No,Sprint 1,"Backend, Backlog:: Ready For Sprint, priority::medium",Caspar Niekus,niekusc,"","",2026-09-16 12:11:24,2026-09-21 11:42:55,,,,,,,,,4
+407629,98,"As a user, I want the captured point clouds cleaned and combined, so I get one coherent digital twin of the space.","",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/98,Open,No,No,,"Backend, Backlog:: Ready For Sprint, priority::medium",Caspar Niekus,niekusc,"","",2026-09-16 12:11:55,2026-09-21 11:24:28,,,,,,,,,6
+407630,99,"As a user, I want the original data preserved, so I can process it again with improved methods.","",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/99,Open,No,No,Sprint 1,"Backend, Backlog:: Ready For Sprint, priority::medium",Caspar Niekus,niekusc,"","",2026-09-16 12:12:05,2026-09-21 11:40:53,,,,,,,,,3
+407631,100,"As a user, I want the digital twin served efficiently to the website, so I can inspect it without loading the full raw dataset.","",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/100,Open,No,No,,"Backend, Backlog:: Ready For Sprint, priority::low",Caspar Niekus,niekusc,"","",2026-09-16 12:12:23,2026-09-21 11:24:32,,,,,,,,,4
+407632,101,"As a user, I want to select a processing model to enhance a digital twin, so I can add information such as semantic labels.","",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/101,Open,No,No,,"Backend, Backlog:: Ready For Sprint, priority::low",Caspar Niekus,niekusc,"","",2026-09-16 12:12:36,2026-09-21 11:24:34,,,,,,,,,8
+407633,102,"As a user, I want to see the progress and result of a processing job, so I know whether it is running, completed or failed.","",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/102,Open,No,No,,"Backend, Backlog:: Ready For Sprint, priority::low",Caspar Niekus,niekusc,"","",2026-09-16 12:12:46,2026-09-21 11:24:36,,,,,,,,,3
+407659,103,"As a developer, I want a basic web page showing what points the Lidar captured on a specific time frame or location so that I can easily debug issues with the lidar","## Description
+Voor het debuggen van errors binnen het scanproces, moet er een functie zijn voor het zien van punten op een bepaalde tijd. Het canvas moet bepaalde secties kunnen displayen van de omgeving, met een slider of input selectie.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] Er kan met gemak geselecteerd worden welk tijdframe actief is
+- [ ] Er moet alleen de punten gedisplayed worden die actief zijn gezet",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/103,Open,No,No,,"Backlog:: Ready For Sprint, Website, priority::low",Floris Boers,boersfm,"","",2026-09-16 12:47:57,2026-09-21 10:38:05,,,,,,,,,5
+407661,104,Add a slider on the web page for frame selection,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/104,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 12:51:55,2026-09-16 12:51:55,,,,407659,103,"As a developer, I want a basic web page showing what points the Lidar captured on a specific time frame or location so that I can easily debug issues with the lidar",,,
+407662,105,Add an API endpoint for getting a specific frame of a scan,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/105,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 12:52:07,2026-09-16 12:52:07,,,,407659,103,"As a developer, I want a basic web page showing what points the Lidar captured on a specific time frame or location so that I can easily debug issues with the lidar",,,
+407663,106,"As a developer, I want a format for sending the map across devices that is space efficient, so I can reduce latency on the project.","## Description
+Voor het versturen en processen van de data wordt deze bewaard en verstuurd in een compressde data format.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] Er is onderzoek gedaan naar het beste format
+- [ ] De punten lijst wordt lossless compressed
+- [ ] De punten lijst wordt lossless decompressed
+- [ ] De punten lijst zorgt niet voor latency boven +3ms",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/106,Open,No,No,,"Backend, Backlog:: Ready For Sprint, Website, priority::low",Floris Boers,boersfm,"","",2026-09-16 12:52:26,2026-09-21 10:37:18,,,,,,,,,8
+407664,107,"As a user, I want to see the points captured from the Lidar be turned into a fully fledged map, so I can see the robots surroundings","## Description
+Voor het zien van de robot en zijn omgeving, moet de omgeving worden aangetoond in punten. Deze punten moeten worden opgehaald door de website uit de backend, en op een canvas gedisplayed worden.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] Alle punten worden gedisplayed op de kaart
+- [ ] Alle punten zijn goed zichtbaar
+- [ ] Alle punten worden op de correcte locatie tegenover de robot gedisplayed
+- [ ] Bij een punt die out of bounds is, wordt deze niet gedisplayed
+- [ ] Er zijn functies voor punten weg halen en toevoegen
+- [ ] Niet elk punt wordt individueel gedisplayed voor performance",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/107,Open,No,No,,"Backlog:: Ready For Sprint, Website, priority::high",Floris Boers,boersfm,"","",2026-09-16 12:52:35,2026-09-21 10:11:37,,,,,,,,,5
+407668,108,Create a canvas on the web page that can display the points,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/108,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 13:07:24,2026-09-16 13:07:24,,,,407664,107,"As a user, I want to see the points captured from the Lidar be turned into a fully fledged map, so I can see the robots surroundings",,,
+407669,109,Convert the points map to a list of points that can be displayed,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/109,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 13:07:33,2026-09-16 13:07:33,,,,407664,107,"As a user, I want to see the points captured from the Lidar be turned into a fully fledged map, so I can see the robots surroundings",,,
+407670,110,Scale the points to fit the canvas,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/110,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 13:07:38,2026-09-16 13:07:38,,,,407664,107,"As a user, I want to see the points captured from the Lidar be turned into a fully fledged map, so I can see the robots surroundings",,,
+407671,111,Define a compact format for the map data,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/111,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 13:07:56,2026-09-16 13:07:56,,,,407663,106,"As a developer, I want a format for sending the map across devices that is space efficient, so I can reduce latency on the project.",,,
+407672,112,Compress the points before sending them,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/112,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 13:07:59,2026-09-16 13:07:59,,,,407663,106,"As a developer, I want a format for sending the map across devices that is space efficient, so I can reduce latency on the project.",,,
+407673,113,Measure the message size against the old format,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/113,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 13:08:04,2026-09-16 13:08:04,,,,407663,106,"As a developer, I want a format for sending the map across devices that is space efficient, so I can reduce latency on the project.",,,
+407674,114,"As a developer, I want a API endpoint which I can use to retrieve the map, so I can view the 2D map live, without having to connect directly to the robot","## Description
+Om de connectie van robot tot user veilig te houden, en bestuurbaar via een web app, gebruiken wij geen peer to peer connectie. Hierom moeten wij voor het displayen van de kaart in real time, een API endpoint nodig om de kaart op te halen.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] Als er een GET wordt gestuurd naar de API endpoint, moet er een list gereturned worden van points
+- [ ] Deze lists van points MOET compleet zijn, zonder loss
+- [ ] Als de endpoint faald, moet dit gedisplayed worden op de website, en er niks vast lopen",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/114,Open,No,No,,"Backend, Backlog:: Ready For Sprint, Website, priority::high",Floris Boers,boersfm,"","",2026-09-16 13:08:53,2026-09-21 10:36:05,,,,,,,,,8
+407675,115,Create a GET endpoint that returns the current map,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/115,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 13:09:01,2026-09-16 13:09:01,,,,407674,114,"As a developer, I want a API endpoint which I can use to retrieve the map, so I can view the 2D map live, without having to connect directly to the robot",,,
+407676,116,Serve the map as JSON or a binary payload,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/116,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 13:09:06,2026-09-16 13:09:06,,,,407674,114,"As a developer, I want a API endpoint which I can use to retrieve the map, so I can view the 2D map live, without having to connect directly to the robot",,,
+407677,117,Let the web page fetch the map from this endpoint,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/117,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 13:09:10,2026-09-16 13:09:10,,,,407674,114,"As a developer, I want a API endpoint which I can use to retrieve the map, so I can view the 2D map live, without having to connect directly to the robot",,,
+407693,119,"As a developer, I want a backend process that turns the lidar points into a bigger collection that accounts for the position and orientation of the robot, so I can offload this part from the robot","## Description
+De punten verzameld door de robot staan niet relatief met zijn positie, alleen met de angle van de lidar. De odemetry van de robot moet daarom gebruikt worden om de exacte punt coordinaten te vinden. Deze worden omgezet in een ""kaart"", een lijst van punten met hun exacte coordinaten in de ruimte, niet relatief met de robot.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] De punten zijn op de kaart relatief met de ruimte, en niet met de robot.
+- [ ] De punten op de kaart zijn <1cm precies met de ware locatie",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/119,Open,No,No,,"Backend, Backlog:: Ready For Sprint, Onboard processing & Navigation, Sensors, priority::high",Floris Boers,boersfm,"","",2026-09-16 14:08:39,2026-09-21 10:35:29,,,,,,,,,6
+407714,120,Build a backend service that merges incoming lidar scans,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/120,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:15:59,2026-09-16 14:15:59,,,,407693,119,"As a developer, I want a backend process that turns the lidar points into a bigger collection that accounts for the position and orientation of the robot, so I can offload this part from the robot",,,
+407716,121,Apply the robot position and orientation to each scan,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/121,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:16:05,2026-09-16 14:16:05,,,,407693,119,"As a developer, I want a backend process that turns the lidar points into a bigger collection that accounts for the position and orientation of the robot, so I can offload this part from the robot",,,
+407717,122,Store the merged map so the web page can request it,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/122,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:16:10,2026-09-16 14:16:10,,,,407693,119,"As a developer, I want a backend process that turns the lidar points into a bigger collection that accounts for the position and orientation of the robot, so I can offload this part from the robot",,,
+407718,123,"As a user, I want a graphic showing the position of the robot inside the map, so I can see its position relative to its surroundings","## Description
+Om overzicht te houden over het scanning proces is het nodig om de robot locatie ten alle tijden te zien op de map. Hierom is het nodig om de locatie van de de robot te zien op de 2D kaart
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] De robot's locatie update 1 keer per seconde of vaker
+- [ ] De robot's laatste locatie is ten alle tijden zichtbaar
+- [ ] De robot orientatie is zichtbaar
+- [ ] Als de robot locatie langer dan 3 secondes niet is geupdate, wordt dit gedisplayed op de website",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/123,Open,No,No,,"Backend, Backlog:: Ready For Sprint, Onboard processing & Navigation, Sensors, Website, priority::high",Floris Boers,boersfm,"","",2026-09-16 14:16:32,2026-09-21 10:30:30,,,,,,,,,3
+407721,124,Draw the robot as an icon on the map,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/124,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:22:06,2026-09-16 14:22:06,,,,407718,123,"As a user, I want a graphic showing the position of the robot inside the map, so I can see its position relative to its surroundings",,,
+407722,125,Place the icon relative to the map origin,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/125,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:22:09,2026-09-16 14:22:09,,,,407718,123,"As a user, I want a graphic showing the position of the robot inside the map, so I can see its position relative to its surroundings",,,
+407723,126,Update the icon position from the backend,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/126,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:22:13,2026-09-16 14:22:13,,,,407718,123,"As a user, I want a graphic showing the position of the robot inside the map, so I can see its position relative to its surroundings",,,
+407724,127,"As a user, I want the robot graphic to follow the orientation of the robot in realtime, so I can see its orientation at all times","## Description
+Voor de robot locatie goed volgen is het nodig om de orientatie van de robot te zien op de web applicatie
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] De robots orientatie wordt gedisplayed met de rotatie van de robot icon
+- [ ] De orientatie update 1 keer per seconde of vaker",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/127,Open,No,No,,"Backend, Backlog:: Ready For Sprint, Onboard processing & Navigation, Website, priority::medium",Floris Boers,boersfm,"","",2026-09-16 14:22:36,2026-09-21 10:21:12,,,,,,,,,5
+407758,128,"As a user, I want to see the points of the 2D map connected into walls or objects, so I can see what kind of objects surround the robot","## Description
+Om goed gebruik te maken van de map, moet er gezien worden wat voor objecten er om de robot heen zijn. Hiervoor moet gedetect worden welke objecten er aanwezig zijn om de robot heen. Zoals punten samenvoegen tot een lijn als dit herkent word als muur
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] working algorithm for converting points to lines.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/128,Open,No,No,,"Backend, Backlog:: Ready For Sprint, Sensors, Website, priority::low",Floris Boers,boersfm,"","",2026-09-16 14:24:20,2026-09-21 10:20:41,,,,,,,,,6
+407780,129,Filter out noise points before connecting them,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/129,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:26:02,2026-09-16 14:26:02,,,,407758,128,"As a user, I want to see the points of the 2D map connected into walls or objects, so I can see what kind of objects surround the robot",,,
+407781,130,Group the points into line segments,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/130,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:26:06,2026-09-16 14:26:06,,,,407758,128,"As a user, I want to see the points of the 2D map connected into walls or objects, so I can see what kind of objects surround the robot",,,
+407782,131,Render the segments as walls on the map,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/131,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:26:10,2026-09-16 14:26:10,,,,407758,128,"As a user, I want to see the points of the 2D map connected into walls or objects, so I can see what kind of objects surround the robot",,,
+407783,132,"As a developer, I want to have a function that can tell the permanence of an object, so I can later display this data","## Description
+Om een altijd correcte map te maken, moet er een verschil gezien worden door de robot met permanente objecten, en non permanente objecten (stoelen tegenover muren). Hierom moeten over een bepaalde tijd, punten vergeleken worden met punten van een later tijd frame op dezelfde locatie, om te kijken of de punten er nogsteeds zijn.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] Er moet herkend worden wanneer punten inconsistent zijn
+- [ ] Inconsistente oounten moeten gemarkt zijn, en moeten later aangepast kunnen worden
+- [ ] Punten die als fout worden gezien, moeten er uit gehaald worden",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/132,Open,No,No,,"Backend, Backlog:: Ready For Sprint, Sensors, priority::low",Floris Boers,boersfm,"","",2026-09-16 14:26:45,2026-09-21 10:21:00,,,,,,,,,6
+407788,133,"As a user, I want to have different colours for the most probable type of the object detected, so I can see the permanence","## Description
+Om de permancence van een object te kunnen zien, wil ik dit aangegeven zien worden met kleuren op de website
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] Er moeten verschillende kleuren zijn voor de permanente of on permanente objecten
+- [ ] Deze kleuren moeten met een lagenda aangepast kunnen worden",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/133,Open,No,No,,"Backlog:: Ready For Sprint, Website",Floris Boers,boersfm,"","",2026-09-16 14:30:17,2026-09-21 09:27:29,,,,,,,,,2
+407792,134,"As a user, I want a pan and zoom function on the 2D map page, so I can navigate it correctly","## Description
+Om de robot kaart goed te navigeren, moeten er pan en zoom functies zijn.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] Er moet een pan functie zijn
+- [ ] Er moet een zoom functie zijn
+- [ ] Er moet een recenter functie zijn
+- [ ] Er moet een follow functie zijn",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/134,Open,No,No,,"Backlog:: Ready For Sprint, Website",Floris Boers,boersfm,"","",2026-09-16 14:31:44,2026-09-21 09:27:30,,,,,,,,,1
+407795,135,Define a colour for each object type,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/135,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:33:06,2026-09-16 14:33:06,,,,407788,133,"As a user, I want to have different colours for the most probable type of the object detected, so I can see the permanence",,,
+407800,136,Colour an object by its most probable type,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/136,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:33:10,2026-09-16 14:33:10,,,,407788,133,"As a user, I want to have different colours for the most probable type of the object detected, so I can see the permanence",,,
+407804,137,Add a legend to the map,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/137,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:33:15,2026-09-16 14:33:15,,,,407788,133,"As a user, I want to have different colours for the most probable type of the object detected, so I can see the permanence",,,
+407811,138,Add panning with a mouse drag,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/138,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:33:23,2026-09-16 14:33:23,,,,407792,134,"As a user, I want a pan and zoom function on the 2D map page, so I can navigate it correctly",,,
+407816,139,Add zooming with the scroll wheel,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/139,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:33:27,2026-09-16 14:33:27,,,,407792,134,"As a user, I want a pan and zoom function on the 2D map page, so I can navigate it correctly",,,
+407821,140,Keep the map inside the viewport,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/140,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:33:32,2026-09-16 14:33:32,,,,407792,134,"As a user, I want a pan and zoom function on the 2D map page, so I can navigate it correctly",,,
+407827,141,Add a follow robot option,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/141,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:33:41,2026-09-16 14:33:41,,,,407792,134,"As a user, I want a pan and zoom function on the 2D map page, so I can navigate it correctly",,,
+407828,142,"As a user, I want a recenter button on the web page, so I can always find where the robot is","## Description
+Om exact te volgen wat de robot doet, moet er een follow robot functie zijn.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] De follow functie volgd de robot soepel met lerping
+- [ ] De follow functie gaat met 1 knop uit of aan
+- [ ] De follow functie is seperate van de recenter functie",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/142,Open,No,No,,"Backlog:: Ready For Sprint, Website",Floris Boers,boersfm,"","",2026-09-16 14:33:48,2026-09-21 09:27:31,,,,,,,,,1
+407830,143,Add a recenter button to the page,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/143,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:36:01,2026-09-16 14:36:01,,,,407828,142,"As a user, I want a recenter button on the web page, so I can always find where the robot is",,,
+407831,144,Centre the view on the robot position,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/144,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:36:07,2026-09-16 14:36:07,,,,407828,142,"As a user, I want a recenter button on the web page, so I can always find where the robot is",,,
+407832,145,Reset the zoom level when recentering,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/145,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:36:10,2026-09-16 14:36:10,,,,407828,142,"As a user, I want a recenter button on the web page, so I can always find where the robot is",,,
+407833,146,"As a developer, I want to make sure that there is future support for multi robot use on the web application, so I can later add more robots","## Description
+Voor toekomstig gebruik van het platform, moeten er meerdere robots ter gelijk worden gedisplayed kunnen worden. Wij regelen dit niet, maar bouwen wel onze code dat dit later toegevoegd kan worden.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] Er is een ""select robot"" dropdown menu op de website, die aangeeft welke robot er actief wordt gevolgd
+- [ ] Elk stuk code op de website houdt rekening met de toekomstige multi robot functies",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/146,Open,No,No,,"Backlog:: Ready For Sprint, Website",Floris Boers,boersfm,"","",2026-09-16 14:36:17,2026-09-21 09:27:33,,,,,,,,,5
+407837,147,Give each robot a unique id,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/147,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:38:33,2026-09-16 14:38:33,,,,407833,146,"As a developer, I want to make sure that there is future support for multi robot use on the web application, so I can later add more robots",,,
+407838,148,Keep the map data separated per robot,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/148,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:38:37,2026-09-16 14:38:37,,,,407833,146,"As a developer, I want to make sure that there is future support for multi robot use on the web application, so I can later add more robots",,,
+407839,149,Add a robot selector to the web page,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/149,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:38:40,2026-09-16 14:38:40,,,,407833,146,"As a developer, I want to make sure that there is future support for multi robot use on the web application, so I can later add more robots",,,
+407841,150,"As a user, I want a separate section on the website for monitoring the status of the mapping process, so I can keep an eye on the robot","## Description
+Om een duidelijk UI te hebben, is er een seperate gedeelte nodig van de website om de mapping status te zien.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] Time active wordt gedisplayed
+- [ ] Succes rate wordt gedisplayed
+- [ ] Problems wordt gedisplayed
+- [ ] Mapping mode wordt gedisplayed",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/150,Open,No,No,,"Backend, Backlog:: Ready For Sprint, Website",Floris Boers,boersfm,"","",2026-09-16 14:38:49,2026-09-21 09:27:36,,,,,,,,,3
+407847,151,"As a user, I want a start button on the web page, so I can manually start the mapping process","## Description
+In order to start the mapping process there must be a button that tells the robot trough the backend to start the mapping process
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] The button sends the command to the robot
+- [ ] The robot starts the mapping proces
+- [ ] The mapping status is displayed on the website",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/151,Open,No,No,,"Backend, Backlog:: Ready For Sprint, Website",Floris Boers,boersfm,"","",2026-09-16 14:41:24,2026-09-21 09:27:21,,,,,,,,,3
+407867,152,Add a start button to the page,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/152,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:45:50,2026-09-16 14:45:50,,,,407847,151,"As a user, I want a start button on the web page, so I can manually start the mapping process",,,
+407868,153,Send a start command to the robot,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/153,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:45:54,2026-09-16 14:45:54,,,,407847,151,"As a user, I want a start button on the web page, so I can manually start the mapping process",,,
+407869,154,Show the running state after start,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/154,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:45:58,2026-09-16 14:45:58,,,,407847,151,"As a user, I want a start button on the web page, so I can manually start the mapping process",,,
+407870,155,"As a user, I want a stop button on the web page, so I can manually stop the mapping process","## Description
+In order to stopthe mapping process there must be a button that tells the robot trough the backend to stop the mapping process
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] The button sends the command to the robot
+- [ ] The robot stops the mapping proces
+- [ ] The mapping status is displayed on the website",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/155,Open,No,No,,"Backend, Backlog:: Ready For Sprint, Website",Floris Boers,boersfm,"","",2026-09-16 14:46:09,2026-09-21 09:27:14,,,,,,,,,2
+407871,156,Add a stop button to the page,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/156,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:46:55,2026-09-16 14:46:55,,,,407870,155,"As a user, I want a stop button on the web page, so I can manually stop the mapping process",,,
+407872,157,Send a stop command to the robot,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/157,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:46:58,2026-09-16 14:46:58,,,,407870,155,"As a user, I want a stop button on the web page, so I can manually stop the mapping process",,,
+407873,158,Show the stopped state after stop,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/158,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:47:03,2026-09-16 14:47:03,,,,407870,155,"As a user, I want a stop button on the web page, so I can manually stop the mapping process",,,
+407875,159,"As a user, I want a pause button on the web page, so I can manually pause the mapping process","## Description
+In order to stopthe mapping process there must be a button that tells the robot trough the backend to stop the mapping process
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] The button sends the command to the robot
+- [ ] The robot stops the mapping proces
+- [ ] The mapping status is displayed on the website",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/159,Open,No,No,,"Backend, Backlog:: Ready For Sprint, Website",Floris Boers,boersfm,"","",2026-09-16 14:47:12,2026-09-21 09:27:35,,,,,,,,,4
+407876,160,Add a pause button to the page,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/160,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:49:37,2026-09-16 14:49:37,,,,407875,159,"As a user, I want a pause button on the web page, so I can manually pause the mapping process",,,
+407877,161,Send a pause command to the robot,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/161,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:49:40,2026-09-16 14:49:40,,,,407875,159,"As a user, I want a pause button on the web page, so I can manually pause the mapping process",,,
+407878,162,Show the paused state after pause,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/162,Open,No,No,,"",Floris Boers,boersfm,"","",2026-09-16 14:49:44,2026-09-16 14:49:44,,,,407875,159,"As a user, I want a pause button on the web page, so I can manually pause the mapping process",,,
+409223,163,Define critical battery threshold trigger logic on the backend.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/163,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-20 15:53:19,2026-09-20 15:53:19,,,,407434,64,"As an operator, I want the robot to automatically save the current 2D SLAM map draft to disk when the battery hits a critical threshold, so that I don't lose all mapping progress if power cuts out completely.",,,
+409224,164,Implement command to export and serialize current 2D SLAM map state to disk.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/164,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-20 15:53:27,2026-09-20 15:53:27,,,,407434,64,"As an operator, I want the robot to automatically save the current 2D SLAM map draft to disk when the battery hits a critical threshold, so that I don't lose all mapping progress if power cuts out completely.",,,
+409225,165,Send map save confirmation notification to the web UI.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/165,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-20 15:53:36,2026-09-20 15:53:47,,,,,,,,,
+409464,166,"As a user, I want invalid/noisy 3D points removed so that the digital twin contains usable data.","## Description
+Korte uitleg in de taal van de gebruiker: wat doet het, waarom nodig.
+Verwijs naar een bron (artikel, datasheet, standaard, experiment).
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] <meetbaar: gegeven ... als ... dan ...>
+- [ ] <meetbaar: grenswaarde / bereik / protocol>
+- [ ] <failsafe: gedrag als input ontbreekt of detectie faalt>",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/166,Open,No,No,,"Backend, Backlog:: Ready For Sprint, priority::medium",Caspar Niekus,niekusc,"","",2026-09-21 09:33:46,2026-09-21 11:26:38,,,,,,,,,
+409465,167,"As a user, I want captured point clouds transformed into the same coordinate system so that scans line up spatially.","## Description
+Korte uitleg in de taal van de gebruiker: wat doet het, waarom nodig.
+Verwijs naar een bron (artikel, datasheet, standaard, experiment).
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] <meetbaar: gegeven ... als ... dan ...>
+- [ ] <meetbaar: grenswaarde / bereik / protocol>
+- [ ] <failsafe: gedrag als input ontbreekt of detectie faalt>",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/167,Open,No,No,,"Backend, Backlog:: Ready For Sprint, priority::high",Caspar Niekus,niekusc,"","",2026-09-21 09:34:02,2026-09-21 11:25:51,,,,,,,,,
+409467,168,"As a user, I want transformed point clouds combined into one map so that I can inspect the complete captured space.","",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/168,Open,No,No,,"Backend, Backlog:: Ready For Sprint, priority::high",Caspar Niekus,niekusc,"","",2026-09-21 09:34:14,2026-09-21 11:26:11,,,,,,,,,
+409503,170,"As an operator, I want the robot to run on a safe, rechargeable, and properly monitored battery power system, so that all hardware components receive stable power during operation.","## Description
+Integrate a suitable rechargeable battery pack with battery management system (BMS) to reliably power both high-draw motors and sensitive compute hardware.
+
+## Acceptance Criteria
+- [ ] The battery system delivers stable, regulated voltage to onboard electronics under both idle and full motor load conditions.
+
+- [ ] Built-in hardware protection prevents over-discharging, over-current, and short-circuit events.
+
+- [ ] The battery pack provides enough runtime capacity to meet the robot's target operation duration on a full charge.
+
+- [ ] The system includes a accessible charging interface or safe battery swapping mechanism.
+
+## Definition of Done
+
+- [ ] Werkt in de gedeelde city-stack (shared firmware/backend/frontend), geen losse demo
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd op de MkDocs-site van de city
+- [ ] Code conventions van de city gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/170,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Robotplatform, priority::high",Brian Kirchoff,kirchob,"","",2026-09-21 10:13:37,2026-09-21 11:37:52,,,,,,,,,5
+409507,171,Select and procure a battery pack with sufficient voltage and capacity (Ah) for targeted runtimes.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/171,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-21 10:15:05,2026-09-21 10:15:05,,,,409503,170,"As an operator, I want the robot to run on a safe, rechargeable, and properly monitored battery power system, so that all hardware components receive stable power during operation.",,,
+409508,172,"Design and implement voltage regulation / power distribution to feed the Raspberry Pi 5, mcu and motor drivers safely.",,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/172,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-21 10:15:31,2026-09-21 10:15:31,,,,409503,170,"As an operator, I want the robot to run on a safe, rechargeable, and properly monitored battery power system, so that all hardware components receive stable power during operation.",,,
+409513,173,Implement a Battery Management System (BMS) to monitor battery and prevent over-discharge and short circuits.,"",Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/173,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-09-21 10:19:34,2026-09-21 10:20:58,,,,409503,170,"As an operator, I want the robot to run on a safe, rechargeable, and properly monitored battery power system, so that all hardware components receive stable power during operation.",,,
+409703,175,"As a user, I want documentation about the optimal way to drive the robot forward, so I can know if omniwheels or regular wheels are optimal",,Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/175,Open,No,No,Sprint 1,"Robotplatform, priority::low",Floris Boers,boersfm,Tyler Slikker,slikket2,2026-09-21 12:30:02,2026-09-21 12:30:17,,,,,,,,,3
+409712,176,"As a user, I want a structured documentation system integrated into the project repository, so that I can easily navigate, update, and publish technical guides, system architecture, and API specifications.","## Description
+Establish a standardized, repository-integrated documentation framework (such as Markdown/MkDocs) so team members can easily maintain and read project documentation.
+
+## Acceptance Criteria
+- [ ] A dedicated documentation structure and generator tool (e.g. MkDocs) are fully configured in the repository.
+- [ ] Set up the document folder structure (e.g., /docs with subfolders for architecture, hardware, and APIs).
+- [ ] Define a standard template for writing new user guides, API specs, and hardware schematics.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd en gemerged
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/176,Open,No,No,Sprint 1,"Backend, Robotplatform, Sensors, Simulator, Website, priority::low",Floris Boers,boersfm,Brian Kirchoff,kirchob,2026-09-21 12:36:39,2026-09-23 12:14:09,,2026-10-12,2026-09-21,,,,,,3
+409769,177,"Select and configure a documentation generator tool (e.g., MkDocs).",,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/177,Open,No,No,Sprint 1,"",Brian Kirchoff,kirchob,"","",2026-09-21 13:34:06,2026-09-21 13:34:06,,,,409712,176,"As a user, I want a structured documentation system integrated into the project repository, so that I can easily navigate, update, and publish technical guides, system architecture, and API specifications.",,,
+409770,178,"Set up the document folder structure (e.g., /docs with subfolders for architecture, hardware, and APIs).",,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/178,Open,No,No,Sprint 1,"",Brian Kirchoff,kirchob,"","",2026-09-21 13:34:15,2026-09-21 13:34:15,,,,409712,176,"As a user, I want a structured documentation system integrated into the project repository, so that I can easily navigate, update, and publish technical guides, system architecture, and API specifications.",,,
+409771,179,"Define a standard template for writing new user guides, API specs, and hardware schematics.",,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/179,Open,No,No,Sprint 1,"",Brian Kirchoff,kirchob,"","",2026-09-21 13:34:23,2026-09-21 13:34:23,,,,409712,176,"As a user, I want a structured documentation system integrated into the project repository, so that I can easily navigate, update, and publish technical guides, system architecture, and API specifications.",,,
+416477,180,"As a user, I want the Raspberry Pi to communicate with the ESP32 via a high-level API, so that the robot chassis can be controlled via the raspberry pi without having to focus on low-level logic","## Description
+Enables users to control robot movement via a high-level API on the Raspberry Pi while a dedicated microcontroller handles real-time motor execution and encoder processing.
+
+## Definition of Done
+- [ ] Gemerged naar main via merge request
+- [ ] Minimaal één teamgenoot heeft de MR gereviewd
+- [ ] Markdown-docs (Engels) met tekst/schema's waar nodig
+- [ ] Keuzes + bron vastgelegd in de docs
+- [ ] Code conventions gevolgd
+- [ ] Geen secrets of persoonlijke data in code/docs
+
+## Acceptance Criteria
+- [ ] **Protocol Benchmarking & Selection:** Evaluate latency, CPU overhead, and noise immunity across hardware buses (UART, SPI, USB, CAN) and select the optimal interface for the system.
+
+- [ ] **Bi-Directional Communication:** The Raspberry Pi transmits command packets over the chosen bus, and the ESP32 returns acknowledgment/telemetry packets reliably.
+
+- [ ] **Protocol Defined:** A structured message format is defined for sending velocity commands and receiving status/telemetry.
+
+- [ ] **Low Latency:** Command frames sent from the Pi API reach the ESP32 and are parsed within 20 ms.
+
+- [ ] **Communication Watchdog:** If the ESP32 stops receiving valid heartbeat/command messages from the Pi for >500 ms, it flags a communication loss state.",Issue,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/180,Open,No,No,Sprint 1,"Backlog:: Ready For Sprint, Robotplatform, Sensors, priority::medium",Brian Kirchoff,kirchob,Brian Kirchoff,kirchob,2026-10-01 11:40:57,2026-10-01 12:15:02,,,,,,,,,4
+416502,181,Research and benchmark latency & reliability of UART vs. SPI vs. USB Serial on the hardware setup.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/181,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-10-01 12:07:35,2026-10-01 12:07:35,,,,416477,180,"As a user, I want the Raspberry Pi to communicate with the ESP32 via a high-level API, so that the robot chassis can be controlled via the raspberry pi without having to focus on low-level logic",,,
+416503,182,Wire the selected hardware interface (including voltage level shifters or CAN transceivers if required).,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/182,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-10-01 12:07:54,2026-10-01 12:07:54,,,,416477,180,"As a user, I want the Raspberry Pi to communicate with the ESP32 via a high-level API, so that the robot chassis can be controlled via the raspberry pi without having to focus on low-level logic",,,
+416504,183,"Document the serial packet format (header, payload, checksum/CRC).",,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/183,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-10-01 12:07:59,2026-10-01 12:07:59,,,,416477,180,"As a user, I want the Raspberry Pi to communicate with the ESP32 via a high-level API, so that the robot chassis can be controlled via the raspberry pi without having to focus on low-level logic",,,
+416505,184,"Write the ESP32 parser firmware to receive, decode, and acknowledge command frames.",,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/184,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-10-01 12:08:12,2026-10-01 12:08:12,,,,416477,180,"As a user, I want the Raspberry Pi to communicate with the ESP32 via a high-level API, so that the robot chassis can be controlled via the raspberry pi without having to focus on low-level logic",,,
+416506,185,Implement a heartbeat signal and timeout watchdog timer on the interface.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/185,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-10-01 12:08:54,2026-10-01 12:09:18,,,,,,,,,
+416507,186,Implement a heartbeat signal and timeout watchdog timer on the interface.,,Task,https://gitlab.fdmci.hva.nl/studio/smart-cities/projecten/2026-2027-semester-1/group-project/h-robo-twin-rsl/-/work_items/186,Open,No,No,,"",Brian Kirchoff,kirchob,"","",2026-10-01 12:08:54,2026-10-01 12:08:54,,,,416477,180,"As a user, I want the Raspberry Pi to communicate with the ESP32 via a high-level API, so that the robot chassis can be controlled via the raspberry pi without having to focus on low-level logic",,,

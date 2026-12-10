@@ -1,0 +1,38 @@
+{
+  "name": "columbot-interactive-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "typecheck": "tsc -b",
+    "docs:sync": "node scripts/sync-docs.mjs",
+    "test": "playwright test",
+    "format": "prettier --write src scripts/*.mjs tests *.json *.html *.ts *.md",
+    "format:check": "prettier --check src scripts/*.mjs tests *.json *.html *.ts *.md"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.4.0",
+    "lucide-react": "^0.468.0",
+    "mermaid": "^11.12.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "three": "^0.181.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.181.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "prettier": "^3.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.0"
+  }
+}
