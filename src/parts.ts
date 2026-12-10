@@ -1,4 +1,4 @@
-import anchors from './v2-anchors.json';
+import assembly from './assembly-v3.json';
 
 export { default as wheelMounts } from './wheel-mounts.json';
 
@@ -25,9 +25,9 @@ export const parts: Part[] = [
     why: 'Its scans, wheel odometry and calibrated gyro heading feed RTAB-Map to estimate where Columbot is and build a map.',
     connects:
       'Pi 5 UART and motor PWM; the sensor collector timestamps complete rotations.',
-    note: 'The V2 drawing locates the scanner centre. The housing sits under the top deck, through the middle-deck opening. The seating height and clocking are estimated.',
+    note: 'Position and housing follow Mecanum_assemblyv3.FCStd. Surface finish is illustrative.',
     doc: 'pi/lidar-driver.md',
-    position: cadPoint([0, anchors.lidar[1], anchors.lidar[2] + 10]),
+    position: [0, 0.06, -0.007],
   },
   {
     id: 'camera',
@@ -37,7 +37,7 @@ export const parts: Part[] = [
     what: 'A colour and depth camera, mounted on the front edge of the chassis.',
     why: 'Adds a view of the world beyond a single scan plane. Live preview is separate from the current 2D SLAM estimator.',
     connects: 'Pi camera preview service, then the gateway and dashboard.',
-    note: 'V2 housing and tilt with optics positioned from the project drawing.',
+    note: 'Housing and tilt follow the saved assembly. Lens details are illustrative.',
     doc: 'pi/depthcamera.md',
     position: [0, 0.04, -0.13],
   },
@@ -50,7 +50,7 @@ export const parts: Part[] = [
     why: 'Independent wheel speeds allow planar translation and turning in a compact footprint.',
     connects:
       'TMC2209 drivers receive STEP/DIR from the ESP32. AS5600 encoders measure real wheel rotation.',
-    note: 'Joy-IT STEP models follow the V2 motor axes. The nine-roller, 80 mm wheels use the documented 120° spacing and approximate hub geometry.',
+    note: 'Motor positions and shaft axes follow the saved assembly. Wheels are absent from CAD; the 80 mm nine-roller wheels are estimated.',
     doc: 'hardware/motor-testing/README.md',
     position: [0.084, 0.035, -0.06],
   },
@@ -63,7 +63,7 @@ export const parts: Part[] = [
     why: 'Collects measurements, runs RTAB-Map, applies drive limits and connects the physical robot to Robo-Twin.',
     connects:
       'LiDAR, camera service, IMU and the ESP32 UART bridge. Outbound authenticated WebSocket to the gateway.',
-    note: 'Manufacturer Raspberry Pi 5 STEP positioned from the lower deck’s four mounting holes.',
+    note: 'Saved assembly placement retained. Board details illustrate the simplified CAD envelope; not an exact manufacturer model.',
     doc: 'overview/runtime-walkthrough.md',
     position: [-0.074, 0.021, 0.033],
   },
@@ -76,7 +76,7 @@ export const parts: Part[] = [
     why: 'Generates motor pulses and enforces local watchdogs independently of mapping and network work.',
     connects:
       'Binary UART to Pi; STEP/DIR to three drivers; I²C multiplexer to three AS5600 sensors.',
-    note: 'Board geometry reconstructed from the project dimensioned drawing. Individual placement on the located carrier is inferred.',
+    note: 'Saved assembly placement retained. Board surface details are illustrative.',
     doc: 'firmware/esp32_bridge.md',
     position: [0.095, 0.023, 0.017],
   },
@@ -89,7 +89,7 @@ export const parts: Part[] = [
     why: 'Measured wheel rotation becomes velocity and encoder odometry. Missing measurements never become fabricated positions.',
     connects:
       'I²C multiplexer channels to ESP32; timestamped feedback over UART to Pi.',
-    note: 'The V2 encoder holders are aligned with the wheel axes. The AS5600 modules are documented in the schematic.',
+    note: 'Three sensor placements follow the saved assembly. Board surface details are illustrative.',
     doc: 'pi/odometry.md',
     position: [-0.08, 0.039, -0.05],
   },
@@ -101,7 +101,7 @@ export const parts: Part[] = [
     what: 'An inertial sensor documented by the runtime, including calibrated gyro readings.',
     why: 'Gyro heading helps scan compensation and planar pose estimation. Acceleration is not an input to current planar SLAM.',
     connects: 'Pi I²C bus; collector and SLAM worker.',
-    note: 'V2 provides an IMU support. The 11-09 schematic specifies the ESP32 bus, while the Pi runtime guide specifies a different connection.',
+    note: 'Not present in the assembly CAD. Documentation only; no guessed sensor added to the render. The schematic and runtime guide specify different buses.',
     doc: 'pi/imu.md',
     position: [0.05, 0.019, 0.08],
   },
@@ -110,10 +110,10 @@ export const parts: Part[] = [
     title: 'Top deck',
     category: 'Configuration',
     short: 'Room for your next question.',
-    what: 'The perforated laser-cut top deck from the V2 fabrication CAD.',
+    what: 'The perforated laser-cut top deck from the separate V2 fabrication CAD.',
     why: 'Covers the middle deck and provides mounting holes.',
     connects: 'The top deck is registered to the V2 plate layout.',
-    note: 'Detach it from the Assembly menu to inspect the robot.',
+    note: 'Not present in Mecanum_assemblyv3.FCStd. Not mixed into this assembly render.',
     doc: 'hardware/The_hardware_explained_for_dummies.md#mounting-your-own-sensors-on-the-platform-hat',
     position: [0, 0.088, 0],
   },
@@ -122,10 +122,10 @@ export const parts: Part[] = [
     title: 'Chassis & fabrication',
     category: 'Structure',
     short: 'Everything has its place.',
-    what: 'Laser-cut lower and middle decks and the printed side panels from ColumBotv2.',
-    why: 'Carries the V2 motor and compute layout.',
+    what: 'The 4 mm base plate from Mecanum_assemblyv3.FCStd.',
+    why: 'Carries the saved motor and compute layout.',
     connects: 'Motor mounts, electronics, battery and LiDAR holder.',
-    note: 'The lower and middle decks follow the saved hole patterns and plate elevations.',
+    note: 'Stored assembly shape exported without reapplying placements or cutting geometry. Separate V2 shell parts are not part of this assembly.',
     doc: 'model-notes.md',
     position: [0, 0.051, 0],
   },
@@ -138,7 +138,7 @@ export const parts: Part[] = [
     why: 'Battery-side voltage drives motors; regulated power supplies compute and sensors.',
     connects:
       'BMS, fuse and buck converter. ESP32 supplies selected low-power 3.3 V devices.',
-    note: 'V2 battery dummy and holder, oriented using the footprint in the laser-cut layout.',
+    note: 'Battery, protection board and buck converter positions follow the saved assembly. Materials are illustrative.',
     doc: 'hardware/tuning-checklist.md',
     position: [-0.092, 0.036, 0.055],
   },
@@ -150,11 +150,23 @@ export const parts: Part[] = [
     what: 'Three stepper motor driver boards.',
     why: 'Supply motor current while the ESP32 handles timing. Driver straps and current settings affect motion and heat.',
     connects: 'Battery-side power, ESP32 STEP/DIR and the NEMA17 motors.',
-    note: 'BIGTREETECH TMC2209 V1.3 STEP models on the located V2 carrier. The individual module positions are inferred.',
+    note: 'Three saved driver placements retained, including the stacked pair. Board detail is illustrative, not an exact TMC2209 model.',
     doc: 'firmware/esp32_bridge.md',
     position: [0.058, 0.029, 0.052],
   },
 ];
+
+for (const part of parts) {
+  const source = assembly.find((item) => item.partId === part.id);
+  if (source) {
+    const [min, max] = source.renderBoundsM;
+    part.position = [
+      (min[0] + max[0]) / 2,
+      (min[1] + max[1]) / 2 + 0.015,
+      (min[2] + max[2]) / 2,
+    ];
+  }
+}
 
 export const findPart = (id: string) => parts.find((part) => part.id === id);
 export function cadPoint([x, y, z]: number[]): [number, number, number] {

@@ -1,77 +1,61 @@
-import type { ReactNode } from 'react';
-import {
-  Suspense,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, ThreeEvent, useFrame, useThree } from '@react-three/fiber';
-import { Html, OrbitControls, RoundedBox, useGLTF } from '@react-three/drei';
+import {
+  Environment,
+  ContactShadows,
+  Html,
+  Lightformer,
+  OrbitControls,
+  RoundedBox,
+  useGLTF,
+} from '@react-three/drei';
 import {
   Color,
   PCFSoftShadowMap,
-  Group,
   Mesh,
   MeshStandardMaterial,
-  Shape,
-  DoubleSide,
+  Matrix4,
+  Quaternion,
   Vector3,
 } from 'three';
 import type { OrbitControls as OrbitControlsType } from 'three-stdlib';
-import {
-  asset,
-  cadPoint,
-  findPart,
-  platformOffset,
-  wheelMounts,
-} from './parts';
-import anchors from './v2-anchors.json';
-import { Wiring } from './Wiring';
+import { asset, findPart, wheelMounts } from './parts';
+import assembly from './assembly-v3.json';
 
 type Props = {
   selected?: string;
   hovered?: string;
   onSelect: (id: string) => void;
   onHover: (id?: string) => void;
-  cutaway: boolean;
-  detached: boolean;
   reduced: boolean;
   reset: number;
   view: string;
   labels: boolean;
-  wiring: boolean;
   onReady: () => void;
-  onPlatformSettled: (detached: boolean) => void;
 };
 
 const colors: Record<string, string> = {
-  chassis: '#525b68',
-  'mid-deck': '#555d67',
-  shell: '#293546',
-  platform: '#6f7a8a',
+  chassis: '#68716b',
+  'mid-deck': '#68716b',
+  shell: '#3e4844',
+  platform: '#89918c',
   fan: '#323941',
   power: '#3b4650',
   imu: '#434954',
   drivetrain: '#333b3d',
-  camera: '#b7bdc8',
+  camera: '#c4c6bf',
   esp32: '#24575b',
   pi: '#38725e',
   drivers: '#537f70',
   lidar: '#272d31',
   encoders: '#285e67',
-  battery: '#5e3237',
+  battery: '#983f34',
 };
 
 function Robot(props: Props) {
-  const { scene } = useGLTF(asset('models/columbot-v2.glb'));
-  const { model, roof, covers } = useMemo(() => {
+  const { scene } = useGLTF(asset('models/columbot-v3.glb'));
+  const model = useMemo(() => {
     const model = scene.clone(true);
-    const roof = new Group();
-    const covers = new Group();
-    const roofMeshes: Mesh[] = [];
-    const coverMeshes: Mesh[] = [];
     model.traverse((node) => {
       if (!(node instanceof Mesh)) return;
       const id = node.userData.partId;
@@ -80,55 +64,35 @@ function Robot(props: Props) {
       node.material = new MeshStandardMaterial({
         color: node.geometry.hasAttribute('color') ? '#fff' : colors[id],
         vertexColors: node.geometry.hasAttribute('color'),
-        roughness: 0.55,
-        metalness: 0.16,
+        roughness: id === 'chassis' ? 0.46 : 0.58,
+        metalness: id === 'chassis' ? 0.5 : 0.12,
       });
-      if (id === 'platform') roofMeshes.push(node);
-      if (id === 'shell' || id === 'mid-deck') {
-        node.userData.partId = 'chassis';
-        coverMeshes.push(node);
-      }
-      if (id === 'power' || id === 'fan') node.userData.partId = 'battery';
+      // These CAD boxes are placement envelopes, not finished electronics.
+      node.visible = !['pi', 'esp32', 'drivers', 'encoders'].includes(id);
     });
-    roof.add(...roofMeshes);
-    covers.add(...coverMeshes);
-    return { model, roof, covers };
+    return model;
   }, [scene]);
 
   useEffect(() => {
     props.onReady();
     return () => {
-      for (const group of [model, roof, covers]) {
-        group.traverse((node) => {
-          if (node instanceof Mesh)
-            (node.material as MeshStandardMaterial).dispose();
-        });
-      }
+      model.traverse((node) => {
+        if (node instanceof Mesh)
+          (node.material as MeshStandardMaterial).dispose();
+      });
     };
-  }, [model, roof, covers]);
+  }, [model]);
 
   useEffect(() => {
-    for (const group of [model, roof, covers]) {
-      group.traverse((node) => {
-        if (!(node instanceof Mesh)) return;
-        const id = node.userData.partId;
-        const material = node.material as MeshStandardMaterial;
-        if (id === 'platform') {
-          if (material.transparent !== props.cutaway) {
-            material.transparent = props.cutaway;
-            material.needsUpdate = true;
-          }
-          material.opacity = props.cutaway ? 0.18 : 1;
-          material.depthWrite = !props.cutaway;
-          node.castShadow = !props.cutaway;
-          node.raycast = props.cutaway ? () => {} : Mesh.prototype.raycast;
-        }
-        const active = id === props.selected || id === props.hovered;
-        material.emissive = new Color(active ? '#4194b5' : '#000000');
-        material.emissiveIntensity = active ? 0.45 : 0;
-      });
-    }
-  }, [model, roof, covers, props.selected, props.hovered, props.cutaway]);
+    model.traverse((node) => {
+      if (!(node instanceof Mesh)) return;
+      const id = node.userData.partId;
+      const material = node.material as MeshStandardMaterial;
+      const active = id === props.selected || id === props.hovered;
+      material.emissive = new Color(active ? '#b54e24' : '#000000');
+      material.emissiveIntensity = active ? 0.25 : 0;
+    });
+  }, [model, props.selected, props.hovered]);
 
   function inspect(event: ThreeEvent<MouseEvent>) {
     if (event.delta > 5) return;
@@ -137,7 +101,7 @@ function Robot(props: Props) {
   }
 
   return (
-    <group position={[0, -0.01015, 0]}>
+    <group position={[0, 0.015, 0]}>
       <group
         onClick={inspect}
         onPointerOver={(event: ThreeEvent<PointerEvent>) => {
@@ -147,10 +111,6 @@ function Robot(props: Props) {
         onPointerOut={() => props.onHover(undefined)}
       >
         <primitive object={model} />
-        {!props.cutaway && <primitive object={covers} />}
-        <Platform {...props}>
-          <primitive object={roof} />
-        </Platform>
       </group>
       <Wheels
         selected={
@@ -159,27 +119,23 @@ function Robot(props: Props) {
         onSelect={() => props.onSelect('drivetrain')}
         onHover={props.onHover}
       />
-      <CameraFace onSelect={() => props.onSelect('camera')} />
-      <EspBoard onSelect={() => props.onSelect('esp32')} />
-      {props.wiring && <Wiring />}
+      <AssemblyDetails {...props} />
       {props.labels && (
         <>
-          {(props.cutaway || props.detached) && (
-            <Label
-              at={cadPoint([38, anchors.lidar[1], anchors.lidar[2] + 30])}
-              title="RPLIDAR A2"
-              number="01"
-              onClick={() => props.onSelect('lidar')}
-            />
-          )}
           <Label
-            at={[-0.06, 0.054, -0.153]}
+            at={[0, 0.085, -0.007]}
+            title="RPLIDAR A2"
+            number="01"
+            onClick={() => props.onSelect('lidar')}
+          />
+          <Label
+            at={[-0.055, 0.038, -0.126]}
             title="Depth camera"
             number="02"
             onClick={() => props.onSelect('camera')}
           />
           <Label
-            at={[0.111, 0.061, -0.066]}
+            at={[0.121, 0.04, -0.067]}
             title="Mecanum drive"
             number="03"
             onClick={() => props.onSelect('drivetrain')}
@@ -203,9 +159,9 @@ function Label({
 }) {
   return (
     <Html position={at} center zIndexRange={[8, 0]}>
-      <button className="model-label" onClick={onClick}>
+      <button className="model-label" onClick={onClick} aria-label={title}>
         <span>{number}</span>
-        {title}
+        <span className="label-title">{title}</span>
         <b>↗</b>
       </button>
     </Html>
@@ -297,262 +253,210 @@ function Wheels({
   );
 }
 
-function CameraFace({ onSelect }: { onSelect: () => void }) {
-  const panel = useMemo(() => {
-    const shape = new Shape();
-    shape.moveTo(-0.066, -0.013);
-    shape.lineTo(0.066, -0.013);
-    shape.absarc(0.066, 0, 0.013, -Math.PI / 2, Math.PI / 2, false);
-    shape.lineTo(-0.066, 0.013);
-    shape.absarc(-0.066, 0, 0.013, Math.PI / 2, 1.5 * Math.PI, false);
-    return shape;
-  }, []);
+function AssemblyDetails(props: Props) {
   return (
-    <group
-      position={[0, 0.0523, -0.14772]}
-      onClick={(event) => {
-        if (event.delta > 5) return;
-        event.stopPropagation();
-        onSelect();
-      }}
-    >
-      <mesh>
-        <shapeGeometry args={[panel, 16]} />
-        <meshStandardMaterial
-          color="#1c1e22"
-          side={DoubleSide}
-          roughness={0.45}
-        />
-      </mesh>
-      {[-0.0375, 0.0125, 0.0375].map((x) => (
-        <group key={x} position={[x, 0, -0.0004]}>
-          <mesh>
-            <ringGeometry args={[0.0038, 0.0068, 32]} />
-            <meshStandardMaterial
-              color="#4d515b"
-              side={DoubleSide}
-              roughness={0.5}
-            />
-          </mesh>
-          <mesh>
-            <circleGeometry args={[0.0037, 24]} />
-            <meshStandardMaterial
-              color="#11132a"
-              side={DoubleSide}
-              roughness={0.18}
-            />
-          </mesh>
-        </group>
-      ))}
-    </group>
-  );
-}
-
-function EspBoard({ onSelect }: { onSelect: () => void }) {
-  return (
-    <group
-      position={cadPoint(anchors.esp)}
-      rotation={[0, anchors.espAngle, 0]}
-      onClick={(event) => {
-        if (event.delta > 5) return;
-        event.stopPropagation();
-        onSelect();
-      }}
-    >
-      <RoundedBox args={[0.018, 0.0016, 0.0225]} radius={0.0003} castShadow>
-        <meshStandardMaterial color="#24262a" roughness={0.64} />
-      </RoundedBox>
-      <RoundedBox
-        args={[0.009, 0.0031, 0.0073]}
-        radius={0.0008}
-        position={[0, 0.0024, -0.0084]}
-        castShadow
-      >
-        <meshStandardMaterial
-          color="#9d9e9d"
-          roughness={0.36}
-          metalness={0.7}
-        />
-      </RoundedBox>
-      <mesh position={[0, 0.0012, 0.003]} rotation={[0, Math.PI / 4, 0]}>
-        <boxGeometry args={[0.005, 0.001, 0.005]} />
-        <meshStandardMaterial color="#17181e" roughness={0.8} />
-      </mesh>
-      <mesh position={[0, 0.0015, 0.0095]}>
-        <boxGeometry args={[0.006, 0.0014, 0.0025]} />
-        <meshStandardMaterial color="#a96255" roughness={0.8} />
-      </mesh>
-      {[-1, 1].map((side) => (
-        <group key={side} position={[side * 0.00762, 0.00084, 0]}>
-          {Array.from({ length: 8 }, (_, row) => (
-            <mesh
-              key={row}
-              position={[0, 0, -0.00972 + row * 0.00254]}
-              rotation={[-Math.PI / 2, 0, 0]}
+    <>
+      {assembly
+        .filter((part) =>
+          [
+            'pi',
+            'esp32',
+            'drivers',
+            'encoders',
+            'camera',
+            'lidar',
+            'drivetrain',
+          ].includes(part.partId),
+        )
+        .map((part) => {
+          const r = part.rotation;
+          const matrix = new Matrix4().set(
+            ...([
+              r[0][0],
+              r[0][1],
+              r[0][2],
+              0,
+              r[1][0],
+              r[1][1],
+              r[1][2],
+              0,
+              r[2][0],
+              r[2][1],
+              r[2][2],
+              0,
+              0,
+              0,
+              0,
+              1,
+            ] as Parameters<Matrix4['set']>),
+          );
+          const active =
+            props.selected === part.partId || props.hovered === part.partId;
+          const [min, max] = part.localBoundsMm;
+          const width = (max[0] - min[0]) / 1000;
+          const depth = (max[1] - min[1]) / 1000;
+          const pcb = ['pi', 'esp32', 'drivers', 'encoders'].includes(
+            part.partId,
+          );
+          return (
+            <group
+              key={part.node}
+              position={part.position as [number, number, number]}
+              quaternion={new Quaternion().setFromRotationMatrix(matrix)}
+              onClick={(event) => {
+                if (event.delta > 5) return;
+                event.stopPropagation();
+                props.onSelect(part.partId);
+              }}
+              onPointerOver={(event) => {
+                event.stopPropagation();
+                props.onHover(part.partId);
+              }}
+              onPointerOut={() => props.onHover(undefined)}
             >
-              <ringGeometry args={[0.00046, 0.00088, 14]} />
-              <meshStandardMaterial
-                color="#bc8a45"
-                metalness={0.65}
-                roughness={0.45}
-              />
-            </mesh>
-          ))}
-        </group>
-      ))}
-    </group>
+              {/* ponytail: cosmetic detail stays inside saved envelopes; replace with exact vendor parts when available. */}
+              {pcb && (
+                <group
+                  position={[
+                    (min[0] + max[0]) / 2000,
+                    (part.partId === 'pi' ? max[2] - 1 : min[2] + 1) / 1000,
+                    -(min[1] + max[1]) / 2000,
+                  ]}
+                >
+                  <mesh castShadow receiveShadow>
+                    <boxGeometry args={[width, 0.0016, depth]} />
+                    <meshStandardMaterial
+                      color={colors[part.partId]}
+                      roughness={0.72}
+                      emissive={active ? '#b54e24' : '#000'}
+                      emissiveIntensity={0.3}
+                    />
+                  </mesh>
+                  <mesh
+                    position={[0, part.partId === 'pi' ? -0.003 : 0.002, 0]}
+                    castShadow
+                  >
+                    <boxGeometry args={[width * 0.32, 0.003, depth * 0.35]} />
+                    <meshStandardMaterial color="#242722" roughness={0.7} />
+                  </mesh>
+                  {[-1, 1].map((side) => (
+                    <group key={side} position={[side * width * 0.4, 0.001, 0]}>
+                      {Array.from(
+                        { length: part.partId === 'pi' ? 20 : 8 },
+                        (_, i) => (
+                          <mesh
+                            key={i}
+                            position={[
+                              0,
+                              0,
+                              -depth * 0.4 +
+                                (i * depth * 0.8) /
+                                  (part.partId === 'pi' ? 19 : 7),
+                            ]}
+                          >
+                            <boxGeometry args={[0.001, 0.003, 0.001]} />
+                            <meshStandardMaterial
+                              color="#c5a35b"
+                              metalness={0.7}
+                              roughness={0.3}
+                            />
+                          </mesh>
+                        ),
+                      )}
+                    </group>
+                  ))}
+                  {part.partId === 'pi' &&
+                    [0, 1, 2].map((i) => (
+                      <RoundedBox
+                        key={i}
+                        args={[0.016, 0.012, 0.013]}
+                        radius={0.0006}
+                        position={[
+                          width / 2 - 0.008,
+                          -0.007,
+                          -0.019 + i * 0.018,
+                        ]}
+                        castShadow
+                      >
+                        <meshStandardMaterial
+                          color="#a7aaa3"
+                          metalness={0.72}
+                          roughness={0.3}
+                        />
+                      </RoundedBox>
+                    ))}
+                </group>
+              )}
+              {part.partId === 'camera' && (
+                <mesh position={[0.0824, 0.0403, -0.015]}>
+                  <boxGeometry args={[0.132, 0.0007, 0.026]} />
+                  <meshStandardMaterial color="#202622" roughness={0.28} />
+                </mesh>
+              )}
+              {part.partId === 'camera' &&
+                [0.045, 0.087, 0.12].map((x) => (
+                  <group key={x} position={[x, 0.041, -0.015]}>
+                    <mesh>
+                      <cylinderGeometry args={[0.006, 0.006, 0.001, 32]} />
+                      <meshStandardMaterial
+                        color="#303633"
+                        metalness={0.5}
+                        roughness={0.3}
+                      />
+                    </mesh>
+                    <mesh position={[0, 0.0006, 0]}>
+                      <cylinderGeometry args={[0.0044, 0.0044, 0.0004, 32]} />
+                      <meshStandardMaterial
+                        color="#152632"
+                        metalness={0.4}
+                        roughness={0.08}
+                      />
+                    </mesh>
+                  </group>
+                ))}
+              {part.partId === 'lidar' && (
+                <mesh position={[0, 0.038, 0]}>
+                  <cylinderGeometry args={[0.024, 0.024, 0.004, 64]} />
+                  <meshStandardMaterial
+                    color="#151a18"
+                    roughness={0.28}
+                    metalness={0.35}
+                  />
+                </mesh>
+              )}
+              {part.partId === 'drivetrain' &&
+                [0, 1, 2, 3].map((i) => (
+                  <mesh key={i} position={[0.012, 0.002, -(0.003 + i * 0.008)]}>
+                    <boxGeometry args={[0.001, 0.004, 0.004]} />
+                    <meshStandardMaterial
+                      color="#9a9f96"
+                      metalness={0.7}
+                      roughness={0.4}
+                    />
+                  </mesh>
+                ))}
+            </group>
+          );
+        })}
+    </>
   );
-}
-
-function Platform(props: Props & { children: ReactNode }) {
-  const ref = useRef<Group>(null);
-  const position = useRef(0);
-  const start = useRef({ time: 0, position: 0 });
-  const settled = useRef<boolean | undefined>(undefined);
-  const invalidate = useThree((state) => state.invalidate);
-  useLayoutEffect(() => {
-    start.current = { time: performance.now(), position: position.current };
-    settled.current = undefined;
-    invalidate();
-  }, [props.detached, invalidate]);
-  useFrame(() => {
-    const target = props.detached ? 1 : 0;
-    const elapsed = (performance.now() - start.current.time) / 1650;
-    const direction = props.detached ? 1 : -1;
-    position.current = props.reduced
-      ? target
-      : Math.min(1, Math.max(0, start.current.position + direction * elapsed));
-    ref.current?.position.set(...platformOffset(position.current));
-    if (position.current !== target) invalidate();
-    else if (settled.current !== props.detached) {
-      settled.current = props.detached;
-      props.onPlatformSettled(props.detached);
-    }
-  });
-  return <group ref={ref}>{props.children}</group>;
 }
 
 function Workbench() {
   return (
     <group>
-      <RoundedBox
-        args={[0.9, 0.012, 0.54]}
-        radius={0.005}
-        position={[0.015, -0.006, 0]}
-        receiveShadow
-      >
-        <meshStandardMaterial
-          color="#252d3b"
-          roughness={0.8}
-          metalness={0.18}
-        />
-      </RoundedBox>
       <gridHelper
-        args={[0.64, 32, '#465366', '#354253']}
-        position={[0.015, -0.0017, 0]}
+        args={[2, 100, '#d1d3c9', '#e3e4db']}
+        position={[0, -0.0003, 0]}
       />
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, -0.14, 0]}
+        position={[0, -0.001, 0]}
         receiveShadow
       >
         <planeGeometry args={[200, 200]} />
-        <meshStandardMaterial color="#111622" roughness={0.85} />
+        <meshStandardMaterial color="#e9e9df" roughness={1} />
       </mesh>
-      {[-0.27, 0.29].map((x) =>
-        [-0.2, 0.2].map((z) => (
-          <mesh key={`${x}-${z}`} position={[x, -0.078, z]} castShadow>
-            <boxGeometry args={[0.018, 0.12, 0.018]} />
-            <meshStandardMaterial
-              color="#1c2330"
-              metalness={0.65}
-              roughness={0.45}
-            />
-          </mesh>
-        )),
-      )}
-      <group position={[-0.27, 0, 0.13]}>
-        <mesh position={[0, 0.003, 0]} castShadow>
-          <cylinderGeometry args={[0.034, 0.04, 0.008, 24]} />
-          <meshStandardMaterial
-            color="#384553"
-            roughness={0.55}
-            metalness={0.5}
-          />
-        </mesh>
-        <mesh position={[0, 0.09, 0]} rotation={[0, 0, -0.18]} castShadow>
-          <cylinderGeometry args={[0.004, 0.004, 0.18, 12]} />
-          <meshStandardMaterial
-            color="#526271"
-            roughness={0.4}
-            metalness={0.7}
-          />
-        </mesh>
-        <group position={[0.016, 0.18, -0.015]} rotation={[0.5, 0, 0.3]}>
-          <mesh castShadow>
-            <coneGeometry args={[0.04, 0.035, 24, 1, true]} />
-            <meshStandardMaterial
-              color="#557f8b"
-              roughness={0.5}
-              metalness={0.4}
-              side={2}
-            />
-          </mesh>
-          <mesh position={[0, -0.015, 0]} rotation={[Math.PI / 2, 0, 0]}>
-            <circleGeometry args={[0.032, 24]} />
-            <meshStandardMaterial
-              color="#d7f4ff"
-              emissive="#8cdefc"
-              emissiveIntensity={2}
-              side={2}
-            />
-          </mesh>
-        </group>
-      </group>
-      {/* ponytail: procedural bench context only; replace when workshop scans exist. */}
-      <group position={[-0.24, 0.002, -0.06]} rotation={[0, -0.23, 0]}>
-        <RoundedBox args={[0.095, 0.008, 0.13]} radius={0.002} castShadow>
-          <meshStandardMaterial color="#9398a4" roughness={1} />
-        </RoundedBox>
-        {[0, 1, 2, 3].map((n) => (
-          <mesh
-            key={n}
-            position={[0.005, 0.0042, -0.035 + n * 0.014]}
-            rotation={[-Math.PI / 2, 0, 0]}
-          >
-            <planeGeometry args={[0.055, 0.0006]} />
-            <meshBasicMaterial color="#b3a68e" />
-          </mesh>
-        ))}
-      </group>
-      <group position={[-0.28, 0.006, -0.12]} rotation={[0, 0.18, 0]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-          <cylinderGeometry args={[0.006, 0.006, 0.065, 12]} />
-          <meshStandardMaterial color="#c85931" roughness={0.7} />
-        </mesh>
-        <mesh
-          position={[0, 0, -0.055]}
-          rotation={[Math.PI / 2, 0, 0]}
-          castShadow
-        >
-          <cylinderGeometry args={[0.0018, 0.0018, 0.055, 8]} />
-          <meshStandardMaterial
-            color="#a9afaa"
-            metalness={0.8}
-            roughness={0.4}
-          />
-        </mesh>
-      </group>
-      {[0, 1, 2].map((i) => (
-        <mesh key={i} position={[0.28 + i * 0.012, 0.002, 0.19]} castShadow>
-          <torusGeometry args={[0.003, 0.001, 6, 12]} />
-          <meshStandardMaterial
-            color="#626a67"
-            metalness={0.7}
-            roughness={0.5}
-          />
-        </mesh>
-      ))}
     </group>
   );
 }
@@ -567,28 +471,27 @@ function CameraRig(props: Props) {
     end: Vector3;
     started: number;
   } | null>(null);
-  const frameDetachedDeck =
-    props.detached && (!props.selected || props.selected === 'platform');
   useEffect(() => {
     const part = props.selected ? findPart(props.selected) : undefined;
     const target = part
       ? new Vector3(...part.position)
       : new Vector3(0, 0.065, 0);
-    if (!part && frameDetachedDeck) target.x = 0.13;
-    if (props.selected === 'platform' && frameDetachedDeck)
-      target.add(new Vector3(...platformOffset(1)));
     const narrow = size.width < 700;
     let offset = part
       ? new Vector3(0.22, 0.2, -0.27)
-      : new Vector3(0.41, 0.34, -0.51);
-    if (!part && frameDetachedDeck) offset.multiplyScalar(1.13);
+      : new Vector3(0.34, 0.28, -0.42);
     if (props.view === 'top') offset = new Vector3(0, 0.65, -0.0001);
     if (props.view === 'front') offset = new Vector3(0, 0.1, -0.65);
     if (props.view === 'side') offset = new Vector3(0.65, 0.1, 0);
     if (narrow) {
-      const frameWidth = frameDetachedDeck ? 730 : 600;
+      const frameWidth = 600;
       offset.multiplyScalar(
-        part ? 1.12 : Math.max(1.08, frameWidth / size.width),
+        part
+          ? 1.12
+          : Math.max(
+              0.65,
+              (frameWidth / size.width) * Math.min(1, size.height / 600),
+            ),
       );
     }
     motion.current = {
@@ -603,8 +506,8 @@ function CameraRig(props: Props) {
     props.selected,
     props.reset,
     props.view,
-    frameDetachedDeck,
     size.width,
+    size.height,
     camera,
     invalidate,
   ]);
@@ -647,14 +550,33 @@ function CameraRig(props: Props) {
 function Lights() {
   return (
     <>
-      <ambientLight intensity={0.45} />
-      <hemisphereLight args={['#b9d1ef', '#19202f', 0.7]} />
+      <ambientLight intensity={0.3} />
+      <hemisphereLight args={['#ffffff', '#b6b4a6', 0.8]} />
+      <Environment resolution={128} frames={1}>
+        <Lightformer
+          position={[-1, 2, -1]}
+          rotation={[Math.PI / 3, 0, 0]}
+          scale={[3, 2, 1]}
+          intensity={3}
+        />
+        <Lightformer
+          position={[2, 1, 0]}
+          rotation={[0, -Math.PI / 2, 0]}
+          scale={[2, 3, 1]}
+          intensity={2}
+        />
+        <Lightformer
+          position={[-1, 0.5, 2]}
+          scale={[3, 1, 1]}
+          intensity={1.5}
+        />
+      </Environment>
       <directionalLight
         castShadow
         position={[-0.35, 0.8, -0.4]}
-        intensity={2.6}
-        color="#c3e3ff"
-        shadow-mapSize={[1024, 1024]}
+        intensity={2.2}
+        color="#fff5e6"
+        shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-0.65}
         shadow-camera-right={0.65}
         shadow-camera-top={0.65}
@@ -667,22 +589,8 @@ function Lights() {
       />
       <directionalLight
         position={[0.5, 0.3, 0.4]}
-        intensity={2.5}
-        color="#ad7be3"
-      />
-      <pointLight
-        position={[-0.3, 0.17, 0.12]}
-        intensity={0.7}
-        distance={1}
-        decay={2}
-        color="#33c5f0"
-      />
-      <pointLight
-        position={[0.27, 0.15, 0.25]}
-        intensity={0.6}
-        distance={1}
-        decay={2}
-        color="#ed62ac"
+        intensity={1.2}
+        color="#e3ecf2"
       />
     </>
   );
@@ -705,12 +613,21 @@ export default function Scene(props: Props) {
         });
       }}
     >
-      <color attach="background" args={['#080b10']} />
-      <fog attach="fog" args={['#080b10', 0.8, 2.8]} />
+      <color attach="background" args={['#f3f2ee']} />
+      <fog attach="fog" args={['#f3f2ee', 1.6, 4]} />
       <Lights />
       <Workbench />
       <Suspense fallback={null}>
         <Robot {...props} />
+        <ContactShadows
+          position={[0, 0.0001, 0]}
+          opacity={0.28}
+          scale={1}
+          blur={2}
+          far={0.25}
+          resolution={512}
+          frames={1}
+        />
       </Suspense>
       <CameraRig {...props} />
     </Canvas>

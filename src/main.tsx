@@ -8,12 +8,15 @@ import React, {
 } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowUpRight,
+  Box,
+  CircleHelp,
   FolderOpen,
   Layers3,
+  MousePointer2,
   RotateCcw,
+  Tag,
   X,
 } from 'lucide-react';
 import { Files, type DocEntry } from './Files';
@@ -39,8 +42,8 @@ class SceneBoundary extends Component<
         <h2>3D unavailable</h2>
         <p>Component documentation and project files remain available.</p>
         <img
-          src={asset('models/columbot-v2-cad.png')}
-          alt="Columbot V2 laser-cut fabrication drawing"
+          src={asset('models/assembly-v3-cad.png')}
+          alt="Columbot assembly from the source FreeCAD file"
         />
       </div>
     ) : (
@@ -49,30 +52,14 @@ class SceneBoundary extends Component<
   }
 }
 
-const cutawayParts = [
-  'lidar',
-  'pi',
-  'esp32',
-  'drivers',
-  'imu',
-  'battery',
-  'encoders',
-];
-
 function App() {
   const [route, setRoute] = useState(readRoute);
   const [hovered, setHovered] = useState<string>();
   const [components, setComponents] = useState(false);
   const [configuration, setConfiguration] = useState(false);
-  const [cutaway, setCutaway] = useState(() =>
-    cutawayParts.includes(route.part ?? ''),
-  );
-  const [detached, setDetached] = useState(false);
-  const [settled, setSettled] = useState<boolean | undefined>(false);
   const [reset, setReset] = useState(0);
   const [view, setView] = useState('perspective');
   const [labels, setLabels] = useState(true);
-  const [wiring, setWiring] = useState(true);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [entries, setEntries] = useState<DocEntry[]>([]);
@@ -111,8 +98,6 @@ function App() {
   function select(id: string) {
     setConfiguration(false);
     setView('perspective');
-    if (id === 'platform') setCutaway(false);
-    if (cutawayParts.includes(id)) setCutaway(true);
     navigate(id, route.doc);
   }
   function overview() {
@@ -122,7 +107,10 @@ function App() {
   }
 
   return (
-    <main className="workbench">
+    <main
+      className="workbench"
+      data-panel={configuration || components || !!part}
+    >
       <a
         className="skip-link"
         href="#parts-list"
@@ -136,20 +124,7 @@ function App() {
       >
         Skip to components
       </a>
-      <div
-        className="scene-stage"
-        data-testid="scene"
-        data-ready={ready}
-        data-platform={
-          settled === detached
-            ? detached
-              ? 'detached'
-              : 'attached'
-            : detached
-              ? 'detaching'
-              : 'attaching'
-        }
-      >
+      <div className="scene-stage" data-testid="scene" data-ready={ready}>
         <SceneBoundary onFailure={() => setFailed(true)}>
           <Suspense fallback={null}>
             <Scene
@@ -157,15 +132,11 @@ function App() {
               hovered={hovered}
               onSelect={select}
               onHover={setHovered}
-              cutaway={cutaway}
-              detached={detached}
               reduced={reduced}
               reset={reset}
               view={view}
               labels={labels}
-              wiring={wiring}
               onReady={() => setReady(true)}
-              onPlatformSettled={setSettled}
             />
           </Suspense>
         </SceneBoundary>
@@ -181,8 +152,14 @@ function App() {
             overview();
           }}
         >
-          Christopher Columbot<span>Documentation / V2</span>
+          <span className="brand-mark" aria-hidden="true">
+            <Box size={23} strokeWidth={1.5} />
+          </span>
+          <span className="brand-name">
+            Christopher Columbot<small>Hardware field guide</small>
+          </span>
         </a>
+        <span className="header-edition">Columbot / Assembly 03</span>
         <nav aria-label="Documentation">
           <button
             aria-expanded={!configuration && (components || !!part)}
@@ -191,6 +168,7 @@ function App() {
               setConfiguration(false);
             }}
           >
+            <Layers3 size={16} />
             Components
           </button>
           <button
@@ -203,6 +181,21 @@ function App() {
           </button>
         </nav>
       </header>
+
+      <div className="viewport-heading">
+        <p className="eyebrow">Assembly explorer</p>
+        <h1>Christopher Columbot</h1>
+        <p>Three wheels. One autonomous robot.</p>
+      </div>
+      <div className="viewport-caption">
+        <span>
+          <span className="status-dot" />
+          Source-aligned assembly
+        </span>
+        <button onClick={() => navigate(route.part, 'model-notes.md')}>
+          FreeCAD v3 · Illustrative details <ArrowUpRight size={13} />
+        </button>
+      </div>
 
       {!ready && !failed && (
         <p className="model-loading" role="status">
@@ -294,10 +287,11 @@ function App() {
           </button>
         </div>
         <span className="interaction-hint">
-          Drag to orbit · Scroll to zoom · Select a component
+          <MousePointer2 size={13} /> Drag to orbit <span>Scroll to zoom</span>
         </span>
         <div className="scene-options">
           <button aria-pressed={labels} onClick={() => setLabels(!labels)}>
+            <Tag size={15} />
             Labels
           </button>
           <button
@@ -311,6 +305,7 @@ function App() {
             aria-label="About this model"
             onClick={() => navigate(route.part, 'model-notes.md')}
           >
+            <CircleHelp size={15} />
             Model notes
           </button>
         </div>
@@ -326,45 +321,39 @@ function App() {
               <X size={17} />
             </button>
           </div>
-          <label>
-            <input
-              type="checkbox"
-              checked={wiring}
-              onChange={(event) => setWiring(event.target.checked)}
-            />
-            Cable routing <span>Illustrative</span>
-          </label>
+          <p className="panel-description">
+            Positions follow Mecanum_assemblyv3.FCStd. No guessed V2 chassis
+            placements or geometry cut to hide intersections.
+          </p>
+          <dl className="assembly-facts">
+            <div>
+              <dt>Source components</dt>
+              <dd>17</dd>
+            </div>
+            <div>
+              <dt>CAD envelope</dt>
+              <dd>260 × 254 × 68 mm</dd>
+            </div>
+            <div>
+              <dt>Wheel diameter</dt>
+              <dd>80 mm · estimated</dd>
+            </div>
+            <div>
+              <dt>Materials & board details</dt>
+              <dd>Illustrative</dd>
+            </div>
+          </dl>
+          <p>
+            Source CAD contains three small envelope intersections. Electronics
+            use detailed representations inside those envelopes; original
+            placements stay unchanged.
+          </p>
           <button
             className="source-link"
-            onClick={() => navigate(route.part, 'model-notes.md#wiring')}
+            onClick={() => navigate(route.part, 'model-notes.md')}
           >
-            11-09 schematic <ArrowUpRight size={16} />
+            Source & limitations <ArrowUpRight size={16} />
           </button>
-          <label>
-            <input
-              type="checkbox"
-              checked={cutaway}
-              onChange={(event) => setCutaway(event.target.checked)}
-            />
-            Cutaway
-          </label>
-          <button
-            className="detach-button"
-            onClick={() => {
-              setSettled(undefined);
-              setDetached(!detached);
-            }}
-          >
-            {detached ? <ArrowDown size={16} /> : <Layers3 size={16} />}
-            {detached ? 'Attach top deck' : 'Detach top deck'}
-          </button>
-          <p role="status">
-            {settled === detached
-              ? detached
-                ? 'Detached'
-                : 'Attached'
-              : 'Moving…'}
-          </p>
         </section>
       )}
       {route.doc && (

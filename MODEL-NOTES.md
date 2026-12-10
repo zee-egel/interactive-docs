@@ -1,22 +1,23 @@
-# Columbot V2 fabrication assembly
+# Columbot source-aligned assembly
 
-The December [ColumBotv2 laser-cut file](CAD/ColumBotv2/LazerCut_all.FCStd) locates the lower, middle and top decks at Z = 20, 80 and 100 mm in CAD. The viewer extrudes the saved profiles 3 mm downward. That thickness is inferred from the matching side-panel lips. The top deck combines the TOP1 outline and mount holes with the TOP2 perforations. All saved cutouts are preserved in the exported mesh.
+The render follows [`Mecanum_assemblyv3.FCStd`](CAD/Mecanum_assemblyv3.FCStd), the latest checked-in positioned assembly. Its SHA-256 is `5f501f3cb772940c9ac0e717675f8e3097df4e5743ae1546402e0667af0ae063`. It contains 17 components, including the base plate, three motors, camera, Pi, ESP, three drivers, LiDAR, three encoders, battery, battery protection and buck converter.
 
-The viewer uses the CAD camera end as forward. Click **Assembly** to lift the top deck off the chassis or switch to cutaway. Cutaway hides the side panels and middle deck and makes the top deck translucent. The scanner and its cables stay in place as the deck moves. The animation shows how to inspect the model.
+Saved BREP shapes already contain their assembly placements. The exporter does **not** apply the XML placements to those shapes again. It converts CAD millimetres to browser metres, centres CAD XY at `(45, 117.1115)` and maps CAD +Y forward to browser −Z. XML placements provide local frames for cosmetic details only. No Boolean cuts or inferred offsets conceal intersections. The original source files are unchanged.
 
-| Component                 | Placement evidence                                                                                                                                                                                                                                                                                                                                           |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Side panels and camera    | Linked panel and bracket CAD. Camera shell comes from the reference body in the [front panel file](CAD/ColumBotv2/SideFrontv1.FCStd) with optics from the Astra drawing.                                                                                                                                                                                     |
-| Geared motors and wheels  | [Motor holders](CAD/ColumBotv2/MotorHolderBottomv1.FCStd) register to the lower and middle deck screw patterns. [Joy-IT STEP](https://joy-it.net/en/products/NEMA17-05GM) mounts to those axes. The three 80 mm wheels use the CAD layout’s 120° spacing and procedural nine-roller geometry. Shaft height is estimated between deck planes.                 |
-| Raspberry Pi 5            | [Manufacturer STEP](https://pip.raspberrypi.com/categories/892-raspberry-pi-5). The four bottom-deck mounting holes and board outline determine the fitted board position. Very small board details are omitted.                                                                                                                                             |
-| ESP32-C3 and TMC2209 V1.3 | The [V2 board carrier](CAD/ColumBotv2/BoardHolderv2.FCStd) registers to three deck holes. Individual module positions are estimated on that carrier. Driver geometry comes from [BIGTREETECH STEP](https://neo.bttwiki.com/en/docs/accessories-docs/tmc-driver/tmc-2209/). The controller is reconstructed from the project’s dimensioned SuperMini drawing. |
-| LiPo                      | V2 [battery dummy](CAD/ColumBotv2/battery_dummy.FCStd), [holder](CAD/ColumBotv2/BatteryHolderv1.FCStd) and [cover](CAD/ColumBotv2/BatteryCoverv1.FCStd). The footprint sets the pack’s orientation. The cover’s clocking and pack seating height are estimated.                                                                                              |
-| LiDAR                     | V2 plan view identifies the scanner centre. The A2 housing sits below the top deck through the middle-deck opening. The seating height and clocking are estimated. Clearance to the drivetrain still needs confirmation against the physical assembly.                                                                                                       |
-| Other supports            | The V2 top-deck supports, encoder holders, fan holder, IMU support, USB-C and power-switch holders and voltmeter support are included. Some bracket orientations and installed heights are estimated. The [CAD export report](../models/cad-report.json) records the source for each visible mesh.                                                           |
+The source envelope is **260 × 254.223 × 67.8 mm**, without wheels. `models/assembly-v3-report.json` records each part's source bounds, render bounds and local frame. The exporter asserts this envelope and reports source intersections rather than altering the design.
+
+## Render detail and limits
+
+- Base plate, motor envelopes, camera housing, battery and LiDAR geometry come directly from the saved assembly. Materials are illustrative, with neutral studio lighting and contact shadows.
+- Pi, ESP, driver and encoder CAD shapes are simplified solid envelopes. The viewer replaces these boxes with thinner circuit boards, chips, pins and connectors inside the same local envelopes. These details are illustrative, not exact manufacturer geometry.
+- Wheels are **not in the source assembly**. The estimated 80 mm, nine-roller wheels align to each saved motor's 2.5 mm-radius shaft. Ground clearance is estimated from these wheels.
+- The separate `ColumBotv2` fabrication files describe a different revision. Their side panels, middle deck and top deck are not mixed into this assembly. The IMU and top-deck entries remain documentation-only; no guessed model is added.
+- The source itself has three envelope intersections: camera/upper driver (121.056 mm³), Pi/rear encoder (9.3 mm³), and upper driver/LiDAR (798.059 mm³). Smaller board representations reduce the visual bulk, but this is **not a collision-free, fabrication-validated assembly**. Correct those interfaces in source CAD before manufacturing.
+- Wiring is not present in the assembly and is not rendered. The previous V2 cable overlay does not match these placements.
 
 ## Wiring
 
-The diagram is revision **1.5.1**, dated **9 November 2026**. The cable overlay illustrates camera USB, the Pi–ESP UART pair, three LiDAR signal lines, six STEP/DIR leads and the three motor bundles. Cable paths, lengths, colours and termination geometry are proposed. The December V2 fabrication files contain cable openings and component mounts. Harness lengths, tie points and terminations still require an as-built reference, and the drawing does not map its A1/A2/B1/B2 labels to the numbered Joy-IT connector. Motor 1 is rear, motor 2 is front-left, and motor 3 is front-right, following the [mecanum drive layout](hardware/Mecanum%20wheel%20kinematics.md).
+The diagram is revision **1.5.1**, dated **9 November 2026**. It documents electrical connections, not physical harness routes. Harness lengths, tie points and terminations require an as-built reference. The drawing does not map its A1/A2/B1/B2 labels to the numbered Joy-IT connector. Motor 1 is rear, motor 2 is front-left, and motor 3 is front-right, following the [mecanum drive layout](hardware/Mecanum%20wheel%20kinematics.md).
 
 ![Columbot electrical schematic, revision 1.5.1, 2026-11-09](assets/Schematic_Columbot_2026-11-09.png)
 
@@ -35,10 +36,10 @@ The diagram is revision **1.5.1**, dated **9 November 2026**. The cable overlay 
 
 ## Reproduce the export
 
-Run `npm run docs:sync` to refresh the curated documentation. With the three manufacturer STEP files in `cad-sources`, use the existing CAD environment to regenerate the viewer assets.
+Run `npm run docs:sync` to refresh the curated documentation. Use the existing CAD environment to regenerate the viewer assets; manufacturer STEP files are not needed.
 
 ```sh
 .venv-cad/bin/python scripts/export-cad.py --source /Users/rm/Code/h-robo-twin-rsl
 ```
 
-The exporter reads already positioned FreeCAD solids, registers the loose parts to the V2 layout, and converts CAD +Y forward to browser −Z forward. It writes the V2 GLB and the matching wheel and connector coordinates together.
+The exporter writes `columbot-v3.glb`, `assembly-v3-report.json`, `src/assembly-v3.json` and `src/wheel-mounts.json` together. The original V2 assets are retained but no longer used by the viewer.
